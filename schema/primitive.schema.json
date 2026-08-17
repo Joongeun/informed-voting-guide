@@ -106,6 +106,55 @@
         "supports_quote": {
           "type": "string",
           "description": "Verbatim text from the cited page supporting this entry. Checked by scripts/check_citations.py."
+        },
+        "routes": {
+          "type": "array",
+          "description": "Distinct legal paths to enacting this. Each has its own ordered steps. Conflating them into one prose string hides that the office's leverage differs by route -- a governor signs a bill but has no formal role in a ballot initiative.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "route",
+              "steps"
+            ],
+            "properties": {
+              "route": {
+                "type": "string",
+                "description": "e.g. 'Legislative statute', 'Statewide ballot initiative'"
+              },
+              "steps": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "step",
+                    "actor",
+                    "office_role"
+                  ],
+                  "properties": {
+                    "step": {
+                      "type": "string"
+                    },
+                    "actor": {
+                      "type": "string",
+                      "description": "Who actually acts at this step"
+                    },
+                    "office_role": {
+                      "type": "string",
+                      "enum": [
+                        "formal",
+                        "influence",
+                        "none"
+                      ],
+                      "description": "The role of the office being sought AT THIS STEP. 'formal' = holds a legal lever (signature, veto); 'influence' = bully pulpit only; 'none' = no role whatsoever. The most voter-legible fact on the page is usually that the office's only formal lever is the veto pen."
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -374,6 +423,46 @@
         },
         "notes": {
           "type": "string"
+        }
+      }
+    },
+    "feasibility_signals": {
+      "type": "array",
+      "description": "POLITICAL feasibility as sourced fact, never as forecast. There is deliberately no probability, score, or difficulty rating anywhere in this schema: predicting whether a bill passes is punditry, and would be the least defensible thing on the site. Stating that it died in committee twice is a citable fact that lets the voter draw their own conclusion.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "fact",
+          "as_of",
+          "citation"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "legislative-history",
+              "ballot-history",
+              "veto-history",
+              "polling",
+              "chamber-composition",
+              "court-ruling"
+            ]
+          },
+          "fact": {
+            "type": "string",
+            "description": "What happened. Past tense, no forward-looking language."
+          },
+          "as_of": {
+            "$ref": "#/$defs/date"
+          },
+          "supports_quote": {
+            "type": "string"
+          },
+          "citation": {
+            "$ref": "#/$defs/citation"
+          }
         }
       }
     }

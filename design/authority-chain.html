@@ -1,0 +1,528 @@
+<title>The Authority Chain</title>
+<style>
+  /* ---------- Theme tokens ---------- */
+  :root {
+    --bg: #faf9f7;
+    --surface: #ffffff;
+    --surface-2: #f3f1ec;
+    --ink: #1a1c1e;
+    --ink-2: #50555b;
+    --ink-3: #878c93;
+    --line: #e2dfd8;
+    --line-strong: #c9c5bc;
+
+    /* Semantic: who holds the pen */
+    --office: #0e6e6b;         /* this office can act */
+    --office-soft: #e2efee;
+    --shared: #96660a;         /* requires others */
+    --shared-soft: #f6ecd6;
+    --others: #5a6069;         /* outside this office's power */
+    --others-soft: #eceae5;
+
+    --stop: #a03c2c;           /* documented stopping point */
+    --stop-soft: #f6e6e1;
+
+    --placeholder: #878c93;
+    --focus: #0e6e6b;
+    --shadow: 0 1px 3px rgba(20, 22, 24, .07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #15171a;
+      --surface: #1d2024;
+      --surface-2: #23262b;
+      --ink: #e9e7e3;
+      --ink-2: #aab0b7;
+      --ink-3: #757b83;
+      --line: #31353b;
+      --line-strong: #454a51;
+      --office: #5cb6b0;
+      --office-soft: #123230;
+      --shared: #d5a44a;
+      --shared-soft: #322710;
+      --others: #9aa1aa;
+      --others-soft: #282b30;
+      --stop: #d47f68;
+      --stop-soft: #3a2119;
+      --placeholder: #757b83;
+      --focus: #5cb6b0;
+      --shadow: 0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #15171a;
+    --surface: #1d2024;
+    --surface-2: #23262b;
+    --ink: #e9e7e3;
+    --ink-2: #aab0b7;
+    --ink-3: #757b83;
+    --line: #31353b;
+    --line-strong: #454a51;
+    --office: #5cb6b0;
+    --office-soft: #123230;
+    --shared: #d5a44a;
+    --shared-soft: #322710;
+    --others: #9aa1aa;
+    --others-soft: #282b30;
+    --stop: #d47f68;
+    --stop-soft: #3a2119;
+    --placeholder: #757b83;
+    --focus: #5cb6b0;
+    --shadow: 0 1px 3px rgba(0,0,0,.4);
+  }
+
+  /* ---------- Base ---------- */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 42rem; margin: 0 auto; padding: 0 1rem 4rem; }
+  img, svg { max-width: 100%; }
+  a { color: var(--office); }
+
+  h1, h2, h3 { line-height: 1.25; margin: 0; }
+  h1 { font-size: 1.45rem; letter-spacing: -.01em; }
+  h2 { font-size: 1.05rem; margin-bottom: .35rem; }
+  h3 { font-size: .95rem; }
+
+  .kicker {
+    font-size: .72rem; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--ink-3);
+  }
+  .muted { color: var(--ink-2); }
+  .small { font-size: .85rem; }
+  .xsmall { font-size: .75rem; }
+
+  section { margin-top: 2.25rem; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    box-shadow: var(--shadow);
+  }
+
+  /* ---------- Header ---------- */
+  header.page {
+    padding: 1.5rem 0 0;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: .25rem;
+  }
+  .race-line { margin: .5rem 0 .2rem; }
+  .race-line .sep { color: var(--ink-3); margin: 0 .35rem; }
+  header.page .sub { margin: .35rem 0 1.1rem; }
+
+  /* ---------- Chips ---------- */
+  .chip {
+    display: inline-flex; align-items: center; gap: .35rem;
+    font-size: .72rem; font-weight: 600; letter-spacing: .02em;
+    border-radius: 99px; padding: .18rem .6rem;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-2); background: var(--surface);
+    white-space: nowrap;
+  }
+  .chip.office  { color: var(--office); border-color: var(--office); background: var(--office-soft); }
+  .chip.shared  { color: var(--shared); border-color: var(--shared); background: var(--shared-soft); }
+  .chip.others  { color: var(--others); border-color: var(--line-strong); background: var(--others-soft); }
+  .chip.stop    { color: var(--stop); border-color: var(--stop); background: var(--stop-soft); }
+  .chip.placeholder {
+    border-style: dashed; color: var(--placeholder); background: transparent;
+  }
+
+  /* ---------- Verdict ---------- */
+  .verdict {
+    display: flex; gap: .85rem; align-items: flex-start;
+    border-left: 4px solid var(--shared);
+    background: var(--surface);
+    border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.1rem;
+  }
+  .verdict .big {
+    font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em;
+  }
+
+  /* ---------- Chain ---------- */
+  .chain { list-style: none; margin: 1.25rem 0 0; padding: 0; position: relative; }
+  .chain > li {
+    position: relative;
+    padding: 0 0 1.6rem 2.35rem;
+  }
+  .chain > li::before {              /* connective spine */
+    content: "";
+    position: absolute; left: .72rem; top: 1.4rem; bottom: -.2rem;
+    width: 2px; background: var(--line-strong);
+  }
+  .chain > li:last-child::before { display: none; }
+  .chain .node-mark {
+    position: absolute; left: 0; top: .1rem;
+    width: 1.5rem; height: 1.5rem;
+  }
+  .chain .step-label {
+    font-size: .72rem; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--ink-3);
+    margin-bottom: .15rem;
+  }
+  .chain .step-title { font-weight: 700; font-size: 1rem; }
+  .chain .step-body { margin: .3rem 0 0; }
+
+  /* ---------- Fork routes ---------- */
+  .routes {
+    display: grid; grid-template-columns: 1fr; gap: .9rem;
+    margin-top: .8rem;
+  }
+  @media (min-width: 38rem) {
+    .routes { grid-template-columns: 1fr 1fr; }
+  }
+  .route {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: .9rem 1rem 1rem;
+    box-shadow: var(--shadow);
+  }
+  .route header {
+    display: flex; align-items: baseline; justify-content: space-between; gap: .5rem;
+    margin-bottom: .6rem;
+  }
+  .route ol { list-style: none; margin: 0; padding: 0; }
+  .route ol li {
+    position: relative; padding: 0 0 .9rem 1.9rem;
+  }
+  .route ol li::before {
+    content: ""; position: absolute; left: .55rem; top: 1.15rem; bottom: 0;
+    width: 2px; background: var(--line);
+  }
+  .route ol li:last-child { padding-bottom: 0; }
+  .route ol li:last-child::before { display: none; }
+  .route .mark { position: absolute; left: 0; top: .18rem; width: 1.2rem; height: 1.2rem; }
+  .route .who { display: block; font-size: .75rem; color: var(--ink-3); margin-top: .05rem; }
+  .route .step-name { font-weight: 600; font-size: .92rem; }
+  .route footer {
+    margin-top: .8rem; padding-top: .7rem; border-top: 1px dashed var(--line);
+  }
+
+  /* ---------- Legend ---------- */
+  .legend {
+    display: flex; flex-wrap: wrap; gap: .5rem 1.1rem;
+    margin-top: .9rem; padding: .7rem .9rem;
+    background: var(--surface-2);
+    border-radius: 8px;
+    font-size: .8rem; color: var(--ink-2);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: .4rem; }
+  .legend svg { width: .95rem; height: .95rem; flex: none; }
+
+  /* ---------- Feasibility ---------- */
+  .signals { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; gap: .6rem; }
+  .signals li {
+    border: 1px dashed var(--line-strong);
+    border-radius: 8px;
+    padding: .65rem .8rem;
+    background: var(--surface);
+  }
+  .signals .tag-row { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .3rem; }
+
+  /* ---------- Evidence ---------- */
+  .strength {
+    display: inline-flex; align-items: center; gap: .45rem;
+  }
+  .strength .seg {
+    width: 1.15rem; height: .45rem; border-radius: 2px;
+    background: var(--line); display: inline-block;
+  }
+  .strength .seg.on { background: var(--office); }
+  .assess-grid { display: grid; gap: .9rem; margin-top: .9rem; }
+  ul.tight { margin: .3rem 0 0; padding-left: 1.1rem; }
+  ul.tight li { margin: .25rem 0; }
+  details {
+    border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface);
+    padding: 0;
+  }
+  details summary {
+    cursor: pointer; padding: .7rem .9rem; font-weight: 600; font-size: .92rem;
+    list-style: none; display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::before {
+    content: "+"; color: var(--ink-3); font-weight: 700; width: .9rem; flex: none;
+  }
+  details[open] summary::before { content: "\2013"; }
+  details .detail-body { padding: 0 .9rem .85rem 2.3rem; }
+  .position-row { margin: .45rem 0; }
+  .position-row .src { font-weight: 600; }
+
+  /* ---------- Candidates ---------- */
+  .cands { display: grid; gap: .9rem; grid-template-columns: 1fr; margin-top: .9rem; }
+  @media (min-width: 38rem) { .cands { grid-template-columns: 1fr 1fr; } }
+  .cand h3 { display: flex; align-items: baseline; gap: .45rem; flex-wrap: wrap; }
+  .party {
+    font-size: .7rem; font-weight: 700; color: var(--ink-2);
+    border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 .3rem;
+  }
+  .source-line { margin-top: .5rem; }
+
+  /* ---------- Baseline ---------- */
+  .baseline {
+    display: flex; gap: 1rem; align-items: baseline; flex-wrap: wrap;
+  }
+  .baseline .stat { font-size: 1.9rem; font-weight: 700; letter-spacing: -.02em; }
+
+  footer.page {
+    margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line);
+    color: var(--ink-3); font-size: .78rem;
+  }
+  footer.page ul { margin: .4rem 0 0; padding-left: 1.1rem; }
+</style>
+
+<main>
+  <header class="page">
+    <p class="kicker">Prototype &middot; Voter guide &middot; Direction: The Authority Chain</p>
+    <h1>Can this office actually do this?</h1>
+    <p class="race-line small muted">
+      <strong>California Governor</strong><span class="sep">&middot;</span>General election, Nov 3, 2026<span class="sep">&middot;</span>Xavier Becerra (D) vs. Steve Hilton (R)
+    </p>
+    <p class="sub muted small">Most campaign promises meet the law before they meet the economy. This page traces one policy from promise to reality: who holds the pen at each step, and where similar efforts have stopped before.</p>
+  </header>
+
+  <!-- ============ WHAT THE POLICY IS ============ -->
+  <section>
+    <p class="kicker">The policy</p>
+    <h2>Statewide cap on annual rent increases (rent stabilization)</h2>
+    <p class="muted">A law limiting how much a landlord can raise rent each year on an existing tenant, usually to a fixed percentage or inflation plus a few points. It does not lower current rents &mdash; it limits how fast they can rise for people who already live somewhere.</p>
+
+    <div class="card" style="margin-top:.9rem">
+      <p class="kicker" style="margin:0 0 .4rem">Where things stand today</p>
+      <div class="baseline">
+        <span class="stat">49.7%</span>
+        <span class="small muted">of U.S. renter households are cost-burdened (21M of 42.5M) &mdash; 2023, Census Bureau. Trend: rising.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VERDICT + CHAIN ============ -->
+  <section>
+    <p class="kicker">The authority chain</p>
+    <h2>Can the Governor of California do this?</h2>
+
+    <div class="verdict" style="margin-top:.8rem">
+      <svg class="node-mark" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" style="flex:none; margin-top:.15rem">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="var(--shared)" stroke-width="2.5"/>
+        <path d="M12 3 A9 9 0 0 1 12 21 Z" fill="var(--shared)"/>
+      </svg>
+      <div>
+        <p class="big" style="margin:0">Not alone.</p>
+        <p class="small muted" style="margin:.25rem 0 0">A statewide rent cap is state-level law, and the governor cannot enact it unilaterally. It requires a statute passed by the <strong>State Legislature</strong> or a <strong>statewide ballot initiative</strong> approved by voters. The governor&rsquo;s formal power sits at one point in one of the two routes below: signing or vetoing a bill.</p>
+      </div>
+    </div>
+
+    <div class="legend" role="img" aria-label="Legend: filled circle means this office holds the pen; half-filled circle means this office shares the power; open circle means the power belongs to others; a slashed circle marks a documented stopping point.">
+      <span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="var(--office)"/></svg>
+        This office holds the pen
+      </span>
+      <span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--shared)" stroke-width="2.5"/><path d="M12 3 A9 9 0 0 1 12 21 Z" fill="var(--shared)"/></svg>
+        Shared &mdash; needs others too
+      </span>
+      <span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--others)" stroke-width="2.5"/></svg>
+        Others hold the pen
+      </span>
+      <span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--stop)" stroke-width="2.5"/><line x1="6" y1="18" x2="18" y2="6" stroke="var(--stop)" stroke-width="2.5"/></svg>
+        Documented stopping point
+      </span>
+    </div>
+
+    <ol class="chain">
+      <!-- Step 1: the promise -->
+      <li>
+        <svg class="node-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="var(--ink-3)" stroke-width="2"/>
+        </svg>
+        <p class="step-label">Step 1 &middot; The promise</p>
+        <p class="step-title">&ldquo;Cap annual rent increases statewide.&rdquo;</p>
+        <p class="step-body small muted">A campaign position, not yet a legal act. What it would take to become law starts below.</p>
+      </li>
+
+      <!-- Step 2: office -->
+      <li>
+        <svg class="node-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="var(--shared)" stroke-width="2.5"/>
+          <path d="M12 3 A9 9 0 0 1 12 21 Z" fill="var(--shared)"/>
+        </svg>
+        <p class="step-label">Step 2 &middot; The office sought</p>
+        <p class="step-title">Governor of California <span class="chip shared" style="margin-left:.3rem">shared power</span></p>
+        <p class="step-body small muted">No executive-order route exists for this policy. The governor can propose, lobby, and ultimately sign or veto &mdash; but cannot create the law alone.</p>
+      </li>
+
+      <!-- Step 3: the fork -->
+      <li>
+        <svg class="node-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 4 v5 M12 9 C 12 13, 6 13, 6 17 v3 M12 9 C 12 13, 18 13, 18 17 v3" fill="none" stroke="var(--ink-3)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <p class="step-label">Step 3 &middot; Two routes to law</p>
+        <p class="step-title">Statute or ballot initiative</p>
+
+        <div class="routes">
+          <!-- Route A -->
+          <div class="route">
+            <header>
+              <h3>Route A &mdash; Through the Legislature</h3>
+            </header>
+            <ol>
+              <li>
+                <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--others)" stroke-width="2.5"/></svg>
+                <span class="step-name">A bill is introduced</span>
+                <span class="who">Any legislator. The governor can only request one.</span>
+              </li>
+              <li>
+                <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--others)" stroke-width="2.5"/></svg>
+                <span class="step-name">Passes Assembly and Senate</span>
+                <span class="who">Committees and floor votes in both chambers.</span>
+              </li>
+              <li>
+                <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="var(--office)"/></svg>
+                <span class="step-name">Governor signs &mdash; or vetoes</span>
+                <span class="who" style="color:var(--office)">The governor&rsquo;s one formal lever in this chain.</span>
+              </li>
+            </ol>
+            <footer class="xsmall muted">Governor&rsquo;s role before the final step: proposal and persuasion &mdash; influence, not authority.</footer>
+          </div>
+
+          <!-- Route B -->
+          <div class="route">
+            <header>
+              <h3>Route B &mdash; Statewide ballot initiative</h3>
+            </header>
+            <ol>
+              <li>
+                <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--others)" stroke-width="2.5"/></svg>
+                <span class="step-name">Qualifies for the ballot</span>
+                <span class="who">Proponents gather the required voter signatures.</span>
+              </li>
+              <li>
+                <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--others)" stroke-width="2.5"/></svg>
+                <span class="step-name">Majority of voters approve</span>
+                <span class="who">Decided directly at the ballot box.</span>
+              </li>
+            </ol>
+            <footer class="xsmall muted">The governor has <strong>no formal role</strong> in this route &mdash; endorsement only.</footer>
+          </div>
+        </div>
+      </li>
+
+      <!-- Step 4: where it stops -->
+      <li>
+        <svg class="node-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="var(--stop)" stroke-width="2.5"/>
+          <line x1="6" y1="18" x2="18" y2="6" stroke="var(--stop)" stroke-width="2.5"/>
+        </svg>
+        <p class="step-label">Step 4 &middot; Where it has stopped before</p>
+        <p class="step-title">Political feasibility &mdash; documented signals only</p>
+        <p class="step-body small muted">This section reports what has actually happened to similar efforts: votes, vetoes, failed measures, polling. It is <strong>never a prediction or a probability.</strong> Signals for this race have not yet been researched; the entries below show the format only.</p>
+
+        <ul class="signals">
+          <li>
+            <div class="tag-row">
+              <span class="chip placeholder">Sample &mdash; not yet verified</span>
+              <span class="chip stop">Legislative history</span>
+            </div>
+            <p class="small" style="margin:0">[Placeholder: e.g. &ldquo;Introduced in [year] and [year]; died in [committee] both times.&rdquo;]</p>
+          </li>
+          <li>
+            <div class="tag-row">
+              <span class="chip placeholder">Sample &mdash; not yet verified</span>
+              <span class="chip stop">Ballot history</span>
+            </div>
+            <p class="small" style="margin:0">[Placeholder: e.g. &ldquo;A similar statewide measure failed [percent]&ndash;[percent] in [year].&rdquo;]</p>
+          </li>
+          <li>
+            <div class="tag-row">
+              <span class="chip placeholder">Sample &mdash; not yet verified</span>
+              <span class="chip others">Public opinion</span>
+            </div>
+            <p class="small" style="margin:0">[Placeholder: e.g. &ldquo;Polls at [percent] statewide, [pollster], [date].&rdquo;]</p>
+          </li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ CANDIDATE POSITIONS ============ -->
+  <section>
+    <p class="kicker">Where the candidates stand</p>
+    <h2>Stated positions on this policy</h2>
+    <div class="cands">
+      <div class="card cand">
+        <h3>Xavier Becerra <span class="party">D</span></h3>
+        <p class="small" style="margin:.5rem 0 0">Supports some form of government-imposed rent caps, including extending and enforcing the Tenant Protection Act (AB&nbsp;1482, 2019), which limits annual rent increases and restricts evictions.</p>
+        <p class="source-line xsmall muted">Source: CalMatters reporting.</p>
+      </div>
+      <div class="card cand">
+        <h3>Steve Hilton <span class="party">R</span></h3>
+        <p class="small" style="margin:.5rem 0 0"><span class="chip placeholder">Not yet researched &mdash; placeholder</span></p>
+        <p class="source-line xsmall muted">No position is shown until it can be sourced. Absence of a listed position is not a position.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EVIDENCE ============ -->
+  <section>
+    <p class="kicker">If it did pass</p>
+    <h2>What the evidence says</h2>
+    <p class="small muted" style="margin:.3rem 0 0">
+      <span class="strength" aria-label="Evidence strength: strong, 4 of 4">
+        <span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span>
+      </span>
+      &nbsp;Evidence strength: <strong>strong</strong> &middot; Conclusions: <strong>contested</strong> &mdash; researchers agree on the data more than on what it means.
+    </p>
+
+    <div class="assess-grid">
+      <div class="card">
+        <h3>Where sources agree</h3>
+        <ul class="tight small">
+          <li>Tenants who stay in a covered unit benefit.</li>
+          <li>Rent stabilization does not, by itself, add housing.</li>
+          <li>Design details &mdash; vacancy control, condo-conversion rules, new-construction exemptions &mdash; dominate outcomes.</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Does it reduce overall rental supply? <span class="chip others">empirical disagreement</span></summary>
+        <div class="detail-body small">
+          <p class="muted xsmall" style="margin:0 0 .3rem">An empirical disagreement: sources read the measured effects differently.</p>
+          <p class="position-row"><span class="src">NBER (Diamond et al.):</span> Yes &mdash; a 15% supply reduction among treated San Francisco landlords, and a 5.1% citywide rent rise.</p>
+          <p class="position-row"><span class="src">Urban Institute:</span> Losses come via conversion of existing units, not deterred new construction.</p>
+          <p class="position-row"><span class="src">Manhattan Institute:</span> Yes &mdash; and the cost lands on future renters.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Is the trade-off worth making? <span class="chip others">values disagreement</span></summary>
+        <div class="detail-body small">
+          <p class="muted xsmall" style="margin:0 0 .3rem">A values disagreement: this is about priorities, and no study can settle it.</p>
+          <p class="position-row"><span class="src">Urban Institute:</span> Residential stability is a public good; the transfer to current tenants is worth it.</p>
+          <p class="position-row"><span class="src">Manhattan Institute:</span> It privileges existing leaseholders over newcomers and the young.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <footer class="page">
+    <p><strong>Sources used on this page</strong></p>
+    <ul>
+      <li>Renter cost-burden baseline: U.S. Census Bureau, 2023.</li>
+      <li>Becerra position: CalMatters reporting.</li>
+      <li>Supply-effect research: NBER working paper (Diamond et al.); Urban Institute; Manhattan Institute.</li>
+      <li>Items marked &ldquo;placeholder&rdquo; or &ldquo;sample&rdquo; are unverified and shown for format only.</li>
+    </ul>
+    <p style="margin-top:.6rem">This guide does not endorse candidates or policies. It reports legal authority, documented history, and sourced positions.</p>
+  </footer>
+</main>

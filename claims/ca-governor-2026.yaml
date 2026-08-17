@@ -1,0 +1,111 @@
+# Candidate claims — California Governor, general election 2026-11-03.
+#
+# Claims live separately from primitives on purpose. A primitive is expensive,
+# durable research that outlives any election; a claim is a cheap, perishable
+# pointer from a candidate into that corpus. Mixing them would mean re-researching
+# rent control every time another candidate mentions it.
+#
+# THE STATUS ENUM IS THE POINT. Three independent design explorations and one
+# research pass all converged on the same failure: free-text "position unknown"
+# collapses three completely different facts into one, and a voter guide that
+# does that lies by omission.
+#
+#   sourced             — we found it, quoted it, and cited it
+#   not-yet-researched  — we have not looked. Our gap, not the candidate's.
+#   no-public-position  — we looked and they have not addressed this policy
+#   declined-to-state   — asked directly, declined to answer
+#   contradictory       — sourced statements that conflict; show both, resolve neither
+#
+# `no-public-position` is a finding, not an absence. It is often the most
+# informative cell on the page, and no existing voter guide reports it.
+
+election:
+  id: ca-governor-2026
+  office: Governor of California
+  jurisdiction: CA
+  date: 2026-11-03
+  type: general
+  system: >-
+    Top-two primary held 2026-06-02; the two highest finishers advance regardless
+    of party. Becerra and Hilton advanced from a field of 61.
+
+candidates:
+  - id: becerra-xavier
+    name: Xavier Becerra
+    party: D
+
+  - id: hilton-steve
+    name: Steve Hilton
+    party: R
+
+claims:
+  # ---------------------------------------------------------------- rent stabilization
+  - candidate_id: becerra-xavier
+    primitive_id: rent-stabilization-cap
+    status: sourced
+    stance: supports
+    summary: >-
+      Supports some form of government-imposed rent caps, including extending and
+      enforcing the Tenant Protections Act — California's 2019 AB 1482, which limits
+      annual rent increases and restricts evictions.
+    citation:
+      url: https://calmatters.org/politics/2026/05/california-governor-housing-2026-yimby/
+      title: "Governor YIMBY: In California's unsettled race, most candidates see eye-to-eye on housing"
+      published: 2026-05-15
+      accessed: 2026-08-17
+      verification:
+        tier: auto
+
+  - candidate_id: hilton-steve
+    primitive_id: rent-stabilization-cap
+    status: no-public-position
+    searched_on: 2026-08-17
+    search_note: >-
+      Reviewed his published housing agenda and campaign coverage. His housing
+      platform is entirely supply-side — no statement for or against rent caps was
+      found. Recorded as a finding, not a gap: we looked and it is not there.
+      Re-check before publication; a position stated later must overwrite this.
+
+  # ---------------------------------------------------------------- supply deregulation
+  - candidate_id: hilton-steve
+    primitive_id: ceqa-litigation-restriction
+    status: sourced
+    stance: supports
+    summary: >-
+      Proposes suspending CEQA, PAGA and VMT requirements for ten years, barring
+      private CEQA lawsuits against housing, and capping impact fees on builders.
+      Frames California's cost crisis as caused by regulatory constraint on supply.
+    citation:
+      url: https://calmatters.org/politics/2026/05/california-governor-housing-2026-yimby/
+      title: "Governor YIMBY: In California's unsettled race, most candidates see eye-to-eye on housing"
+      published: 2026-05-15
+      accessed: 2026-08-17
+      verification:
+        tier: auto
+    todo: >-
+      primitive `ceqa-litigation-restriction` is NOT YET WRITTEN. Until it exists
+      this claim has no evidence card and must not render.
+
+  - candidate_id: becerra-xavier
+    primitive_id: ceqa-litigation-restriction
+    status: not-yet-researched
+    search_note: >-
+      Becerra has a stated zoning/supply agenda (pushing cities to zone for
+      apartments, duplexes and condos; emergency financing for ~40,000 approved
+      affordable units). Whether that extends to CEQA litigation restriction
+      specifically has not been checked.
+
+# ---------------------------------------------------------------------------------------
+# STRUCTURAL FINDING — 2026-08-17
+#
+# On housing, these two candidates are not disagreeing. They are answering
+# different questions. Becerra proposes a demand-side tenant protection; Hilton
+# proposes supply-side deregulation. Neither has engaged the other's instrument.
+#
+# A conventional side-by-side comparison table would MANUFACTURE a disagreement
+# here: put "rent control" in a row and Hilton's empty cell reads as opposition,
+# when the truth is he is contesting a different policy entirely. That is a
+# distortion introduced by the layout, not present in the data.
+#
+# Surfacing non-overlap — "these candidates are not having the same argument" —
+# is a first-class product feature and belongs in the design synthesis.
