@@ -1,0 +1,256 @@
+area: housing
+question: "Do statewide caps on annual rent increases help or hurt renters overall, and would cutting back CEQA get more homes built?"
+contested: true
+registered: 2026-08-17
+logged_by: "primary session — this is a record of searches actually run, including dead ends"
+
+slots:
+  official:
+    status: unfilled
+    reason: >-
+      No government scorekeeper has costed or scored a statewide rent cap as a policy.
+      CBO does not score state legislation, and no Legislative Analyst's Office analysis
+      of AB 1482's measured effects was found. This is a real gap in the official record,
+      not an omission on our side — nobody neutral has put a number on it.
+  empirical:
+    status: filled
+    source_id: nber
+  left:
+    status: filled
+    source_id: urban
+  right:
+    status: filled
+    source_id: manhattan
+  state:
+    status: unfilled
+    reason: >-
+      No California-specific study of AB 1482's actual effects since 2019 was found. The
+      best-identified evidence is from San Francisco under a different, older local
+      ordinance. That gap matters and is stated on the page: we are applying a city-level
+      finding to a statewide question, which is exactly the kind of stretch a reader
+      should get to see and discount.
+  baseline:
+    status: filled
+    source_id: census
+
+queries:
+  - q: "rent control research evidence Stanford San Francisco Diamond McQuade housing supply effects"
+    direction: primary
+  - q: "Urban Institute rent control rent stabilization evidence review tenant stability displacement"
+    direction: primary
+    note: "Deliberately seeking the strongest pro-stabilization case."
+  - q: "Manhattan Institute OR AEI rent control housing supply analysis critique"
+    direction: counter
+    note: "Deliberately seeking the strongest case against, so the summary isn't built only from sources sympathetic to the policy."
+  - q: "CEQA reform housing production evidence does CEQA slow housing construction study"
+    direction: primary
+  - q: "rent control state preemption number of states prohibit local rent regulation"
+    direction: primary
+    note: "Ran to pin down a preemption count. Result: sources disagreed, so no count was published."
+
+examined:
+  # ---------------- cited
+  - source: "IGM Economic Experts Panel, Chicago Booth"
+    source_id: igm
+    url: "https://www.kentclarkcenter.org/surveys/rent-control/"
+    disposition: cited
+    finding: >-
+      Asked whether local rent-increase limits had improved the amount and quality of
+      broadly affordable rental housing over three decades, roughly 41 responding
+      economists disagreed or strongly disagreed; 1 agreed.
+    supports_quote: >-
+      Local ordinances that limit rent increases for some rental housing units, such as
+      in New York and San Francisco, have had a positive impact over the past three
+      decades on the amount and quality of broadly affordable rental housing in cities
+      that have used them.
+    method: expert-survey
+    note: "Page renders client-side and intermittently returns an empty body, so the quote is human-attested as well as machine-checked."
+
+  - source: "Diamond, McQuade & Qian (NBER working paper 24181)"
+    source_id: nber
+    url: "https://www.nber.org/papers/w24181"
+    disposition: cited
+    finding: >-
+      San Francisco natural experiment. Covered tenants were about 20% more likely to
+      stay at their address; landlords subject to the rule cut rental housing supply by
+      15%, raising city-wide rents about 5.1%.
+    supports_quote: >-
+      Landlords treated by rent control reduced rental housing supply by 15%, causing a
+      5.1% city-wide rent increase.
+    method: econometric-study
+    note: "Later published in American Economic Review (2019), so peer-reviewed despite the working-paper URL."
+
+  - source: "Urban Institute"
+    source_id: urban
+    url: "https://www.urban.org/urban-wire/will-new-statewide-rent-control-laws-decrease-housing-supply"
+    disposition: cited
+    finding: >-
+      Argues the claim that rent control deters new construction has little empirical
+      support, because most laws exempt new buildings. Concedes losses through condo
+      conversion.
+    supports_quote: >-
+      The first supply-reduction claim alleging rent control's negative effect on new
+      housing development is supported by little evidence.
+    method: meta-analysis
+
+  - source: "Manhattan Institute"
+    source_id: manhattan
+    url: "https://manhattan.institute/article/issues-2020-rent-control-does-not-make-housing-more-affordable"
+    disposition: cited
+    finding: >-
+      Argues rent control transfers wealth to incumbent tenants at the expense of later
+      arrivals; cites New York evidence that uncontrolled rents ran 22–25% above the
+      counterfactual.
+    supports_quote: >-
+      Rent control is not the way to increase the amount of affordable housing, nor is
+      it a solution to poverty, inequality, or segregation.
+    method: case-study
+
+  - source: "U.S. Census Bureau"
+    source_id: census
+    url: "https://www.census.gov/newsroom/press-releases/2024/renter-households-cost-burdened-race.html"
+    disposition: cited
+    finding: "49.7% of US renter households — 21 million of 42.5 million — were cost burdened in 2023."
+    supports_quote: >-
+      Over 21 million renter households spent more than 30% of their income on housing
+      costs in 2023, representing nearly half (49.7%) of the 42.5 million renter households.
+    method: descriptive-data
+
+  - source: "Urban Institute (research publication)"
+    source_id: urban
+    url: "https://www.urban.org/research/publication/rent-control-what-does-research-tell-us-about-effectiveness-local-action"
+    disposition: cited
+    finding: "Used only to source the fact that states increasingly preempt local rent regulation."
+    supports_quote: >-
+      states are increasingly enacting laws that limit or preempt local action in these
+      areas
+    method: legal-analysis
+
+  # ---------------- rejected
+  - source: "SSRN copy of Diamond, McQuade & Qian"
+    url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3097954"
+    disposition: duplicate
+    note: "Same paper as the NBER version already cited."
+
+  - source: "American Economic Review version of Diamond et al."
+    url: "https://www.aeaweb.org/articles?id=10.1257%2Faer.20181289"
+    disposition: duplicate
+    note: >-
+      The peer-reviewed version of the cited paper. Arguably the better citation; kept
+      the NBER URL because it is machine-fetchable and the abstract text matches. Noted
+      as peer-reviewed on the NBER row instead.
+
+  - source: "Cato Institute research brief on Diamond et al."
+    url: "https://www.cato.org/research-briefs-economic-policy/effects-rent-control-expansion-tenants-landlords-inequality"
+    disposition: not-independent
+    note: >-
+      A summary of the NBER paper we already cite, not new evidence. Citing it would
+      have made one study look like two agreeing sources — the exact inflation this log
+      exists to prevent.
+
+  - source: "Streetsblog California — 'Is CEQA Preventing Housing from Being Built?'"
+    url: "https://cal.streetsblog.org/2019/03/13/is-ceqa-preventing-housing-from-being-built-in-california"
+    disposition: not-independent
+    note: "Advocacy journalism reporting other people's studies rather than producing evidence."
+
+  - source: "CEQA Works"
+    url: "https://ceqaworks.org/ceqa-and-housing/"
+    disposition: advocacy-only
+    note: >-
+      A coalition organized specifically to defend CEQA. Its underlying commissioned
+      studies may be sound, but the site states conclusions without exposing method.
+
+  - source: "National Apartment Association — rent control policy page"
+    url: "https://naahq.org/rent-control-policy"
+    disposition: advocacy-only
+    note: "Landlord industry trade association. A party to the dispute, not an analyst of it."
+
+  - source: "Reason Foundation — 'California's small CEQA workarounds aren't enough'"
+    url: "https://reason.org/commentary/californias-small-ceqa-workarounds-arent-enough-to-produce-the-housing-needed/"
+    disposition: contradicts-cited
+    note: >-
+      This is the row a skeptical reader should check. It argues the opposite of the
+      CEQA-skeptical studies we lean on — that CEQA still adds enough delay and risk to
+      kill projects before they start. We did NOT drop it because we disagree: its
+      substance is represented on the site as the right-of-center position on CEQA. It
+      is marked here rather than as `cited` because Reason is not on our registered
+      source roster, so it has no lean label or tier assigned yet. Registering it is a
+      pending task, and until then the site attributes the position without a formal
+      citation. Flagging rather than quietly omitting.
+
+  - source: "NCSL rent control and rent stabilization page"
+    url: "https://www.ncsl.org/human-services/rent-control-and-rent-stabilization"
+    disposition: unverifiable
+    note: >-
+      URL guessed from NCSL's URL pattern and returned 404. Caught by the citation
+      checker before publication. No such page was found to exist. This is why the site
+      publishes no count of preempting states.
+
+  - source: "Commercial rent-control-by-state guides (renttohq, lawdistrict, azibo, commoner-law)"
+    url: "https://www.renttohq.com/resources/laws/rent-control"
+    disposition: out-of-scope
+    note: >-
+      Lead-generation content for landlord and tenant services. Their state counts
+      ranged from 30 to 36 with no methodology, which is precisely why no count is
+      published.
+
+  - source: "Temple Center for Public Health Law Research — housing preemption"
+    url: "https://phlr.temple.edu/news/2025/03/state-preemption-housing-domain-call-more-innovative-approaches"
+    disposition: out-of-scope
+    note: "Concerns preemption generally rather than the effects of rent caps. Not registered as a source."
+
+adversarial:
+  strongest_missing: >-
+    A California-specific evaluation of AB 1482 since 2019. It may not exist yet — the
+    law is recent — but if it does, it would be more relevant to a statewide question
+    than a San Francisco study from a different ordinance. We could not find one, and
+    the site says so rather than implying the San Francisco result transfers cleanly.
+    Second-strongest missing: any Legislative Analyst's Office treatment of statewide
+    rent caps.
+  who_disagrees: >-
+    Tenant-organizing groups would say the evidence base itself is skewed, because
+    economists study price effects on housing markets while the benefits of stability
+    fall on health, schooling and community, which are harder to measure and less often
+    funded for study. That is a serious argument about what gets researched, not just
+    what research found, and we cannot resolve it. It is one reason the site states the
+    supply question and the values question separately instead of collapsing them.
+
+consensus:
+  - "Tenants who stay in a covered unit pay less than they otherwise would and face materially less displacement."
+  - "A rent cap does not by itself add housing; expanding supply is a separate question."
+  - >-
+    How the law is written matters more than the headline percentage — whether new
+    buildings are exempt and whether landlords may convert apartments to condos changes
+    the result more than the cap number does.
+
+disagreement:
+  - question: "Do rent caps shrink the overall supply of rentals?"
+    nature: empirical
+    positions:
+      - { source_id: nber, position: "Yes — a 15% cut among treated San Francisco landlords, through conversion and redevelopment rather than reduced construction." }
+      - { source_id: urban, position: "Not inherently — losses run through conversion, which law design can restrict." }
+      - { source_id: manhattan, position: "Yes, and the cost lands on people who rent later." }
+
+  - question: "Would cutting back CEQA get more homes built?"
+    nature: empirical
+    positions:
+      - { source_id: urban, position: "Cost, financing and local planning rules hold up far more projects than CEQA does." }
+      - { source_id: manhattan, position: "Regulatory delay and litigation risk deter projects before they are proposed." }
+
+values_fork:
+  question: "When rents are capped, people already renting gain and people renting later pay more. Is that trade worth making?"
+  why: >-
+    Every source cited accepts that this trade exists. None of them can settle whether it
+    is the right one, because that is not a question evidence answers.
+  sides:
+    - label: "Yes — staying put is worth protecting"
+      case: >-
+        Being forced to move damages health, schooling and community ties. Protecting
+        people where they already live is a legitimate public aim even when someone
+        else bears the cost.
+      who: "Urban Institute, center-left"
+    - label: "No — it favors whoever got there first"
+      case: >-
+        It puts people who already hold a lease ahead of newcomers and the young, who
+        had no say. That cost is real and the usual framing hides it.
+      who: "Manhattan Institute, right"

@@ -51,6 +51,28 @@ So do Cato, Heritage, Mercatus and CBPP.
 
 **Half of right-of-center sources are bot-blocked, versus one-sixth of left-of-center ones.**
 
+> **CORRECTION, 2026-08-17 — this number was overstated twice and is now measured properly.**
+>
+> It was first computed over only 12 partisan sources, then repeated after the roster grew
+> without being recomputed. Two things have since changed it:
+>
+> 1. **The roster doubled** (31 → 45 sources), which alone moved it to 43% vs 22%.
+> 2. **A real browser reaches most of the "blocked" sites.** These domains refuse plain HTTP
+>    clients but serve a normal browser at human pace, and their `robots.txt` permits it:
+>    **Cato, EPI, data.census.gov, and the IGM panel host**. Only an active Cloudflare
+>    challenge is a genuine wall — **JCT, BLS, CBPP and Mercatus** — and for the federal ones
+>    an official API exists, so nothing needs circumventing.
+>
+> **Measured figure: 29% of right-of-center sources blocked, versus 17% of left-of-center.**
+> The direction of the finding survives; the magnitude does not. It is roughly a 1.7×
+> difference across a small sample, not the 3× originally claimed.
+>
+> The architectural conclusion is unchanged and, if anything, better supported: verification
+> difficulty is not politically neutral, so the balance rule stays a hard build error and
+> hard-to-fetch sources get attested rather than dropped. But the original number should not
+> have been published at that confidence off that sample size — which is the same error the
+> corpus rules exist to catch in *content*, committed in *analysis*.
+
 This matters more than it looks. A pipeline that cites whatever it can automatically verify
 would drift left — not from model judgment, but from pure infrastructure. That is an independent,
 mechanical cousin of the [AEI finding](https://www.aei.org/research-products/report/ai-models-rate-right-think-tanks-lower-in-terms-of-morality-objectivity-and-quality-than-those-on-the-left/)

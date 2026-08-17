@@ -1,4 +1,5 @@
 {
+  "browser_retested": "2026-08-17",
   "domains": {
     "aei.org": {
       "error": "",
@@ -19,6 +20,7 @@
       "verify_via": null
     },
     "bls.gov": {
+      "browser_chars": 536,
       "error": "",
       "html_status": 403,
       "reason": "bot-blocked, no known endpoint",
@@ -46,12 +48,13 @@
       "verify_via": null
     },
     "cato.org": {
+      "browser_chars": 5824,
       "error": "",
       "html_status": 403,
-      "reason": "bot-blocked, no known endpoint",
+      "reason": "HTML blocked to plain HTTP clients; a real browser reaches it, and robots.txt permits",
       "source_id": "cato",
       "text_chars": 81,
-      "tier": "manual",
+      "tier": "browser",
       "verify_via": null
     },
     "cbo.gov": {
@@ -69,6 +72,7 @@
       }
     },
     "cbpp.org": {
+      "browser_chars": 677,
       "error": "",
       "html_status": 403,
       "reason": "bot-blocked, no known endpoint",
@@ -114,12 +118,13 @@
       }
     },
     "data.census.gov": {
+      "browser_chars": 1314,
       "error": "",
       "html_status": 403,
-      "reason": "bot-blocked, no known endpoint",
+      "reason": "HTML blocked to plain HTTP clients; a real browser reaches it, and robots.txt permits",
       "source_id": "census",
       "text_chars": 16,
-      "tier": "manual",
+      "tier": "browser",
       "verify_via": null
     },
     "factcheck.org": {
@@ -159,6 +164,7 @@
       }
     },
     "heritage.org": {
+      "browser_chars": 0,
       "error": "",
       "html_status": 403,
       "reason": "bot-blocked, no known endpoint",
@@ -177,6 +183,7 @@
       "verify_via": null
     },
     "jct.gov": {
+      "browser_chars": 676,
       "error": "",
       "html_status": 403,
       "reason": "bot-blocked, no known endpoint",
@@ -222,6 +229,7 @@
       "verify_via": null
     },
     "mercatus.org": {
+      "browser_chars": 258,
       "error": "",
       "html_status": 403,
       "reason": "bot-blocked, no known endpoint",
@@ -258,12 +266,13 @@
       "verify_via": null
     },
     "research.chicagobooth.edu": {
+      "browser_chars": 13164,
       "error": "",
       "html_status": 200,
-      "reason": "client-rendered (63 chars of text)",
+      "reason": "HTML blocked to plain HTTP clients; a real browser reaches it, and robots.txt permits",
       "source_id": "igm",
       "text_chars": 63,
-      "tier": "manual",
+      "tier": "browser",
       "verify_via": null
     },
     "taxfoundation.org": {
@@ -332,16 +341,24 @@
       "urban.org",
       "usafacts.org"
     ],
+    "browser": [
+      "cato.org",
+      "data.census.gov",
+      "research.chicagobooth.edu"
+    ],
     "manual": [
       "bls.gov",
-      "cato.org",
       "cbpp.org",
-      "data.census.gov",
       "heritage.org",
       "jct.gov",
-      "mercatus.org",
-      "research.chicagobooth.edu"
+      "mercatus.org"
     ]
+  },
+  "tier_meaning": {
+    "api": "HTML blocked; an official machine-readable endpoint exists",
+    "auto": "plain HTTP fetch returns usable prose",
+    "browser": "HTML blocked to plain HTTP; a real browser reaches it at human pace, robots.txt permitting",
+    "manual": "active bot challenge with no open endpoint; needs a named human attestation"
   },
   "user_agent": "Mozilla/5.0 (compatible; VotingResearchAgent/0.1; citation-integrity-check)"
 }

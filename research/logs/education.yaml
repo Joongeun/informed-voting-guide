@@ -1,0 +1,30 @@
+area: education
+question: "Does holding third-graders back help them, and do charter schools improve results?"
+contested: true
+registered: 2026-08-17
+slots:
+  official:  { status: pending }
+  empirical: { status: pending }
+  left:      { status: pending }
+  right:     { status: pending }
+  state:     { status: pending }
+  baseline:  { status: pending }
+queries:
+  # --- (a) grade retention ---
+  - { q: "test-based grade retention third grade reading regression discontinuity long-term outcomes", direction: primary }
+  - { q: "grade retention harms students dropout higher risk evidence against holding back", direction: counter }
+  - { q: "Mississippi Florida third grade reading gate retention effects evaluation", direction: primary }
+  # --- (b) charter schools ---
+  - { q: "charter school effects student achievement lottery study evidence", direction: primary }
+  - { q: "charter schools no better than traditional public schools evidence weak results", direction: counter }
+  - { q: "California charter schools performance PPIC comparison district schools", direction: state }
+  # --- (c) reading instruction ---
+  - { q: "phonics systematic instruction versus whole language evidence National Reading Panel", direction: primary }
+  - { q: "criticism of science of reading phonics overstated evidence limits", direction: counter }
+  # --- baseline / official ---
+  - { q: "California NAEP fourth grade reading proficiency percent below basic", direction: baseline }
+  - { q: "LAO California literacy instruction charter school oversight report", direction: official }
+  # --- candidate policy ---
+  - { q: "Steve Hilton education plan California retention third grade phonics charter teachers", direction: primary }
+  - { q: "Xavier Becerra education policy K-12 schools plan governor 2026", direction: primary }
+examined: []
