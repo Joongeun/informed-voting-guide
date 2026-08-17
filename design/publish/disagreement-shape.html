@@ -1,0 +1,756 @@
+<title>The Shape of the Disagreement</title>
+<style>
+/* ============ THEME TOKENS ============ */
+:root {
+  color-scheme: light;
+  --bg:        #f9f9f7;   /* page plane */
+  --surface:   #fcfcfb;   /* card / chart surface */
+  --ink:       #0b0b0b;   /* primary text + data marks */
+  --ink-2:     #52514e;   /* secondary text */
+  --muted:     #898781;   /* axis labels, captions */
+  --grid:      #e1e0d9;   /* hairline gridlines, hatch */
+  --axis:      #c3c2b7;   /* baselines */
+  --hairline:  rgba(11,11,11,0.10);
+  --wash:      rgba(11,11,11,0.08);   /* panel-span pill fill */
+  --wash-2:    rgba(11,11,11,0.04);   /* subtle field tint */
+  --accent:    #eda100;   /* amber diamond — "yours to decide" icon only, always with a label */
+  --focus:     #0b0b0b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg:        #0d0d0d;
+    --surface:   #1a1a19;
+    --ink:       #ffffff;
+    --ink-2:     #c3c2b7;
+    --muted:     #898781;
+    --grid:      #2c2c2a;
+    --axis:      #383835;
+    --hairline:  rgba(255,255,255,0.12);
+    --wash:      rgba(255,255,255,0.12);
+    --wash-2:    rgba(255,255,255,0.05);
+    --accent:    #c98500;
+    --focus:     #ffffff;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:        #0d0d0d;
+  --surface:   #1a1a19;
+  --ink:       #ffffff;
+  --ink-2:     #c3c2b7;
+  --muted:     #898781;
+  --grid:      #2c2c2a;
+  --axis:      #383835;
+  --hairline:  rgba(255,255,255,0.12);
+  --wash:      rgba(255,255,255,0.12);
+  --wash-2:    rgba(255,255,255,0.05);
+  --accent:    #c98500;
+  --focus:     #ffffff;
+}
+
+/* ============ BASE ============ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  padding: 0 16px 64px;
+}
+.page { max-width: 680px; margin: 0 auto; }
+a { color: inherit; }
+
+.kicker {
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); font-weight: 600;
+}
+h1 { font-size: 27px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 19px; line-height: 1.3; font-weight: 700; }
+h3 { font-size: 16px; font-weight: 650; }
+.small { font-size: 13px; color: var(--ink-2); }
+.tiny  { font-size: 12.5px; color: var(--muted); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 18px 18px 16px;
+}
+.rule { border: 0; border-top: 1px solid var(--hairline); margin: 28px 0; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.02em;
+  border: 1px solid var(--hairline); border-radius: 999px;
+  padding: 3px 10px; color: var(--ink-2); background: var(--surface);
+}
+.chip .glyph { flex: none; }
+
+/* ============ MASTHEAD ============ */
+header.masthead { padding: 26px 0 18px; }
+.brand { font-size: 15px; font-weight: 700; letter-spacing: 0.01em; }
+.brand .wt { font-weight: 400; color: var(--muted); font-size: 12.5px; }
+.race {
+  margin-top: 14px; padding-top: 14px; border-top: 2px solid var(--ink);
+}
+.race .contest { font-size: 14px; color: var(--ink-2); margin-top: 2px; }
+.race .matchup { font-size: 17px; font-weight: 650; margin-top: 6px; }
+.race .matchup .vs { color: var(--muted); font-weight: 400; font-size: 14px; padding: 0 6px; }
+
+/* ============ PRIMITIVE ============ */
+.primitive { margin-top: 26px; }
+.primitive p.plain { margin-top: 10px; font-size: 16.5px; color: var(--ink); }
+.baseline {
+  margin-top: 16px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--hairline); border-radius: 10px;
+  padding: 14px 16px;
+}
+.baseline .value { font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; }
+.baseline .desc { flex: 1 1 220px; font-size: 13.5px; color: var(--ink-2); }
+.baseline .trend { white-space: nowrap; font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+
+/* ============ POSITIONS ============ */
+.positions { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+@media (min-width: 560px) { .positions { grid-template-columns: 1fr 1fr; } }
+.pos-card { padding: 14px 16px; }
+.pos-card .who { font-weight: 700; font-size: 15px; }
+.pos-card .party { color: var(--muted); font-weight: 400; font-size: 13px; }
+.pos-card p { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+.pos-card .src { margin-top: 8px; font-size: 12px; color: var(--muted); }
+.pos-card.placeholder {
+  border-style: dashed; background: transparent;
+}
+.pos-card.placeholder .who { color: var(--ink); }
+.pos-card.placeholder .todo {
+  display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted);
+  border: 1px solid var(--hairline); border-radius: 4px; padding: 1px 6px; margin-bottom: 6px;
+}
+
+/* ============ ASSESSMENT STRIP ============ */
+.assess {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0;
+  border: 1px solid var(--hairline); border-radius: 10px; background: var(--surface);
+  margin-top: 18px; overflow: hidden;
+}
+.assess > div { padding: 12px 14px; }
+.assess > div + div { border-left: 1px solid var(--hairline); }
+.assess .lab { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.assess .val { font-size: 15px; font-weight: 700; margin-top: 3px; }
+.assess .sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+.meter { display: flex; gap: 3px; margin-top: 7px; }
+.meter i {
+  display: block; height: 6px; flex: 1; border-radius: 2px;
+  background: var(--grid);
+}
+.meter i.on { background: var(--ink); }
+@media (max-width: 479px) {
+  .assess { grid-template-columns: 1fr; }
+  .assess > div + div { border-left: 0; border-top: 1px solid var(--hairline); }
+}
+
+/* ============ SHAPE KEY ============ */
+.key { margin-top: 8px; }
+.shapes {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px;
+}
+@media (min-width: 620px) { .shapes { grid-template-columns: repeat(4, 1fr); } }
+.shape-tile {
+  background: var(--surface); border: 1px solid var(--hairline); border-radius: 8px;
+  padding: 10px 10px 12px;
+}
+.shape-tile svg { width: 100%; height: auto; display: block; }
+.shape-tile .nm { font-size: 13px; font-weight: 700; margin-top: 6px; }
+.shape-tile .ex { font-size: 12px; color: var(--ink-2); margin-top: 2px; line-height: 1.4; }
+.legend-row {
+  display: flex; flex-wrap: wrap; gap: 14px 20px; margin-top: 14px;
+  font-size: 12.5px; color: var(--ink-2); align-items: center;
+}
+.legend-row .li { display: inline-flex; align-items: center; gap: 7px; }
+.legend-row svg { flex: none; }
+
+/* ============ CHART SECTIONS ============ */
+section.q { margin-top: 30px; }
+.q-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+.q h2 { margin-top: 4px; }
+.q .verdict { margin-top: 4px; font-size: 14.5px; color: var(--ink-2); }
+.chart-card { margin-top: 12px; padding: 16px 8px 10px; }
+.chart-card svg.chart { width: 100%; max-width: 560px; height: auto; display: block; margin: 0 auto; }
+.chart-cap { font-size: 12.5px; color: var(--muted); padding: 8px 10px 2px; line-height: 1.45; }
+.chart-cap strong { color: var(--ink-2); font-weight: 650; }
+
+/* SVG mark + text classes (inherit tokens) */
+.ax        { stroke: var(--axis); stroke-width: 1; }
+.gl        { stroke: var(--grid); stroke-width: 1; }
+.tick      { stroke: var(--axis); stroke-width: 1; }
+.dot       { fill: var(--ink); }
+.dot-ring  { fill: none; stroke: var(--ink); stroke-width: 2; }   /* case study: hollow */
+.dot-core  { fill: var(--ink); }                                   /* meta-analysis inner */
+.srf       { stroke: var(--surface); stroke-width: 2; }            /* surface ring on overlap */
+.pill      { fill: var(--wash); }
+.hatchline { stroke: var(--grid); stroke-width: 1.5; }
+.hit       { fill: transparent; cursor: pointer; }
+.hit:focus-visible { outline: none; stroke: var(--focus); stroke-width: 2; stroke-dasharray: none; }
+text.axl   { fill: var(--muted); font-size: 11px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+text.band  { fill: var(--ink-2); font-size: 11.5px; font-weight: 600; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+text.mkl   { fill: var(--ink-2); font-size: 11px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+text.note  { fill: var(--muted); font-size: 10.5px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+/* stance list under charts */
+.stances { margin-top: 10px; display: grid; gap: 8px; }
+.stances .row {
+  display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: baseline;
+  font-size: 13.5px; color: var(--ink-2);
+}
+.stances .who { font-weight: 700; color: var(--ink); white-space: nowrap; font-size: 13px; }
+
+/* ============ VALUES SECTION ============ */
+.values-note {
+  display: flex; gap: 9px; align-items: flex-start;
+  border: 1px solid var(--hairline); border-radius: 8px; background: var(--surface);
+  padding: 12px 14px; margin-top: 12px; font-size: 14px; color: var(--ink-2);
+}
+.diamond { flex: none; width: 14px; height: 14px; margin-top: 3px; }
+.diamond path { fill: var(--accent); stroke: var(--ink); stroke-width: 1; }
+.vs-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+@media (min-width: 560px) { .vs-grid { grid-template-columns: 1fr 1fr; } }
+.vs-card { padding: 14px 16px; }
+.vs-card .who { font-size: 13px; font-weight: 700; }
+.vs-card .meta { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+.vs-card p { margin-top: 8px; font-size: 14px; color: var(--ink-2); }
+
+/* ============ TABLE ============ */
+.tbl-wrap { overflow-x: auto; margin-top: 12px; border: 1px solid var(--hairline); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 13px; }
+th, td { text-align: left; padding: 10px 12px; vertical-align: top; border-top: 1px solid var(--hairline); }
+thead th { border-top: 0; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+td .src-nm { font-weight: 650; color: var(--ink); }
+td { color: var(--ink-2); }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ============ TOOLTIP ============ */
+#tip {
+  position: fixed; z-index: 10; max-width: 260px;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--hairline); border-radius: 8px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.14);
+  padding: 10px 12px; font-size: 12.5px; line-height: 1.45;
+  pointer-events: none; opacity: 0; transition: opacity 120ms ease;
+}
+#tip.show { opacity: 1; }
+#tip .t-name { font-weight: 700; font-size: 13px; }
+#tip .t-meta { color: var(--muted); font-size: 11.5px; margin: 2px 0 5px; }
+#tip .t-find { color: var(--ink-2); }
+
+footer.foot { margin-top: 40px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+</style>
+<div class="page">
+
+  <!-- ================= MASTHEAD ================= -->
+  <header class="masthead">
+    <div class="kicker">Prototype &middot; design direction: the shape of the disagreement</div>
+    <div class="brand" style="margin-top:8px;">What Holds Up <span class="wt">&mdash; working title &middot; a nonpartisan evidence guide</span></div>
+    <div class="race">
+      <div class="kicker">California &middot; Governor</div>
+      <div class="matchup">Xavier Becerra <span class="tiny">(D)</span><span class="vs">vs.</span>Steve Hilton <span class="tiny">(R)</span></div>
+      <div class="contest">General election &middot; November 3, 2026</div>
+    </div>
+  </header>
+
+  <!-- ================= PRIMITIVE ================= -->
+  <section class="primitive">
+    <div class="kicker">Policy on the table</div>
+    <h1 style="margin-top:6px;">A statewide cap on annual rent increases</h1>
+    <div class="tiny" style="margin-top:2px;">Also called rent stabilization.</div>
+    <p class="plain">A law limiting how much a landlord can raise rent each year on an existing
+    tenant, usually to a fixed percentage or inflation plus a few points. It does not lower
+    current rents &mdash; it limits how fast they can rise for people who already live somewhere.</p>
+
+    <div class="baseline" role="group" aria-label="Where things stand today">
+      <div>
+        <div class="kicker">Where things stand today</div>
+        <div class="value" style="margin-top:6px;">49.7%</div>
+      </div>
+      <div class="desc">of U.S. renter households are cost-burdened by rent &mdash; 21&nbsp;million of
+        42.5&nbsp;million. United States, 2023. Source: U.S. Census Bureau.</div>
+      <div class="trend" aria-label="Trend: rising">&#9650; rising</div>
+    </div>
+  </section>
+
+  <!-- ================= CANDIDATE POSITIONS ================= -->
+  <section style="margin-top:26px;">
+    <div class="kicker">What the candidates say</div>
+    <div class="positions">
+      <div class="card pos-card">
+        <div class="who">Xavier Becerra <span class="party">(D)</span></div>
+        <p>Supports some form of government-imposed rent caps, including extending and enforcing
+        the Tenant Protections Act &mdash; California&rsquo;s 2019 statewide cap law (AB&nbsp;1482).</p>
+        <div class="src">Source: CalMatters reporting</div>
+      </div>
+      <div class="card pos-card placeholder">
+        <span class="todo">Not yet researched</span>
+        <div class="who">Steve Hilton <span class="party">(R)</span></div>
+        <p>No position is shown until it can be sourced. This guide never infers a stance from
+        party, and an empty box here means exactly what it says.</p>
+        <div class="src">Placeholder &mdash; pending sourced research</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ================= ASSESSMENT STRIP ================= -->
+  <section>
+    <div class="kicker">What the research says about rent caps</div>
+    <div class="assess">
+      <div>
+        <div class="lab">Contested?</div>
+        <div class="val">Yes</div>
+        <div class="sub">but not everywhere &mdash; see the shapes below</div>
+      </div>
+      <div>
+        <div class="lab">Evidence strength</div>
+        <div class="val">Strong</div>
+        <div class="meter" role="img" aria-label="Evidence strength: strong, 4 on a 4-step scale from absent to strong">
+          <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+        </div>
+        <div class="sub">absent &middot; weak &middot; moderate &middot; strong</div>
+      </div>
+      <div>
+        <div class="lab">Sources</div>
+        <div class="val">4</div>
+        <div class="sub">tiers 1&ndash;3, leans across the spectrum</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW TO READ ================= -->
+  <section class="key" style="margin-top:28px;">
+    <h2>How to read the shapes</h2>
+    <p class="small" style="margin-top:6px;">Each mark is one source. It sits <strong>where its
+    politics sit</strong> &mdash; left to right along the bottom &mdash; and <strong>at the answer it
+    reached</strong>, top to bottom. Lean is shown by position, never by color, so the page takes
+    no side. The pattern the marks make <em>is</em> the finding:</p>
+
+    <div class="shapes">
+      <div class="shape-tile">
+        <svg viewBox="0 0 100 56" aria-hidden="true">
+          <line class="gl" x1="10" y1="28" x2="90" y2="28"/>
+          <circle class="dot" cx="20" cy="28" r="4"/><circle class="dot" cx="42" cy="28" r="4"/>
+          <circle class="dot" cx="64" cy="28" r="4"/><circle class="dot" cx="86" cy="28" r="4"/>
+          <line class="ax" x1="10" y1="48" x2="90" y2="48"/>
+        </svg>
+        <div class="nm">One line</div>
+        <div class="ex">Consensus. Sources across the spectrum land on the same answer. Rare &mdash; and worth knowing.</div>
+      </div>
+      <div class="shape-tile">
+        <svg viewBox="0 0 100 56" aria-hidden="true">
+          <line class="gl" x1="10" y1="16" x2="90" y2="16"/>
+          <line class="gl" x1="10" y1="38" x2="90" y2="38"/>
+          <circle class="dot" cx="20" cy="16" r="4"/><circle class="dot" cx="38" cy="16" r="4"/>
+          <circle class="dot" cx="66" cy="38" r="4"/><circle class="dot" cx="86" cy="38" r="4"/>
+          <line class="ax" x1="10" y1="48" x2="90" y2="48"/>
+        </svg>
+        <div class="nm">A clean split</div>
+        <div class="ex">The answer tracks the source&rsquo;s politics. Usually a values question wearing an empirical costume.</div>
+      </div>
+      <div class="shape-tile">
+        <svg viewBox="0 0 100 56" aria-hidden="true">
+          <line class="gl" x1="10" y1="16" x2="90" y2="16"/>
+          <line class="gl" x1="10" y1="38" x2="90" y2="38"/>
+          <circle class="dot" cx="20" cy="16" r="4"/><circle class="dot" cx="42" cy="38" r="4"/>
+          <circle class="dot" cx="64" cy="16" r="4"/><circle class="dot" cx="86" cy="16" r="4"/>
+          <line class="ax" x1="10" y1="48" x2="90" y2="48"/>
+        </svg>
+        <div class="nm">A crossed split</div>
+        <div class="ex">Disagreement cuts <em>across</em> lean lines &mdash; the evidence itself is unsettled, not the politics.</div>
+      </div>
+      <div class="shape-tile">
+        <svg viewBox="0 0 100 56" aria-hidden="true">
+          <rect x="10" y="8" width="80" height="34" rx="4" fill="none" stroke="var(--grid)" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <text class="note" x="50" y="29" text-anchor="middle">no studies yet</text>
+          <line class="ax" x1="10" y1="48" x2="90" y2="48"/>
+        </svg>
+        <div class="nm">An empty field</div>
+        <div class="ex">Nobody has studied it. An honest and common answer &mdash; shown as absence, never papered over.</div>
+      </div>
+    </div>
+
+    <div class="legend-row" role="list" aria-label="Mark glyphs by research method">
+      <span class="li" role="listitem">
+        <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><rect class="pill" x="0" y="1" width="22" height="10" rx="5"/></svg>
+        expert panel survey <span class="tiny">(a bar spanning the axis &mdash; the panel mixes leans)</span>
+      </span>
+      <span class="li" role="listitem">
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle class="dot" cx="7" cy="7" r="6"/></svg>
+        econometric study <span class="tiny">(measured outcomes)</span>
+      </span>
+      <span class="li" role="listitem">
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle class="dot-ring" cx="7" cy="7" r="5.5"/><circle class="dot-core" cx="7" cy="7" r="2.2"/></svg>
+        meta-analysis <span class="tiny">(a study of many studies)</span>
+      </span>
+      <span class="li" role="listitem">
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle class="dot-ring" cx="7" cy="7" r="5.5"/></svg>
+        case study <span class="tiny">(one place, examined closely)</span>
+      </span>
+    </div>
+    <p class="tiny" style="margin-top:10px;">Bigger marks = higher-tier sources. Tier&nbsp;1: primary
+    scorekeeper &middot; Tier&nbsp;2: credible analysis &middot; Tier&nbsp;3: viewpoint research (has a
+    perspective; still checkable). Sources that are neutral by mandate would sit in a marked lane
+    off the spectrum &mdash; none appear on this page. Tap or focus any mark for its finding.</p>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ================= CONSENSUS ================= -->
+  <section class="q">
+    <div class="q-head">
+      <span class="chip">
+        <svg class="glyph" width="26" height="10" viewBox="0 0 26 10" aria-hidden="true">
+          <line class="gl" x1="1" y1="5" x2="25" y2="5"/>
+          <circle class="dot" cx="4" cy="5" r="2.4"/><circle class="dot" cx="13" cy="5" r="2.4"/><circle class="dot" cx="22" cy="5" r="2.4"/>
+        </svg>
+        Shape: one line &mdash; consensus
+      </span>
+    </div>
+    <h2>Does a rent cap, by itself, add housing?</h2>
+    <p class="verdict">No &mdash; and sources from across the spectrum land on that answer together.</p>
+
+    <div class="card chart-card">
+      <svg class="chart" viewBox="0 0 360 156" role="img"
+           aria-label="Consensus chart. All four sources, from center-left to right plus a mixed-lean economist panel, sit on one agreement line: rent stabilization does not by itself add housing.">
+        <text class="note" x="180" y="18" text-anchor="middle">IGM economist panel &middot; Tier 1 &middot; spans leans</text>
+        <text class="note" x="180" y="32" text-anchor="middle">41 disagreed that local caps helped affordable supply &middot; 1 agreed</text>
+
+        <!-- the single agreement line -->
+        <line class="gl" x1="32" y1="70" x2="328" y2="70"/>
+
+        <!-- IGM: mixed-panel pill spanning the lean axis -->
+        <rect class="pill" x="40" y="62" width="280" height="16" rx="8"/>
+
+        <!-- dots on the same line, surface-ringed where they cross the pill -->
+        <circle class="srf" cx="110" cy="70" r="9.5" fill="none"/>
+        <circle class="dot-ring" cx="110" cy="70" r="7"/><circle class="dot-core" cx="110" cy="70" r="2.8"/>
+        <circle class="srf" cx="180" cy="70" r="10" fill="none"/>
+        <circle class="dot" cx="180" cy="70" r="7.5"/>
+        <circle class="srf" cx="320" cy="70" r="8.5" fill="none"/>
+        <circle class="dot-ring" cx="320" cy="70" r="6"/>
+
+        <text class="mkl" x="110" y="98" text-anchor="middle">Urban Inst. &middot; T2</text>
+        <text class="mkl" x="180" y="112" text-anchor="middle">NBER study &middot; T2</text>
+        <text class="mkl" x="328" y="98" text-anchor="end">Manhattan Inst. &middot; T3</text>
+
+        <!-- lean axis -->
+        <line class="ax" x1="40" y1="128" x2="320" y2="128"/>
+        <line class="tick" x1="40" y1="128" x2="40" y2="132"/>
+        <line class="tick" x1="110" y1="128" x2="110" y2="132"/>
+        <line class="tick" x1="180" y1="128" x2="180" y2="132"/>
+        <line class="tick" x1="250" y1="128" x2="250" y2="132"/>
+        <line class="tick" x1="320" y1="128" x2="320" y2="132"/>
+        <text class="axl" x="40" y="146" text-anchor="middle">Left</text>
+        <text class="axl" x="180" y="146" text-anchor="middle">Center</text>
+        <text class="axl" x="320" y="146" text-anchor="middle">Right</text>
+
+        <!-- hit targets (drawn last) -->
+        <circle class="hit" cx="110" cy="70" r="17" tabindex="0" role="button"
+          aria-label="Urban Institute, center-left, tier 2, meta-analysis. Agrees rent stabilization does not by itself add housing."
+          data-name="Urban Institute" data-meta="Center-left &middot; Tier 2 &middot; meta-analysis"
+          data-find="Tenant benefits &mdash; reduced rent burden, protection from displacement &mdash; are well documented. Rent stabilization is not a supply policy."/>
+        <circle class="hit" cx="180" cy="70" r="17" tabindex="0" role="button"
+          aria-label="NBER study by Diamond, McQuade and Qian, center, tier 2, econometric study. Agrees rent stabilization does not by itself add housing."
+          data-name="NBER &mdash; Diamond, McQuade &amp; Qian" data-meta="Center &middot; Tier 2 &middot; econometric study (San Francisco)"
+          data-find="Covered tenants were about 20% more likely to stay in place &mdash; but the law added no housing, and treated landlords cut rental supply."/>
+        <circle class="hit" cx="320" cy="70" r="17" tabindex="0" role="button"
+          aria-label="Manhattan Institute, right, tier 3, case study. Agrees rent stabilization does not by itself add housing."
+          data-name="Manhattan Institute" data-meta="Right &middot; Tier 3 &middot; case study (New York City)"
+          data-find="Rent control transfers wealth to incumbent tenants; it does not create housing."/>
+        <rect class="hit" x="40" y="54" width="280" height="14" tabindex="0" role="button"
+          aria-label="IGM Economic Experts Panel, mixed leans, tier 1, expert survey. 41 economists disagreed that local rent caps improved affordable housing supply over three decades; 1 agreed."
+          data-name="IGM Economic Experts Panel" data-meta="Mixed-lean panel &middot; Tier 1 &middot; expert survey"
+          data-find="Asked whether local rent-increase limits improved the amount and quality of broadly affordable rental housing over three decades: roughly 41 responding economists disagreed or strongly disagreed; 1 agreed."/>
+      </svg>
+      <div class="chart-cap"><strong>One line.</strong> A mixed-lean panel of economists (the wide bar)
+      and three sources from center-left to right all sit on the same answer. Lean is the position
+      along the bottom &mdash; not a color.</div>
+    </div>
+
+    <div class="stances">
+      <div class="row"><span class="who">Also undisputed</span><span>Tenants who stay in a covered unit benefit.</span></div>
+      <div class="row"><span class="who">Also undisputed</span><span>Design details &mdash; what&rsquo;s exempt, what conversions are allowed &mdash; dominate the outcomes.</span></div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ================= DISAGREEMENT 1: EMPIRICAL ================= -->
+  <section class="q">
+    <div class="q-head">
+      <span class="chip">
+        <svg class="glyph" width="26" height="14" viewBox="0 0 26 14" aria-hidden="true">
+          <circle class="dot" cx="4" cy="4" r="2.4"/><circle class="dot" cx="13" cy="10" r="2.4"/><circle class="dot" cx="22" cy="4" r="2.4"/>
+        </svg>
+        Shape: crossed split &mdash; evidence unsettled
+      </span>
+      <span class="chip">Nature: empirical &mdash; more evidence could settle this</span>
+    </div>
+    <h2>Does a rent cap shrink the overall supply of rentals?</h2>
+    <p class="verdict">Sources disagree &mdash; and the disagreement <em>crosses</em> lean lines, so this
+    is a live research question, not a partisan reflex.</p>
+
+    <div class="card chart-card">
+      <svg class="chart" viewBox="0 0 360 244" role="img"
+           aria-label="Disagreement chart. On 'yes, reduces supply': the NBER study, a center source, and the Manhattan Institute, a right source. On 'not inherently, depends on design': the Urban Institute, a center-left source. The split does not follow political lean.">
+        <!-- stance band: yes -->
+        <text class="band" x="40" y="52">Finds: yes &mdash; supply shrinks</text>
+        <line class="gl" x1="32" y1="78" x2="328" y2="78"/>
+        <circle class="srf" cx="180" cy="78" r="10" fill="none"/>
+        <circle class="dot" cx="180" cy="78" r="7.5"/>
+        <circle class="srf" cx="320" cy="78" r="8.5" fill="none"/>
+        <circle class="dot-ring" cx="320" cy="78" r="6"/>
+        <text class="mkl" x="180" y="103" text-anchor="middle">NBER &middot; T2 &middot; &minus;15% among treated landlords</text>
+        <text class="mkl" x="328" y="120" text-anchor="end">Manhattan Inst. &middot; T3</text>
+
+        <!-- stance band: not inherently -->
+        <text class="band" x="40" y="146">Finds: not inherently &mdash; depends on the law&rsquo;s design</text>
+        <line class="gl" x1="32" y1="172" x2="328" y2="172"/>
+        <circle class="srf" cx="110" cy="172" r="9.5" fill="none"/>
+        <circle class="dot-ring" cx="110" cy="172" r="7"/><circle class="dot-core" cx="110" cy="172" r="2.8"/>
+        <text class="mkl" x="110" y="197" text-anchor="middle">Urban Inst. &middot; T2</text>
+
+        <!-- lean axis -->
+        <line class="ax" x1="40" y1="216" x2="320" y2="216"/>
+        <line class="tick" x1="40" y1="216" x2="40" y2="220"/>
+        <line class="tick" x1="110" y1="216" x2="110" y2="220"/>
+        <line class="tick" x1="180" y1="216" x2="180" y2="220"/>
+        <line class="tick" x1="250" y1="216" x2="250" y2="220"/>
+        <line class="tick" x1="320" y1="216" x2="320" y2="220"/>
+        <text class="axl" x="40" y="234" text-anchor="middle">Left</text>
+        <text class="axl" x="180" y="234" text-anchor="middle">Center</text>
+        <text class="axl" x="320" y="234" text-anchor="middle">Right</text>
+
+        <!-- hit targets -->
+        <circle class="hit" cx="180" cy="78" r="17" tabindex="0" role="button"
+          aria-label="NBER study, center, tier 2, econometric study. Finds yes: treated landlords cut rental supply 15 percent, via conversion and redevelopment rather than reduced construction; citywide rents rose 5.1 percent."
+          data-name="NBER &mdash; Diamond, McQuade &amp; Qian" data-meta="Center &middot; Tier 2 &middot; econometric study (San Francisco natural experiment)"
+          data-find="Yes: treated landlords cut rental supply 15% &mdash; through conversion and redevelopment, not reduced construction. Citywide rents rose 5.1%."/>
+        <circle class="hit" cx="320" cy="78" r="17" tabindex="0" role="button"
+          aria-label="Manhattan Institute, right, tier 3, case study. Finds yes, and the cost lands on future renters: New York City uncontrolled rents ran 22 to 25 percent above the counterfactual."
+          data-name="Manhattan Institute" data-meta="Right &middot; Tier 3 &middot; case study (New York City)"
+          data-find="Yes &mdash; and the cost lands on future renters: NYC uncontrolled rents ran 22&ndash;25% above the counterfactual; about 21% of renters ended up badly mismatched to their units."/>
+        <circle class="hit" cx="110" cy="172" r="17" tabindex="0" role="button"
+          aria-label="Urban Institute, center-left, tier 2, meta-analysis. Finds not inherently: the claim that rent control deters new construction has little empirical support since most laws exempt new buildings; losses come through condo conversion and are avoidable by design."
+          data-name="Urban Institute" data-meta="Center-left &middot; Tier 2 &middot; meta-analysis"
+          data-find="Not inherently: the claim that rent control deters new construction has little empirical support &mdash; most laws exempt new buildings. Losses come through condo conversion, which design can restrict."/>
+      </svg>
+      <div class="chart-cap"><strong>A crossed split.</strong> A center source and a right source land
+      together on &ldquo;yes&rdquo;; a center-left source lands on &ldquo;depends on design.&rdquo; If this were
+      politics in disguise, the marks would sort left-high, right-low. They don&rsquo;t.</div>
+    </div>
+
+    <div class="stances">
+      <div class="row"><span class="who">Where it narrows</span><span>All three agree losses run through
+      <em>conversion</em> of existing rentals, not a construction slowdown &mdash; the open question is whether
+      law design can close that path. That is testable, which is why this stays an empirical dispute.</span></div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ================= DISAGREEMENT 2: VALUES ================= -->
+  <section class="q">
+    <div class="q-head">
+      <span class="chip">
+        <svg class="glyph diamond" viewBox="0 0 14 14" aria-hidden="true" style="width:12px;height:12px;margin-top:0;">
+          <path d="M7 1 L13 7 L7 13 L1 7 Z"/>
+        </svg>
+        Nature: values &mdash; no study can settle this
+      </span>
+    </div>
+    <h2>Is protecting current tenants worth the cost to future renters?</h2>
+    <p class="verdict">Here the sources largely agree on <em>what happens</em>. They disagree about
+    <em>who should come first</em> &mdash; and that is not a gap in the research.</p>
+
+    <div class="card chart-card">
+      <svg class="chart" viewBox="0 0 360 176" role="img"
+           aria-label="Values disagreement. The evidence field is hatched out: studies can describe this trade-off but cannot settle it. The Urban Institute, center-left, and the Manhattan Institute, right, sit on the lean axis with their positions stated below.">
+        <defs>
+          <pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)">
+            <line class="hatchline" x1="0" y1="0" x2="0" y2="8"/>
+          </pattern>
+        </defs>
+        <!-- the evidence field, struck out -->
+        <rect x="40" y="16" width="280" height="88" rx="6" fill="url(#hatch)"/>
+        <rect x="72" y="44" width="216" height="34" rx="5" fill="var(--surface)"/>
+        <text class="note" x="180" y="58" text-anchor="middle">no evidence axis here &mdash;</text>
+        <text class="note" x="180" y="72" text-anchor="middle">studies describe this trade; they can&rsquo;t settle it</text>
+
+        <!-- marks pinned to the lean axis itself -->
+        <circle class="srf" cx="110" cy="132" r="9.5" fill="none"/>
+        <circle class="dot-ring" cx="110" cy="132" r="7"/><circle class="dot-core" cx="110" cy="132" r="2.8"/>
+        <circle class="srf" cx="320" cy="132" r="8.5" fill="none"/>
+        <circle class="dot-ring" cx="320" cy="132" r="6"/>
+
+        <line class="ax" x1="40" y1="132" x2="320" y2="132"/>
+        <line class="tick" x1="40" y1="132" x2="40" y2="136"/>
+        <line class="tick" x1="180" y1="132" x2="180" y2="136"/>
+        <line class="tick" x1="250" y1="132" x2="250" y2="136"/>
+        <text class="axl" x="40" y="152" text-anchor="middle">Left</text>
+        <text class="axl" x="180" y="152" text-anchor="middle">Center</text>
+        <text class="axl" x="320" y="152" text-anchor="middle">Right</text>
+        <text class="mkl" x="110" y="168" text-anchor="middle">Urban Inst. &middot; T2</text>
+        <text class="mkl" x="328" y="168" text-anchor="end">Manhattan Inst. &middot; T3</text>
+
+        <!-- hit targets -->
+        <circle class="hit" cx="110" cy="132" r="17" tabindex="0" role="button"
+          aria-label="Urban Institute, center-left, tier 2. Position: residential stability is itself a public good, with effects on health, schooling, and community."
+          data-name="Urban Institute" data-meta="Center-left &middot; Tier 2 &middot; meta-analysis"
+          data-find="Residential stability is itself a public good &mdash; with effects on health, schooling, and community."/>
+        <circle class="hit" cx="320" cy="132" r="17" tabindex="0" role="button"
+          aria-label="Manhattan Institute, right, tier 3. Position: it privileges whoever already holds a lease over newcomers and the young, regressive in a way the framing hides."
+          data-name="Manhattan Institute" data-meta="Right &middot; Tier 3 &middot; case study"
+          data-find="It privileges whoever already holds a lease over newcomers and the young &mdash; regressive in a way the framing hides."/>
+      </svg>
+      <div class="chart-cap"><strong>The field is closed.</strong> When a disagreement is about values,
+      the vertical &ldquo;what the evidence finds&rdquo; axis disappears &mdash; there is nothing for more
+      research to measure the answer against. The marks drop to the baseline: only the voices and
+      where they stand remain.</div>
+    </div>
+
+    <div class="vs-grid">
+      <div class="card vs-card">
+        <div class="who">Urban Institute</div>
+        <div class="meta">Center-left &middot; Tier 2</div>
+        <p>Residential stability is itself a public good &mdash; with effects on health, schooling,
+        and community.</p>
+      </div>
+      <div class="card vs-card">
+        <div class="who">Manhattan Institute</div>
+        <div class="meta">Right &middot; Tier 3</div>
+        <p>It privileges whoever already holds a lease over newcomers and the young &mdash;
+        regressive in a way the framing hides.</p>
+      </div>
+    </div>
+
+    <div class="values-note">
+      <svg class="diamond" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1 L13 7 L7 13 L1 7 Z"/></svg>
+      <div><strong>This one is yours to decide.</strong> Both descriptions can be true at once. Whether
+      the trade is worth making is a judgment about priorities &mdash; the kind of question an election,
+      not a study, exists to answer.</div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ================= SOURCE TABLE ================= -->
+  <section>
+    <h2>Every source on this page</h2>
+    <p class="tiny" style="margin-top:4px;">The same information as the charts, in plain rows. Lean
+    and tier are disclosed for every source; none of it is encoded in color.</p>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Source table, scrolls horizontally on small screens">
+      <table>
+        <thead>
+          <tr><th>Source</th><th>Lean</th><th class="num">Tier</th><th>Method</th><th>Key finding</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="src-nm">IGM Economic Experts Panel</span></td>
+            <td>Mixed panel</td><td class="num">1</td><td>Expert survey</td>
+            <td>Asked whether local rent-increase limits improved the amount and quality of broadly
+            affordable rental housing over three decades: roughly 41 responding economists disagreed
+            or strongly disagreed; 1 agreed.</td>
+          </tr>
+          <tr>
+            <td><span class="src-nm">NBER &mdash; Diamond, McQuade &amp; Qian</span></td>
+            <td>Center</td><td class="num">2</td><td>Econometric study</td>
+            <td>San Francisco natural experiment: covered tenants ~20% more likely to stay; treated
+            landlords cut rental supply 15%; citywide rents rose 5.1%.</td>
+          </tr>
+          <tr>
+            <td><span class="src-nm">Urban Institute</span></td>
+            <td>Center-left</td><td class="num">2</td><td>Meta-analysis</td>
+            <td>Little empirical support for the claim that rent control deters new construction,
+            since most laws exempt new buildings; tenant benefits well documented; concedes losses
+            via condo conversion.</td>
+          </tr>
+          <tr>
+            <td><span class="src-nm">Manhattan Institute</span></td>
+            <td>Right</td><td class="num">3</td><td>Case study</td>
+            <td>Rent control transfers wealth to incumbent tenants at the expense of later arrivals;
+            NYC uncontrolled rents ran 22&ndash;25% above counterfactual; ~21% of NYC renters badly
+            mismatched to their units.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Prototype for design review. Findings shown are drawn from the sources named above; candidate
+    positions are shown only where they can be sourced, and marked as placeholders otherwise.
+    Disagreements are tagged by nature: <strong>empirical</strong> (more evidence could settle it),
+    <strong>modeling assumption</strong> (depends on choices inside a forecast),
+    <strong>values</strong> (a judgment about priorities &mdash; yours to make), or
+    <strong>legal</strong> (courts will decide). This page describes evidence. It does not endorse
+    candidates or policies.</p>
+  </footer>
+</div>
+
+<div id="tip" role="status" aria-hidden="true">
+  <div class="t-name"></div>
+  <div class="t-meta"></div>
+  <div class="t-find"></div>
+</div>
+<script>
+(function () {
+  var tip = document.getElementById('tip');
+  var nameEl = tip.querySelector('.t-name');
+  var metaEl = tip.querySelector('.t-meta');
+  var findEl = tip.querySelector('.t-find');
+  var current = null;
+
+  function show(el) {
+    current = el;
+    nameEl.innerHTML = el.getAttribute('data-name') || '';
+    metaEl.innerHTML = el.getAttribute('data-meta') || '';
+    findEl.innerHTML = el.getAttribute('data-find') || '';
+    tip.classList.add('show');
+    tip.setAttribute('aria-hidden', 'false');
+    position(el);
+  }
+  function position(el) {
+    var r = el.getBoundingClientRect();
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var x = r.left + r.width / 2 - tw / 2;
+    x = Math.max(8, Math.min(x, window.innerWidth - tw - 8));
+    var y = r.top - th - 10;
+    if (y < 8) y = r.bottom + 10;
+    tip.style.left = x + 'px';
+    tip.style.top = y + 'px';
+  }
+  function hide() {
+    current = null;
+    tip.classList.remove('show');
+    tip.setAttribute('aria-hidden', 'true');
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.hit'), function (el) {
+    el.addEventListener('mouseenter', function () { show(el); });
+    el.addEventListener('mouseleave', hide);
+    el.addEventListener('focus', function () { show(el); });
+    el.addEventListener('blur', hide);
+    el.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (current === el) { hide(); } else { show(el); }
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') hide();
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.hit')) hide();
+  });
+  window.addEventListener('scroll', function () { if (current) position(current); }, { passive: true });
+})();
+</script>
