@@ -1,0 +1,347 @@
+{
+  "domains": {
+    "aei.org": {
+      "error": "",
+      "html_status": 200,
+      "reason": "",
+      "source_id": "aei",
+      "text_chars": 7791,
+      "tier": "auto",
+      "verify_via": null
+    },
+    "bea.gov": {
+      "error": "",
+      "html_status": 200,
+      "reason": "",
+      "source_id": "bea",
+      "text_chars": 8171,
+      "tier": "auto",
+      "verify_via": null
+    },
+    "bls.gov": {
+      "error": "",
+      "html_status": 403,
+      "reason": "bot-blocked, no known endpoint",
+      "source_id": "bls",
+      "text_chars": 551,
+      "tier": "manual",
+      "verify_via": null
+    },
+    "brookings.edu": {
+      "error": "",
+      "html_status": 200,
+      "reason": "",
+      "source_id": "brookings",
+      "text_chars": 7277,
+      "tier": "auto",
+      "verify_via": null
+    },
+    "budgetmodel.wharton.upenn.edu": {
+      "error": "",
+      "html_status": 200,
+      "reason": "",
+      "source_id": "pwbm",
+      "text_chars": 10535,
+      "tier": "auto",
+      "verify_via": null
+    },
+    "cato.org": {
+      "error": "",
+      "html_status": 403,
+      "reason": "bot-blocked, no known endpoint",
+      "source_id": "cato",
+      "text_chars": 81,
+      "tier": "manual",
+      "verify_via": null
+    },
+    "cbo.gov": {
+      "error": "",
+      "html_status": 403,
+      "reason": "",
+      "source_id": "cbo",
+      "text_chars": 51,
+      "tier": "api",
+      "verify_via": {
+        "endpoint": "https://www.cbo.gov/publications/all/rss.xml",
+        "kind": "rss",
+        "note": "Feed lists titles/links/descriptions. Individual /publication/<id> pages still 403 \u2014 deep quotes need manual verification.",
+        "probe_status": 200
+      }
+    },
+    "cbpp.org": {
+      "error": "",
+      "html_status": 403,
+      "reason": "bot-blocked, no known endpoint",
+      "source_id": "cbpp",
+      "text_chars": 16,
+      "tier": "manual",
+      "verify_via": null
+    },
+    "census.gov": {
+      "error": "",
+      "html_status": 200,
+      "reason": "",
+      "source_id": "census",
+      "text_chars": 9422,
+      "tier": "auto",
+      "verify_via": {
+        "endpoint": "https://api.census.gov/data/2023/acs/acs1?get=NAME&for=state:*",
+        "kind": "api",
+        "note": "ACS API returns the underlying figures directly \u2014 prefer it over press releases for baselines."
+      }
+    },
+    "crfb.org": {
+      "error": "",
+      "html_status": 200,
+      "reason": "",
+      "source_id": "crfb",
+      "text_chars": 4299,
+      "tier": "auto",
+      "verify_via": null
+    },
+    "crsreports.congress.gov": {
+      "error": "",
+      "html_status": 403,
+      "reason": "",
+      "source_id": "crs",
+      "text_chars": 16,
+      "tier": "api",
+      "verify_via": {
+        "endpoint": "https://api.govinfo.gov/collections?api_key=DEMO_KEY",
+        "kind": "api",
+        "note": "CRS reports mirrored in govinfo; requires an api.data.gov key.",
+        "probe_status": 200
+      }
+    },
+    "data.census.gov": {
+      "error": "",
+      "html_status": 403,
+      "reason": "bot-blocked, no known endpoint",
+      "source_id": "census",
+      "text_chars": 16,
+      "tier": "manual",
+      "verify_via": null
+    },
+    "factcheck.org": {
+      "error": "",
+      "html_status": 200,
+      "reason": "",
+      "source_id": "factcheck_org",
+      "text_chars": 6745,
+      "tier": "auto",
+      "verify_via": null
+    },
+    "fred.stlouisfed.org": {
+      "error": "",
+      "html_status": 200,
+      "reason": "",
+      "source_id": "fred",
+      "text_chars": 3777,
+      "tier": "auto",
+      "verify_via": {
+        "endpoint": "https://api.stlouisfed.org/fred/releases?file_type=json",
+        "kind": "api",
+        "note": "Requires a free FRED API key."
+      }
+    },
+    "gao.gov": {
+      "error": "",
+      "html_status": 403,
+      "reason": "",
+      "source_id": "gao",
+      "text_chars": 285,
+      "tier": "api",
+      "verify_via": {
+        "endpoint": "https://www.gao.gov/rss/reports.xml",
+        "kind": "rss",
+        "note": "Report feed reachable; report bodies are PDFs.",
+        "probe_status": 200
+      }
+    },
+    "heritage.org": {
+      "error": "",
+      "html_status": 403,
+      "reason": "bot-blocked, no known endpoint",
+      "source_id": "heritage",
+      "text_chars": 16,
+      "tier": "manual",
+      "verify_via": null
+    },
+    "itep.org": {
+      "error": "",
+      "html_status": 200,
+      "reason": "",
+      "source_id": "itep",
+      "text_chars": 8766,
+      "tier": "auto",
+      "verify_via": null
+    },
+    "jct.gov": {
+      "error": "",
+      "html_status": 403,
+      "reason": "bot-blocked, no known endpoint",
+      "source_id": "jct",
+      "text_chars": 16,
+      "tier": "manual",
+      "verify_via": null
+    },
+    "kentclarkcenter.org": {
+      "error": "",
+      "html_status": 200,
+      "reason": "",
+      "source_id": "igm",
+      "text_chars": 9277,
+      "tier": "auto",
+      "verify_via": null
+    },
+    "kff.org": {
+      "error": "",
+      "html_status": 200,
+      "reason": "",
+      "source_id": "kff",
+      "text_chars": 7314,
+      "tier": "auto",
+      "verify_via": null
+    },
+    "manhattan-institute.org": {
+      "error": "",
+      "html_status": 200,
+      "reason": "",
+      "source_id": "manhattan",
+      "text_chars": 6525,
+      "tier": "auto",
+      "verify_via": null
+    },
+    "manhattan.institute": {
+      "error": "",
+      "html_status": 200,
+      "reason": "",
+      "source_id": "manhattan",
+      "text_chars": 6525,
+      "tier": "auto",
+      "verify_via": null
+    },
+    "mercatus.org": {
+      "error": "",
+      "html_status": 403,
+      "reason": "bot-blocked, no known endpoint",
+      "source_id": "mercatus",
+      "text_chars": 16,
+      "tier": "manual",
+      "verify_via": null
+    },
+    "nber.org": {
+      "error": "",
+      "html_status": 200,
+      "reason": "",
+      "source_id": "nber",
+      "text_chars": 13226,
+      "tier": "auto",
+      "verify_via": null
+    },
+    "ncsl.org": {
+      "error": "",
+      "html_status": 200,
+      "reason": "",
+      "source_id": "ncsl",
+      "text_chars": 3980,
+      "tier": "auto",
+      "verify_via": null
+    },
+    "politifact.com": {
+      "error": "",
+      "html_status": 200,
+      "reason": "",
+      "source_id": "politifact",
+      "text_chars": 7986,
+      "tier": "auto",
+      "verify_via": null
+    },
+    "research.chicagobooth.edu": {
+      "error": "",
+      "html_status": 200,
+      "reason": "client-rendered (63 chars of text)",
+      "source_id": "igm",
+      "text_chars": 63,
+      "tier": "manual",
+      "verify_via": null
+    },
+    "taxfoundation.org": {
+      "error": "",
+      "html_status": 200,
+      "reason": "",
+      "source_id": "taxfoundation",
+      "text_chars": 11439,
+      "tier": "auto",
+      "verify_via": null
+    },
+    "taxpolicycenter.org": {
+      "error": "",
+      "html_status": 200,
+      "reason": "",
+      "source_id": "tpc",
+      "text_chars": 1721,
+      "tier": "auto",
+      "verify_via": null
+    },
+    "urban.org": {
+      "error": "",
+      "html_status": 200,
+      "reason": "",
+      "source_id": "urban",
+      "text_chars": 8095,
+      "tier": "auto",
+      "verify_via": null
+    },
+    "usafacts.org": {
+      "error": "",
+      "html_status": 200,
+      "reason": "",
+      "source_id": "usafacts",
+      "text_chars": 6079,
+      "tier": "auto",
+      "verify_via": null
+    }
+  },
+  "probed": "2026-08-17",
+  "summary": {
+    "api": [
+      "cbo.gov",
+      "crsreports.congress.gov",
+      "gao.gov"
+    ],
+    "auto": [
+      "aei.org",
+      "bea.gov",
+      "brookings.edu",
+      "budgetmodel.wharton.upenn.edu",
+      "census.gov",
+      "crfb.org",
+      "factcheck.org",
+      "fred.stlouisfed.org",
+      "itep.org",
+      "kentclarkcenter.org",
+      "kff.org",
+      "manhattan-institute.org",
+      "manhattan.institute",
+      "nber.org",
+      "ncsl.org",
+      "politifact.com",
+      "taxfoundation.org",
+      "taxpolicycenter.org",
+      "urban.org",
+      "usafacts.org"
+    ],
+    "manual": [
+      "bls.gov",
+      "cato.org",
+      "cbpp.org",
+      "data.census.gov",
+      "heritage.org",
+      "jct.gov",
+      "mercatus.org",
+      "research.chicagobooth.edu"
+    ]
+  },
+  "user_agent": "Mozilla/5.0 (compatible; VotingResearchAgent/0.1; citation-integrity-check)"
+}

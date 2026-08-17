@@ -1,0 +1,452 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://votingresearch.local/schema/primitive.schema.json",
+  "title": "Policy Primitive",
+  "description": "A canonical, reusable policy instrument. The unit of expensive research: expert evidence is gathered ONCE per primitive and reused across every candidate who proposes it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "area",
+    "plain_english",
+    "authority",
+    "status",
+    "baseline",
+    "evidence",
+    "assessment"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Stable kebab-case identifier. NEVER change once published \u2014 claim mappings reference it."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 120
+    },
+    "area": {
+      "type": "string",
+      "enum": [
+        "housing",
+        "healthcare",
+        "environment",
+        "economy",
+        "taxes",
+        "education",
+        "immigration",
+        "public-safety",
+        "democracy",
+        "foreign-policy",
+        "labor",
+        "transportation",
+        "technology"
+      ]
+    },
+    "plain_english": {
+      "type": "string",
+      "minLength": 40,
+      "maxLength": 400,
+      "description": "What this policy actually does, for a reader with no background. Two sentences. No jargon inside the explanation of jargon."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "review",
+        "published"
+      ],
+      "description": "Only 'published' primitives render on the site."
+    },
+    "authority": {
+      "type": "object",
+      "description": "Who can actually do this. The highest-value field in the record and the cheapest to get right \u2014 most campaign claims fail here, not on the economics.",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "actor",
+        "unilateral",
+        "citation"
+      ],
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "federal",
+            "state",
+            "local",
+            "federal-and-state",
+            "mixed"
+          ]
+        },
+        "actor": {
+          "type": "string",
+          "description": "e.g. 'Congress (statute)', 'State legislature', 'Executive agency via rulemaking', 'Voter initiative'"
+        },
+        "unilateral": {
+          "type": "boolean",
+          "description": "Can the office being sought do this alone? A senator cannot pass a law alone; a governor may act alone by executive order."
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "What else must happen, e.g. '60 Senate votes', 'state constitutional amendment', 'appropriation'"
+        },
+        "preemption_note": {
+          "type": "string",
+          "description": "Where a higher level of government blocks or overrides this. Common in housing and labor."
+        },
+        "citation": {
+          "$ref": "#/$defs/citation"
+        },
+        "supports_quote": {
+          "type": "string",
+          "description": "Verbatim text from the cited page supporting this entry. Checked by scripts/check_citations.py."
+        }
+      }
+    },
+    "baseline": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Where the policy area stands TODAY. Answers the user's friction #2. Every figure is sourced and dated.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "metric",
+          "value",
+          "as_of",
+          "citation"
+        ],
+        "properties": {
+          "metric": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "geography": {
+            "type": "string",
+            "description": "'US' or a two-letter state code. Omit for national."
+          },
+          "as_of": {
+            "$ref": "#/$defs/date"
+          },
+          "trend": {
+            "type": "string",
+            "enum": [
+              "rising",
+              "falling",
+              "flat",
+              "mixed",
+              "unknown"
+            ]
+          },
+          "citation": {
+            "$ref": "#/$defs/citation"
+          },
+          "supports_quote": {
+            "type": "string",
+            "description": "Verbatim text from the cited page supporting this entry. Checked by scripts/check_citations.py."
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 2,
+      "description": "What experts have found. Minimum two independent sources \u2014 a single-source primitive is not evidence, it is a quotation.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "finding",
+          "citation",
+          "method"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "description": "Must match an id in data/sources.yaml. The model may not invent sources."
+          },
+          "finding": {
+            "type": "string",
+            "minLength": 30,
+            "maxLength": 600,
+            "description": "What this source concluded, in plain words. Must be supported by text on the cited page."
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "official-score",
+              "microsimulation",
+              "econometric-study",
+              "randomized-trial",
+              "meta-analysis",
+              "case-study",
+              "expert-survey",
+              "descriptive-data",
+              "modeling-projection",
+              "legal-analysis"
+            ],
+            "description": "How the finding was produced. A case study and an RCT are not the same evidence."
+          },
+          "supports_quote": {
+            "type": "string",
+            "description": "Verbatim text from the cited page that supports `finding`. Checked by scripts/check_citations.py."
+          },
+          "citation": {
+            "$ref": "#/$defs/citation"
+          }
+        }
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "description": "The synthesis. Where sources agree, where they don't, and WHY they don't \u2014 never a single verdict.",
+      "additionalProperties": false,
+      "required": [
+        "contested",
+        "consensus",
+        "disagreement"
+      ],
+      "properties": {
+        "contested": {
+          "type": "boolean",
+          "description": "true if credible experts disagree on effects or magnitude. Triggers the balance rule in verify.sh."
+        },
+        "consensus": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Points essentially all cited sources accept. May be empty."
+        },
+        "disagreement": {
+          "type": "array",
+          "description": "Live disputes, each stating what the disagreement is ABOUT \u2014 values vs. empirics vs. modeling assumptions. This distinction is the thing a voter most needs and never gets.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "question",
+              "nature",
+              "positions"
+            ],
+            "properties": {
+              "question": {
+                "type": "string"
+              },
+              "nature": {
+                "type": "string",
+                "enum": [
+                  "empirical",
+                  "modeling-assumption",
+                  "values",
+                  "legal"
+                ],
+                "description": "empirical = resolvable with better data; values = not resolvable by expertise at all, and the voter must decide it themselves."
+              },
+              "positions": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "position"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string"
+                    },
+                    "position": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "evidence_strength": {
+          "type": "string",
+          "enum": [
+            "strong",
+            "moderate",
+            "weak",
+            "absent"
+          ],
+          "description": "How much real evidence exists at all. 'absent' is an honest and common answer \u2014 say so rather than manufacturing balance."
+        }
+      }
+    },
+    "track_record": {
+      "type": "array",
+      "description": "Jurisdictions that actually tried this, and what happened. Often more persuasive to a voter than any model.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "jurisdiction",
+          "years",
+          "outcome",
+          "citation"
+        ],
+        "properties": {
+          "jurisdiction": {
+            "type": "string"
+          },
+          "years": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "caveat": {
+            "type": "string",
+            "description": "Why this case may not generalize."
+          },
+          "citation": {
+            "$ref": "#/$defs/citation"
+          },
+          "supports_quote": {
+            "type": "string",
+            "description": "Verbatim text from the cited page supporting this entry. Checked by scripts/check_citations.py."
+          }
+        }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "estimate",
+        "window",
+        "citation"
+      ],
+      "properties": {
+        "estimate": {
+          "type": "string"
+        },
+        "window": {
+          "type": "string",
+          "description": "e.g. '10-year, FY2027-2036'"
+        },
+        "range_note": {
+          "type": "string",
+          "description": "Spread across estimators, if they differ."
+        },
+        "citation": {
+          "$ref": "#/$defs/citation"
+        }
+      }
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Other primitive ids \u2014 alternatives, complements, or prerequisites."
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "created",
+        "last_reviewed"
+      ],
+      "properties": {
+        "created": {
+          "$ref": "#/$defs/date"
+        },
+        "last_reviewed": {
+          "$ref": "#/$defs/date"
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}(-[0-9]{2})?(-[0-9]{2})?$",
+      "description": "YYYY, YYYY-MM, or YYYY-MM-DD."
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "title",
+        "published"
+      ],
+      "description": "No assertion ships without one of these. Enforced by scripts/validate_primitives.py.",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 4
+        },
+        "published": {
+          "$ref": "#/$defs/date"
+        },
+        "accessed": {
+          "$ref": "#/$defs/date"
+        },
+        "page": {
+          "type": "string",
+          "description": "Page or section, for PDFs."
+        },
+        "verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tier"
+          ],
+          "description": "How this citation's quote gets checked. Phase 0 measured that CBO, GAO, CRS, Cato, Heritage, Mercatus and CBPP all return 403 to automated clients (see data/fetchability.json), so 'fetch and grep' is not universally available. Critically, bot-blocking is NOT lean-neutral \u2014 3 of 6 right-of-center sources are blocked vs 1 of 6 left-of-center \u2014 so treating unverifiable sources as uncitable would silently tilt the corpus left. Manual verification exists to prevent that.",
+          "properties": {
+            "tier": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "api",
+                "manual"
+              ]
+            },
+            "verify_url": {
+              "type": "string",
+              "pattern": "^https://",
+              "description": "Alternate machine-readable URL to check the quote against (API or feed), when the canonical URL is bot-blocked."
+            },
+            "verified_by": {
+              "type": "string",
+              "description": "Required for tier 'manual' \u2014 who read the page and confirmed the quote."
+            },
+            "verified_on": {
+              "$ref": "#/$defs/date"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

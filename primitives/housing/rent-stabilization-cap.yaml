@@ -1,0 +1,233 @@
+id: rent-stabilization-cap
+name: Statewide cap on annual rent increases (rent stabilization)
+area: housing
+status: published
+
+plain_english: >-
+  A law limiting how much a landlord can raise rent each year on an existing
+  tenant, usually to a fixed percentage or inflation plus a few points. It does
+  not lower current rents — it limits how fast they can rise for people who
+  already live somewhere.
+
+authority:
+  level: state
+  actor: State legislature (statute) or statewide ballot initiative
+  unilateral: false
+  requires:
+    - Passage by both legislative chambers and the governor's signature, or a successful ballot measure
+    - >-
+      Where the state preempts local rent regulation, repeal or amendment of that
+      preemption law before any city in the state can act
+  preemption_note: >-
+    This is the field's defining constraint and the thing candidates most often
+    elide. A large majority of states affirmatively prohibit their own cities from
+    regulating rents, so a mayoral or city-council candidate promising rent
+    stabilization in a preemption state is promising something their office cannot
+    deliver unless the legislature moves first.
+
+    COUNT DELIBERATELY OMITTED. Published tallies of preempting states range from
+    30 to 36 depending on whether partial preemptions and carve-outs are counted,
+    and no single authoritative register exists. Rather than launder one number
+    into a false fact, the per-state answer is resolved at render time from a
+    state-law table (Phase 1) — the corpus states the shape of the constraint, not
+    a figure it cannot source.
+  supports_quote: >-
+    states are increasingly enacting laws that limit or preempt local action in these
+    areas
+  citation:
+    url: https://www.urban.org/research/publication/rent-control-what-does-research-tell-us-about-effectiveness-local-action
+    title: "Rent Control: What Does the Research Tell Us about the Effectiveness of Local Action?"
+    published: 2019-01-16
+    accessed: 2026-08-17
+    verification:
+      tier: auto
+
+baseline:
+  - metric: Share of renter households that are cost burdened (>30% of income on housing)
+    value: "49.7% — 21 million of 42.5 million renter households"
+    geography: US
+    as_of: 2023
+    trend: rising
+    citation:
+      url: https://www.census.gov/newsroom/press-releases/2024/renter-households-cost-burdened-race.html
+      title: "Nearly Half of Renter Households Are Cost-Burdened, Proportions Differ by Race"
+      published: 2024-09-12
+      accessed: 2026-08-17
+      verification:
+        tier: auto
+
+evidence:
+  # ---- neutral anchor: expert-survey spread, not a single verdict
+  - source_id: igm
+    method: expert-survey
+    finding: >-
+      Asked whether local rent-increase limits in cities like New York and San
+      Francisco had improved the amount and quality of broadly affordable rental
+      housing over three decades, the panel was overwhelmingly negative — roughly
+      41 of the responding economists disagreed or strongly disagreed, against a
+      single agreement. This is among the least divided results the panel has
+      produced on any policy question.
+    supports_quote: >-
+      Local ordinances that limit rent increases for some rental housing units, such
+      as in New York and San Francisco, have had a positive impact over the past three
+      decades on the amount and quality of broadly affordable rental housing in cities
+      that have used them.
+    citation:
+      url: https://www.kentclarkcenter.org/surveys/rent-control/
+      title: "Rent Control — IGM Forum Economic Experts Panel"
+      published: 2012-02-07
+      accessed: 2026-08-17
+      verification:
+        tier: manual
+        verified_by: "Phase 0 build — statement and response tallies read directly from the rendered survey page"
+        verified_on: 2026-08-17
+        note: >-
+          kentclarkcenter.org renders survey pages client-side and returns an empty
+          body to HTTP clients, so the quote cannot be machine-checked even though
+          the domain answers 200. Attested rather than dropped: IGM is one of the
+          few genuinely lean-balanced sources available, and silently excluding
+          hard-to-fetch sources is exactly the drift this project is trying to avoid.
+
+  # ---- neutral: the single best-identified empirical study
+  - source_id: nber
+    method: econometric-study
+    finding: >-
+      Exploiting a 1994 San Francisco law change as a natural experiment, Diamond,
+      McQuade and Qian found rent control cut both ways at once: covered tenants were
+      about 20% more likely to stay put and gained substantially, while landlords
+      subject to it withdrew 15% of rental housing from the market, pushing city-wide
+      rents up 5.1%. Both halves of that result are real; which one matters more is a
+      judgment about who counts.
+    supports_quote: >-
+      Landlords treated by rent control reduced rental housing supply by 15%, causing a
+      5.1% city-wide rent increase.
+    citation:
+      url: https://www.nber.org/papers/w24181
+      title: "The Effects of Rent Control Expansion on Tenants, Landlords, and Inequality: Evidence from San Francisco"
+      published: 2018-01
+      accessed: 2026-08-17
+      verification:
+        tier: auto
+        note: >-
+          NBER working paper; later published in American Economic Review (2019),
+          so this one has cleared peer review despite the preprint URL.
+
+  # ---- left-of-center
+  - source_id: urban
+    method: meta-analysis
+    finding: >-
+      Reviewing the literature, Urban Institute argues the supply objection is weaker
+      than commonly asserted — specifically that the claim rent control deters new
+      construction has little empirical support, since most laws exempt new buildings —
+      while the tenant-side benefits of reduced rent burden and protection from
+      displacement are well documented. It concedes losses through condo conversion.
+    supports_quote: >-
+      The first supply-reduction claim alleging rent control's negative effect on new
+      housing development is supported by little evidence.
+    citation:
+      url: https://www.urban.org/urban-wire/will-new-statewide-rent-control-laws-decrease-housing-supply
+      title: "Will New Statewide Rent Control Laws Decrease Housing Supply?"
+      published: 2019-10-02
+      accessed: 2026-08-17
+      verification:
+        tier: auto
+
+  # ---- right-of-center (balance rule: contested primitives cannot be argued from one side)
+  - source_id: manhattan
+    method: case-study
+    finding: >-
+      Manhattan Institute argues rent control chiefly transfers wealth to incumbent
+      tenants at the expense of everyone who arrives later, and that it worsens the
+      shortage it is meant to fix. It cites New York evidence that uncontrolled rents
+      ran 22–25% above where they would otherwise have been, and that a fifth of
+      renters ended up in units badly mismatched to their needs.
+    supports_quote: >-
+      Rent control is not the way to increase the amount of affordable housing, nor is
+      it a solution to poverty, inequality, or segregation.
+    citation:
+      url: https://manhattan.institute/article/issues-2020-rent-control-does-not-make-housing-more-affordable
+      title: "Rent Control Does Not Make Housing More Affordable"
+      published: 2020-01-08
+      accessed: 2026-08-17
+      verification:
+        tier: auto
+
+assessment:
+  contested: true
+  evidence_strength: strong
+
+  consensus:
+    - >-
+      Tenants who stay in a covered unit benefit — lower rent than they would
+      otherwise pay, and materially less displacement. No cited source disputes this.
+    - >-
+      Rent stabilization does not by itself add housing. Every source treats supply
+      expansion as a separate policy question.
+    - >-
+      Design details dominate outcomes. Vacancy control, condo-conversion rules and
+      new-construction exemptions change the effects more than the headline cap does,
+      which is why "rent control" as a slogan predicts very little about what a
+      specific bill would do.
+
+  disagreement:
+    - question: Does rent stabilization reduce the overall supply of rental housing?
+      nature: empirical
+      positions:
+        - source_id: nber
+          position: >-
+            Yes, measurably — a 15% reduction among treated landlords in San Francisco,
+            mostly via conversion and redevelopment rather than reduced construction.
+        - source_id: urban
+          position: >-
+            Losses come through conversion, not through deterred new building; laws that
+            exempt new construction and restrict conversion avoid most of the effect.
+        - source_id: manhattan
+          position: >-
+            Yes, and the cost lands on future renters through higher uncontrolled rents.
+
+    - question: Is the transfer from future renters to current tenants worth making?
+      nature: values
+      positions:
+        - source_id: urban
+          position: >-
+            Residential stability is itself a public good with downstream effects on
+            health, schooling and community, so protecting incumbents is a legitimate aim.
+        - source_id: manhattan
+          position: >-
+            It privileges whoever already holds a lease over newcomers and the young,
+            which is regressive in a way the headline framing hides.
+      # This row is the one a voter actually has to decide. No amount of expertise
+      # resolves it, and labeling it `values` is how the card says so out loud.
+
+track_record:
+  - jurisdiction: San Francisco, CA
+    years: "1994–2016"
+    outcome: >-
+      Covered tenants ~20% more likely to remain at their address; treated landlords
+      reduced rental supply 15%; city-wide rents rose an estimated 5.1%.
+    caveat: >-
+      A supply-constrained, high-demand city with unusual conversion incentives.
+      Generalizes poorly to slack markets.
+    citation:
+      url: https://www.nber.org/papers/w24181
+      title: "The Effects of Rent Control Expansion on Tenants, Landlords, and Inequality: Evidence from San Francisco"
+      published: 2018-01
+      accessed: 2026-08-17
+      verification:
+        tier: auto
+
+related:
+  - upzoning-by-right
+  - housing-voucher-expansion
+  - just-cause-eviction
+
+provenance:
+  created: 2026-08-17
+  last_reviewed: 2026-08-17
+  reviewer: "Phase 0 — first end-to-end primitive"
+  notes: >-
+    Chosen as the Phase 0 test case precisely because it is hard: lopsided expert
+    opinion (IGM) sitting on top of a genuine values dispute. If the schema can hold
+    "most economists disagree with this" and "the thing they disagree about is partly
+    not an economics question" in the same record without flattening either, it can
+    handle easier policies.

@@ -1,0 +1,319 @@
+# Source roster — the single most politically consequential file in this project.
+#
+# WHY THIS FILE EXISTS
+# Research finding (AEI, 2025): LLMs systematically rate right-leaning think tanks lower on
+# "morality, objectivity, and quality" than left-leaning ones. If a model picks which experts
+# to cite, that measurable lean is inherited by every evidence card we produce.
+#
+# THEREFORE: the model may never add a source. Sources are hand-registered here, with a
+# hand-assigned lean label and a written basis for that label. The pipeline will reject any
+# citation whose domain is not registered below.
+#
+# LEAN LABELS ARE EDITORIAL JUDGMENT, NOT FACT. They are published, versioned, and disputable
+# precisely so a reader can discount them if they disagree. `lean_basis` must state what the
+# assignment rests on — self-description, funding, published methodology, or track record.
+#
+# lean: left | center-left | center | center-right | right | none-by-mandate | mixed-panel
+#   none-by-mandate  — statutorily nonpartisan scorekeepers and statistical agencies
+#   mixed-panel      — output is an aggregate of individually-varied experts (e.g. IGM)
+#
+# class: official | academic | advocacy_research | factcheck | data_aggregator
+#
+# tier: 1 = primary scorekeeper, cite whenever it covers the question
+#       2 = credible analysis, cite with lean disclosed
+#       3 = viewpoint research, cite only alongside an opposing-lean source
+
+version: 1
+updated: 2026-08-17
+
+sources:
+  # ---------------------------------------------------------------- official scorekeepers
+  - id: cbo
+    name: Congressional Budget Office
+    domains: [cbo.gov]
+    class: official
+    lean: none-by-mandate
+    lean_basis: >-
+      Statutorily nonpartisan; director appointed jointly by House and Senate. Produces the
+      official cost estimates Congress scores bills against.
+    tier: 1
+    covers: [federal-fiscal, federal-legislation]
+
+  - id: jct
+    name: Joint Committee on Taxation
+    domains: [jct.gov]
+    class: official
+    lean: none-by-mandate
+    lean_basis: Nonpartisan committee staff; official revenue estimator for federal tax legislation.
+    tier: 1
+    covers: [federal-tax]
+
+  - id: gao
+    name: Government Accountability Office
+    domains: [gao.gov]
+    class: official
+    lean: none-by-mandate
+    lean_basis: Legislative-branch audit agency; comptroller general serves a 15-year term.
+    tier: 1
+    covers: [program-effectiveness, implementation]
+
+  - id: crs
+    name: Congressional Research Service
+    domains: [crsreports.congress.gov]
+    class: official
+    lean: none-by-mandate
+    lean_basis: Nonpartisan by charter; the standard reference for *legal authority* questions.
+    tier: 1
+    covers: [legal-authority, federal-legislation]
+
+  - id: bls
+    name: Bureau of Labor Statistics
+    domains: [bls.gov]
+    class: official
+    lean: none-by-mandate
+    lean_basis: Federal principal statistical agency.
+    tier: 1
+    covers: [baseline-employment, baseline-prices]
+
+  - id: census
+    name: U.S. Census Bureau
+    domains: [census.gov, data.census.gov]
+    class: official
+    lean: none-by-mandate
+    lean_basis: Federal principal statistical agency.
+    tier: 1
+    covers: [baseline-demographics, baseline-housing, baseline-income]
+
+  - id: bea
+    name: Bureau of Economic Analysis
+    domains: [bea.gov]
+    class: official
+    lean: none-by-mandate
+    lean_basis: Federal principal statistical agency.
+    tier: 1
+    covers: [baseline-economy]
+
+  - id: fred
+    name: FRED (Federal Reserve Bank of St. Louis)
+    domains: [fred.stlouisfed.org]
+    class: official
+    lean: none-by-mandate
+    lean_basis: Federal Reserve data service; redistributes official series.
+    tier: 1
+    covers: [baseline-economy]
+
+  - id: ncsl
+    name: National Conference of State Legislatures
+    domains: [ncsl.org]
+    class: official
+    lean: none-by-mandate
+    lean_basis: >-
+      Bipartisan association of sitting state legislators from both parties. Descriptive rather
+      than evaluative — the standard source for "which states have actually tried this."
+    tier: 1
+    covers: [state-track-record, state-legislation]
+
+  # ---------------------------------------------------------------- academic / modeling
+  - id: pwbm
+    name: Penn Wharton Budget Model
+    domains: [budgetmodel.wharton.upenn.edu]
+    class: academic
+    lean: center
+    lean_basis: >-
+      University-housed, publishes methodology, has scored platforms of both parties and
+      produced unfavorable findings for each. Not mandate-nonpartisan, hence `center` not
+      `none-by-mandate`.
+    tier: 1
+    covers: [federal-fiscal, federal-tax, distributional]
+
+  - id: igm
+    name: IGM Economic Experts Panel (Chicago Booth)
+    domains: [kentclarkcenter.org, research.chicagobooth.edu]
+    class: academic
+    lean: mixed-panel
+    lean_basis: >-
+      ~90 economists across institutions and political leanings; publishes individual responses
+      and confidence weights. Value is the visible spread, not a single verdict.
+    tier: 1
+    covers: [economic-consensus]
+
+  - id: nber
+    name: National Bureau of Economic Research
+    domains: [nber.org]
+    class: academic
+    lean: center
+    lean_basis: Working-paper series, not peer-reviewed at publication — flag preprint status when citing.
+    tier: 2
+    covers: [economic-research]
+
+  # ---------------------------------------------------------------- policy analysis orgs
+  - id: kff
+    name: KFF (Kaiser Family Foundation)
+    domains: [kff.org]
+    class: data_aggregator
+    lean: center
+    lean_basis: >-
+      Widely cited by both parties for health data and state-by-state comparisons. Its survey
+      and data work is treated as reference; its issue briefs carry more interpretation — use
+      tier 1 for data, tier 2 for interpretation.
+    tier: 1
+    covers: [health-baseline, health-state-data]
+
+  - id: urban
+    name: Urban Institute
+    domains: [urban.org]
+    class: advocacy_research
+    lean: center-left
+    lean_basis: >-
+      Self-describes as nonpartisan; scholarship and funding base skew center-left. Strong
+      empirical distributional and state-fiscal work.
+    tier: 2
+    covers: [distributional, state-fiscal, housing, safety-net]
+
+  - id: tpc
+    name: Tax Policy Center (Urban-Brookings)
+    domains: [taxpolicycenter.org]
+    class: advocacy_research
+    lean: center-left
+    lean_basis: Joint venture of Urban Institute and Brookings; rigorous microsimulation, center-left institutional base.
+    tier: 2
+    covers: [federal-tax, distributional]
+
+  - id: brookings
+    name: Brookings Institution
+    domains: [brookings.edu]
+    class: advocacy_research
+    lean: center-left
+    lean_basis: Self-describes as nonpartisan; scholar composition and output lean center-left.
+    tier: 2
+    covers: [economic-policy, urban-policy, foreign-policy]
+
+  - id: aei
+    name: American Enterprise Institute
+    domains: [aei.org]
+    class: advocacy_research
+    lean: center-right
+    lean_basis: Explicitly market-oriented; the standard center-right counterpart to Brookings.
+    tier: 2
+    covers: [economic-policy, health, entitlements]
+
+  - id: taxfoundation
+    name: Tax Foundation
+    domains: [taxfoundation.org]
+    class: advocacy_research
+    lean: center-right
+    lean_basis: >-
+      Publishes its model and state-by-state indices; growth-oriented framing. The standard
+      counterweight to ITEP on tax incidence — the two disagree on methodology, not just values.
+    tier: 2
+    covers: [federal-tax, state-tax]
+
+  - id: itep
+    name: Institute on Taxation and Economic Policy
+    domains: [itep.org]
+    class: advocacy_research
+    lean: center-left
+    lean_basis: >-
+      Self-describes as non-partisan; distributional/equity framing. Paired with Tax Foundation
+      on every state-tax primitive.
+    tier: 2
+    covers: [state-tax, distributional]
+
+  - id: cato
+    name: Cato Institute
+    domains: [cato.org]
+    class: advocacy_research
+    lean: right
+    lean_basis: Explicitly libertarian. Notably heterodox on immigration and criminal justice — don't assume a party line.
+    tier: 3
+    covers: [regulation, immigration, trade, civil-liberties]
+
+  - id: heritage
+    name: Heritage Foundation
+    domains: [heritage.org]
+    class: advocacy_research
+    lean: right
+    lean_basis: Explicitly conservative advocacy organization.
+    tier: 3
+    covers: [economic-policy, entitlements, immigration]
+
+  - id: cbpp
+    name: Center on Budget and Policy Priorities
+    domains: [cbpp.org]
+    class: advocacy_research
+    lean: left
+    lean_basis: Explicitly progressive; strong technical work on safety-net program mechanics.
+    tier: 3
+    covers: [safety-net, state-budget, health]
+
+  - id: mercatus
+    name: Mercatus Center (George Mason)
+    domains: [mercatus.org]
+    class: advocacy_research
+    lean: right
+    lean_basis: University-housed, explicitly market-oriented; strong on regulatory analysis.
+    tier: 3
+    covers: [regulation, state-fiscal]
+
+  - id: crfb
+    name: Committee for a Responsible Federal Budget
+    domains: [crfb.org]
+    class: advocacy_research
+    lean: center
+    lean_basis: >-
+      Bipartisan board. Not neutral on one dimension — has a standing deficit-reduction
+      viewpoint — so disclose that framing rather than presenting it as a scorekeeper.
+    tier: 2
+    covers: [federal-fiscal, deficit]
+
+  - id: manhattan
+    name: Manhattan Institute
+    domains: [manhattan.institute, manhattan-institute.org]
+    class: advocacy_research
+    lean: right
+    lean_basis: Explicitly conservative; urban policy, policing, housing supply.
+    tier: 3
+    covers: [urban-policy, housing, public-safety]
+
+  # ---------------------------------------------------------------- fact-checking
+  - id: politifact
+    name: PolitiFact
+    domains: [politifact.com]
+    class: factcheck
+    lean: center-left
+    lean_basis: >-
+      IFCN-signatory methodology, but story selection has drawn credible criticism from the
+      right. Use for promise-tracking base rates and claim provenance; avoid leaning on its
+      verdicts as the sole evidence for a contested primitive.
+    tier: 2
+    covers: [promise-tracking, claim-provenance]
+
+  - id: factcheck_org
+    name: FactCheck.org (Annenberg)
+    domains: [factcheck.org]
+    class: factcheck
+    lean: center
+    lean_basis: University-housed (Annenberg Public Policy Center), IFCN signatory.
+    tier: 2
+    covers: [claim-provenance]
+
+  # ---------------------------------------------------------------- baseline aggregators
+  - id: usafacts
+    name: USAFacts
+    domains: [usafacts.org]
+    class: data_aggregator
+    lean: none-by-mandate
+    lean_basis: >-
+      Redistributes government data without adding analysis. Treated as a convenience layer —
+      prefer the underlying agency source when available.
+    tier: 2
+    covers: [baseline-all]
+
+# ---------------------------------------------------------------------------------------
+# Domains explicitly NOT citable as evidence. Candidate claims are quoted from campaign
+# sites, but a campaign site is never evidence *about* a policy's effects.
+excluded_as_evidence:
+  - reason: "Party or campaign material — quotable as a claim, never as evidence"
+    domains: [democrats.org, gop.com]
+  - reason: "Wikipedia — acceptable for orientation, never as a cited finding"
+    domains: [wikipedia.org, en.wikipedia.org]
