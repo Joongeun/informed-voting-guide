@@ -485,6 +485,36 @@ sources:
     tier: 1
     covers: [economic-research, peer-reviewed]
 
+  - id: pnas
+    name: Proceedings of the National Academy of Sciences
+    domains: [pnas.org, pmc.ncbi.nlm.nih.gov]
+    class: academic
+    lean: center
+    lean_basis: >-
+      Peer-reviewed journal of the National Academy of Sciences. Registered because
+      the best-identified study on sanctuary policies and crime was published here and
+      the roster previously had no path to peer-reviewed journal articles outside
+      economics. The pmc.ncbi.nlm.nih.gov domain is PubMed Central, the open-access
+      mirror — the only route to many papers whose publishers block automated access.
+    tier: 1
+    covers: [peer-reviewed, immigration, public-health]
+
+  - id: cis
+    name: Center for Immigration Studies
+    domains: [cis.org]
+    class: advocacy_research
+    lean: right
+    lean_basis: >-
+      Explicitly restrictionist advocacy organization that also produces original
+      analysis of federal survey data. Registered deliberately rather than cited
+      unlabeled: it was the only right-of-center source reachable on immigration after
+      Cato, Heritage and the Manhattan Institute all blocked automated access, and
+      excluding it would have left the most politically charged area on the site argued
+      from one side only. Its critics — including the SPLC — dispute its framing and
+      methods, which is exactly why it is tier 3 and may never stand alone.
+    tier: 3
+    covers: [immigration]
+
   - id: epi
     name: Economic Policy Institute
     domains: [epi.org]

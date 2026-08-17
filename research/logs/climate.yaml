@@ -1,0 +1,197 @@
+area: climate
+question: "How much do California's climate rules add to energy and fuel prices?"
+contested: true
+registered: 2026-08-17
+slots:
+  official:  { status: filled, source_id: lao }
+  empirical: { status: filled, source_id: rff }
+  left:      { status: filled, source_id: brookings }
+  right:     { status: filled, source_id: hoover }
+  state:     { status: filled, source_id: lao }
+  baseline:  { status: filled, source_id: usafacts }
+queries:
+  - { q: "California cap and trade effect on gasoline prices cents per gallon LAO", direction: primary }
+  - { q: "Low Carbon Fuel Standard cost per gallon California official estimate", direction: primary }
+  - { q: "why California gasoline prices are higher than national average refinery capacity taxes analysis", direction: counter }
+  - { q: "California climate programs share of gas price increases 2019 2023 decomposition", direction: counter }
+  - { q: "PPIC California electricity rates higher than national average why", direction: primary }
+  - { q: "Hoover Institution California energy prices climate policy electricity rates", direction: primary }
+  - { q: "Brookings clean energy transition electricity affordability rate increases drivers", direction: counter }
+  - { q: "economists survey carbon pricing versus regulatory standards cost of emissions reductions", direction: primary }
+  - { q: "NBER econometric pass-through California low carbon fuel standard retail gasoline prices", direction: primary }
+  - { q: "what Californians actually pay for gasoline and electricity versus the national average", direction: primary }
+examined:
+  - source: "USAFacts — How much do you pay in federal and state gas taxes? (May 2026)"
+    source_id: usafacts
+    url: "https://usafacts.org/articles/how-much-do-you-pay-in-gas-taxes/"
+    disposition: cited
+    finding: "Baseline, from EIA data: Californians paid $5.79 per gallon at the average station versus $3.66 in Texas — a gap of about $2.13. California's gas taxes are the highest in the nation at $0.71 per gallon (61-cent state excise plus about 10 cents of sales tax and fees), before the federal 18.4 cents. The same page reports a California Energy Commission estimate from March 2025 that environmental compliance requirements could add as much as 54 cents per gallon."
+    supports_quote: "Californians, who are paying $5.79 at the average station as of the latest data, may not feel much sympathy for their Texan counterparts, who pay $3.66"
+    method: descriptive-data
+    note: "Verbatim from the same page: 'California taxes gas at the highest rate of any state: $0.71 per gallon' and 'could add as much as 54 cents per gallon'. That 54-cent figure is broader than the 42 cents the CEC's monthly breakdown assigns to LCFS plus cap-and-trade — it appears to sweep in other compliance requirements. Arithmetic worth keeping in view: even 54 cents is about a quarter of California's $2.13 gap over Texas."
+  - source: "California Legislative Analyst's Office — Assessing California's Climate Policies: Cap-and-Trade Reauthorization"
+    source_id: lao
+    url: "https://lao.ca.gov/Publications/Report/5042"
+    disposition: cited
+    finding: "The state's nonpartisan fiscal analyst estimates that at allowance prices near the program's price floor, cap-and-trade adds roughly 23 cents to every gallon of gasoline sold in California. The same report models a scenario in which allowance prices rise to the program's ceiling, which would raise that contribution substantially."
+    supports_quote: "adds about 23 cents to each gallon of retail gasoline sold in California"
+    method: official-score
+    note: "The same page states that in the hypothetical scenario of allowance prices reaching the price ceiling, cap-and-trade 'would contribute roughly 74 cents per gallon to gasoline prices, compared to the current level of roughly 23' cents (verbatim, same URL). The 74-cent figure is a ceiling scenario, not a current cost; quoting it as today's cost would be a misuse of this source."
+  - source: "California Legislative Analyst's Office — Transportation FAQs (last updated December 2025)"
+    source_id: lao
+    url: "https://lao.ca.gov/Transportation/FAQs"
+    disposition: cited
+    finding: "LAO puts the Low Carbon Fuel Standard at about 9 cents per gallon and the cap-and-invest program at about 22 cents per gallon as of December 2025 — roughly 31 cents combined, against a state excise tax of 61.2 cents and a federal excise tax of 18.4 cents on the same gallon."
+    supports_quote: "We estimate that this currently adds 9 cents per gallon to gasoline prices."
+    method: official-score
+    note: "Same page, verbatim, on cap-and-invest: 'We estimate that this currently adds 22 cents per gallon to the price of gasoline.' Fuel excise taxes are set by the Legislature, not CARB, so they are outside what a governor can change unilaterally."
+  - source: "California Energy Commission — Estimated Gasoline Price Breakdown and Margins"
+    source_id: cec_ca
+    roster_gap: "California Energy Commission is a state agency, not on the registered roster. Used because it publishes the official monthly component-by-component breakdown of the California pump price under the Oil Refinery Cost Disclosure Act (SB 1322)."
+    url: "https://www.energy.ca.gov/estimated-gasoline-price-breakdown-and-margins"
+    disposition: cited
+    finding: "Baseline: the average California retail gasoline price was $5.55 per gallon in June 2026. The same page decomposes that price into crude oil cost, refining margin, distribution/marketing margin, taxes, and the two climate programs."
+    supports_quote: "In June 2026, the average retail gasoline price was $5.55 per gallon"
+    method: descriptive-data
+    note: "The page's own component list for January 2026 reads, verbatim: 'Low Carbon Fuel Standard: adds about 17 cents (4%)' and 'Cap and Trade: adds about 25 cents (6%)' — about 42 cents combined, or roughly 10 percent of the pump price. That LCFS figure is nearly double LAO's 9 cents; see the disagreement section."
+  - source: "California Energy Commission — What Drives California's Gasoline Prices?"
+    source_id: cec_ca
+    roster_gap: "State agency, not on the registered roster."
+    url: "https://www.energy.ca.gov/what-drives-californias-gasoline-prices"
+    disposition: cited
+    finding: "The state's own energy agency attributes California's sharpest price movements to crude oil swings and unplanned refinery outages, not to climate rules: a single February 2025 refinery fire moved northern California pump prices about 42 cents — roughly the size of both climate programs combined."
+    supports_quote: "prices at the pump rose about 42 cents in the northern region until imports could replace lost supply"
+    method: descriptive-data
+    note: "Counter-framed query result. Directly relevant to the rollback question: a policy rollback of ~40 cents can be erased by one refinery accident."
+  - source: "California Legislature, Joint Legislative Committee on Climate Change Policies — background document for the 2/26/25 hearing (citing CARB data)"
+    source_id: ca_legislature
+    roster_gap: "California Legislature committee document, not on the registered roster. Used because it is the primary source behind the widely-quoted '6 percent' figure and it reports CARB's own decomposition."
+    url: "https://climatechangepolicies.legislature.ca.gov/system/files/2025-02/final-background-document-jlcccp-hearing-2_26_25.pdf"
+    disposition: cited
+    finding: "Decomposing the *increase* in California gas prices from 2019 to 2023, CARB data attribute about 6 percent to environmental programs, 12 percent to taxes and fees, 35 percent to crude oil prices, and 47 percent to refining, distribution, and marketing. On this accounting, climate rules are the smallest of the four drivers of the run-up."
+    supports_quote: "approximately 6 percent of increases in gas prices between 2019 and 2023 are attributable to environmental programs"
+    method: descriptive-data
+    note: "PDF source; quote verified against extracted text. Important limit: this decomposes the *change* over 2019-2023, not the *level* of California's price premium over other states. A critic can fairly say those are different questions — see adversarial."
+  - source: "Hoover Institution (Stanford) — Electricity Policy Reform: Economic Policy Challenges Facing California's Next Governor"
+    source_id: hoover
+    url: "https://www.hoover.org/research/electricity-policy-reform"
+    disposition: cited
+    finding: "The right-of-center case: California residential electricity runs about 20 cents/kWh against about 10 cents/kWh in Texas even though wholesale power prices in the two states are roughly equal — the gap, on this argument, is policy costs recovered through retail rates rather than the cost of generating power."
+    supports_quote: "not because it is so expensive to produce electricity in the state, but because the costs of these policies are recovered from retail electricity prices"
+    method: case-study
+    note: "Same page, verbatim: 'average residential electricity prices in California are currently about 20 cents per kilowatt-hour (kWh) versus 10 cents per kWh in Texas.' The Texas comparison is a two-state comparison, not a controlled estimate; it does not separate renewable procurement from wildfire mitigation, rooftop-solar subsidies, or transmission spending."
+  - source: "Brookings Institution — The economic impacts of clean energy (Arkolakis and Walsh, BPEA)"
+    source_id: brookings
+    url: "https://www.brookings.edu/articles/the-economic-impacts-of-clean-power/"
+    disposition: cited
+    finding: "The left-of-center case: modeling by Yale and Columbia economists projects that building out renewables lowers wholesale electricity prices 20-80 percent by 2040 depending on region, because renewable power has near-zero operating cost once built. On this view the transition is a near-term cost and a medium-term saving, and rolling it back forfeits the saving."
+    supports_quote: "the authors estimate the transition to clean renewable power will reduce U.S. wholesale electricity prices by 20% to 80% in the medium term (by 2040), depending on the region"
+    method: modeling-projection
+    note: "Wholesale prices, not retail rates — California's retail-wholesale gap is exactly what Hoover points at, so this does not rebut Hoover directly. The article itself records that the authors concede 'reasonable people can disagree' with their cost-decline assumptions."
+  - source: "Resources for the Future — Harnessing Carbon Value to Lower Costs in California (Burtraw and Roy, Jan 2025)"
+    source_id: rff
+    url: "https://www.rff.org/publications/issue-briefs/harnessing-carbon-value-to-lower-costs-in-california/"
+    disposition: cited
+    finding: "The standard nonpartisan energy-economics shop treats the carbon market's cost to households as real but two-sided: allowance revenue and the emissions reductions it buys are counted as savings, and design features (an Emissions Containment Reserve) change how much households pay for a given emissions outcome. Their estimate is that the missing reserve cost ratepayers and the state fund nearly $1.5 billion since 2023."
+    supports_quote: "Emissions reductions motivated by the carbon market represent cost savings for California households."
+    method: modeling-projection
+    note: "Market-design analysis, not a causal estimate of pass-through to pump prices. Filling the empirical slot with this is a stretch — see adversarial."
+  - source: "Clark Center / IGM Economic Experts Panel — Carbon Tax poll"
+    source_id: igm
+    url: "https://www.kentclarkcenter.org/surveys/carbon-tax/"
+    disposition: cited
+    finding: "Surveyed academic economists broadly agree that pricing carbon is a cheaper way to cut emissions than command-and-control standards such as fuel-economy mandates. This bears on the rollback question sideways: if the price mechanism is removed but the emissions target stays, the remaining tools are the ones economists rate as more expensive."
+    supports_quote: "A tax on the carbon content of fuels would be a less expensive way to reduce carbon-dioxide emissions than would a collection of policies such as"
+    method: expert-survey
+    note: "2011 poll, and about a carbon tax rather than California's cap-and-trade specifically. Dated and indirect; included as the only accessible expert-consensus measure found."
+  - source: "CalMatters — California overhauls carbon market; critics say it's a giveaway to oil"
+    source_id: calmatters
+    url: "https://calmatters.org/environment/climate-change/2026/05/carbon-market-free-permit-california/"
+    disposition: cited
+    finding: "Context on how much of this is decided administratively: CARB is weighing giving out as much as $4 billion in free emission permits, roughly half to the fossil fuel industry, a change made at the board rather than in the Legislature. It also documents that two refineries closed in six months while pump prices topped $6."
+    supports_quote: "California is considering handing oil refineries and other major polluters billions of dollars in free emission allowances"
+    method: descriptive-data
+    note: "News reporting, not analysis. Cited for the institutional fact that allowance allocation is set by an appointed board."
+  - source: "CalMatters commentary — The solution to high gas prices is using less oil, not delaying California's climate programs"
+    url: "https://calmatters.org/commentary/2026/04/gas-prices-high-california-climate/"
+    disposition: advocacy-only
+    note: "Op-ed by climate advocates. Its central statistic — climate programs as under 6% of 2019-2023 gas price increases — is real, but it is borrowed from the Joint Legislative Committee background document, which we examined and cited directly instead. Rejected as a citation because it argues a position rather than producing evidence."
+  - source: "City Journal (Manhattan Institute) — California's High Gas Prices Are Self-Inflicted"
+    source_id: manhattan
+    roster_gap: "City Journal is the Manhattan Institute's magazine rather than its research arm."
+    url: "https://www.city-journal.org/article/california-gas-prices-oil-refineries"
+    disposition: contradicts-cited
+    note: "JUSTIFICATION FOR EXCLUSION: this piece argues that state policy is 'the real driver' of California's price premium, which cuts against the CARB decomposition we cited. We kept it out of the cited set for two reasons, neither of which is that we disagree with it. First, it is not independent evidence: its component figures (LCFS 17 cents, cap-and-trade 20-30 cents) are sourced to CBS News and Breakthrough Journal, and its 17-cent LCFS number is the same number we already cite from the California Energy Commission. Second, it reaches 'more than half' by summing excise taxes, sales tax, the boutique fuel blend, and climate programs together — a legitimate framing, but a different question from what CARB's climate rules cost, and only some of that total is under a governor's control. Its strongest point, that regulation contributed to refinery exits and therefore to the margins CARB attributes to 'refining,' is carried into the adversarial section rather than discarded."
+  - source: "Public Policy Institute of California — A Closer Look at California's Surging Electricity Rates"
+    source_id: ppic
+    url: "https://www.ppic.org/blog/a-closer-look-at-californias-surging-electricity-rates/"
+    disposition: unverifiable
+    note: "Cloudflare returned 403 to both automated fetch methods, so no verbatim quote could be confirmed. This is a real gap: PPIC is on the roster and appears to address the electricity-rate baseline directly. Recorded as unreachable rather than cited from a search snippet."
+  - source: "Bureau of Labor Statistics — Average Energy Prices, Los Angeles area"
+    source_id: bls
+    url: "https://www.bls.gov/regions/west/news-release/averageenergyprices_losangeles.htm"
+    disposition: unverifiable
+    note: "bls.gov returned HTTP 403 Access Denied to automated requests. This was the intended on-roster source for the electricity-price baseline in cents per kWh; the baseline slot fell back to the California Energy Commission for gasoline, and no official verbatim electricity-price baseline was obtained."
+  - source: "U.S. Energy Information Administration — California State Energy Profile"
+    source_id: eia
+    roster_gap: "EIA is not on the registered roster but is the standard official source for state energy prices."
+    url: "https://www.eia.gov/state/?sid=CA"
+    disposition: unverifiable
+    note: "The state profile pages render their numbers via JavaScript; fetched HTML contains navigation only, and the Electric Power Monthly tables contain bare numbers with no quotable sentence. No verbatim-checkable statement could be extracted."
+  - source: "Energy Research & Social Science — Passing the check: How overlapping climate policies shift the distribution of costs in California"
+    url: "https://www.sciencedirect.com/science/article/pii/S2214629625002002"
+    disposition: unverifiable
+    note: "Peer-reviewed and squarely on the question of what California's overlapping climate policies cost and who pays. ScienceDirect returned 403; the abstract could not be retrieved, so nothing from it is quoted or relied on. This is the single most disappointing gap in this log."
+  - source: "Brookings Institution — Ten economic facts about electricity and the clean energy transition"
+    source_id: brookings
+    url: "https://www.brookings.edu/articles/ten-economic-facts-about-electricity-and-the-clean-energy-transition/"
+    disposition: duplicate
+    note: "Substantive on grid economics and on the affordability tension, but national in scope and does not attribute California price levels to specific rules. Its usable content overlaps the Brookings piece already cited."
+  - source: "Brookings Institution — How rising electric rates could affect the 2026 midterms"
+    source_id: brookings
+    url: "https://www.brookings.edu/articles/how-rising-electric-rates-could-affect-the-2026-midterms/"
+    disposition: out-of-scope
+    note: "Commentary on national politics of rate increases and data-center demand. Useful reminder that rate increases have drivers unrelated to state climate rules, but it makes no California-specific attribution."
+adversarial:
+  strongest_missing: "Two things. First, CARB's own Standardized Regulatory Impact Assessment for the LCFS amendments — the document behind the widely-repeated claims that the amendments would add tens of cents (figures of 65 cents and up to $1 per gallon have circulated in press coverage). We did not verify that document, so this log deliberately quotes no such figure, and readers should treat any cents-per-gallon number sourced only to news coverage of it as unconfirmed here. Second, the peer-reviewed Energy Research & Social Science paper on how California's overlapping climate policies distribute costs, which was paywalled at 403. Beyond those, the empirical slot is filled by RFF's market-design modeling rather than by a well-identified causal study of pass-through, because no accessible study of that kind was found; that is a weakness in this log, not evidence that the effect is unknown."
+  who_disagrees: "Analysts who favor rolling the rules back would say the '6 percent' framing is the wrong measurement in three ways. (1) It decomposes the 2019-2023 *increase*, not the *level* of California's roughly $1.50-plus premium over the national average, so a program with a stable 40-cent cost contributes little to a change while contributing a lot to a level. (2) It counts only the direct compliance cost and treats the 47 percent attributed to 'refining, distribution, and marketing' as unrelated to policy — but if regulation and low expected long-run demand are part of why two refineries closed and why California's fuel market is isolated by its boutique blend requirement, then some of that 47 percent is policy cost wearing a different label. (3) It omits the electricity side entirely, where the gap with other states is proportionally much larger than at the pump. The rebuttal from the other direction is equally concrete: the largest single-event price moves on record in California came from refinery fires and outages, and the CEC's own numbers put the two climate programs at about 42 cents of a $5.55 gallon — so even a complete rollback of both leaves California's price far above the national average."
+consensus:
+  - "California's climate programs do raise pump prices, and the cost is passed through to consumers rather than absorbed by fuel suppliers."
+  - "The current combined cost of cap-and-invest plus the Low Carbon Fuel Standard is measured in tens of cents per gallon, not in dollars — official estimates run from roughly 31 cents (LAO) to about 42 cents (CEC monthly breakdown), and up to 54 cents for California environmental compliance requirements more broadly (CEC, March 2025)."
+  - "Even the largest of those figures explains only part of California's gap with low-price states: Californians paid $5.79 a gallon against $3.66 in Texas, a difference of about $2.13."
+  - "That combined cost is smaller than California's fuel excise taxes (61.2 cents state plus 18.4 cents federal), which a governor cannot change unilaterally."
+  - "California electricity rates are far above the national average and have risen sharply, and multiple causes are in play — wildfire mitigation and grid hardening, rooftop-solar and low-income subsidies, transmission, and clean-energy procurement."
+  - "Compliance costs under cap-and-trade are not fixed: they depend on allowance prices, which can rise toward the program's ceiling."
+disagreement:
+  - question: "How many cents per gallon does the Low Carbon Fuel Standard add right now?"
+    nature: empirical
+    positions:
+      - { source_id: lao, position: "About 9 cents per gallon as of December 2025, estimated from credit prices and carbon intensity." }
+      - { source_id: cec_ca, position: "About 17 cents, or 4 percent of the pump price, for January 2026 — derived from pass-through costs reported by refiners under the Oil Refinery Cost Disclosure Act." }
+      - { source_id: usafacts, position: "Reports a March 2025 CEC estimate that California's environmental compliance requirements could add as much as 54 cents per gallon in total — a broader definition than LCFS plus cap-and-trade alone, which shows how much the answer depends on what gets counted as a 'climate rule.'" }
+  - question: "Are California's high energy prices mainly caused by climate rules, or mainly by crude oil, refining, and market structure?"
+    nature: empirical
+    positions:
+      - { source_id: ca_legislature, position: "Environmental programs account for about 6 percent of the 2019-2023 gas price increase, against 35 percent for crude and 47 percent for refining, distribution, and marketing." }
+      - { source_id: hoover, position: "For electricity, the gap is policy: California and Texas have roughly equal wholesale power prices but California retail prices are about double, because policy costs are recovered through retail rates." }
+      - { source_id: manhattan, position: "State-specific factors — taxes, climate programs, the boutique fuel blend, and supply restrictions together — account for more than half the cost of a California gallon." }
+  - question: "Would rolling back renewable procurement and allowing more natural gas lower electricity prices?"
+    nature: modeling-assumption
+    positions:
+      - { source_id: brookings, position: "No, not in the medium term: renewables are projected to cut wholesale prices 20-80 percent by 2040 because their operating cost is near zero once built, so a rollback forfeits that decline." }
+      - { source_id: hoover, position: "Yes, to the extent that the premium over gas-heavy states reflects policy costs recovered in retail rates rather than the cost of producing power." }
+  - question: "If the price mechanism is scaled back but emissions targets stay, what happens to cost?"
+    nature: empirical
+    positions:
+      - { source_id: igm, position: "Cost rises: economists broadly rate carbon pricing as cheaper per ton than command-and-control standards, so substituting mandates for pricing raises the cost of a given emissions cut." }
+      - { source_id: rff, position: "Program design determines cost as much as program existence — features like an emissions containment reserve change how much households pay for the same emissions outcome." }
+values_fork:
+  question: "Should Californians pay a visible premium at the pump and on their utility bills to cut emissions faster than the rest of the country?"
+  why: "The size of the premium is measurable and the sources here largely bracket it. What it is worth is not measurable: it turns on how much weight you give diffuse, long-horizon, largely global climate benefits against a present, concrete cost that lands on household budgets today — and on whether a state acting ahead of the country is leadership or self-harm. No additional data resolves that."
+  sides:
+    - label: "Keep the price signal"
+      case: "The measured cost is roughly 31-42 cents on a $5.55 gallon, smaller than the state's own fuel taxes and smaller than what one refinery fire can do. Removing the price mechanism does not remove the emissions goal; it just shifts to tools economists rate as more expensive per ton, and it forfeits the projected medium-term decline in wholesale power prices from a built-out renewable fleet."
+      who: "Supported by LAO's cost estimates, the CARB decomposition, the IGM panel, RFF, and the Brookings modeling."
+    - label: "Relief now"
+      case: "California households pay roughly double Texas rates for residential electricity on essentially equal wholesale power costs, which points at policy costs recovered through retail rates. Affordability is a present harm with a known incidence, and the cheapest ton of carbon avoided is worth little to a household that cannot pay the bill."
+      who: "Supported by Hoover's California-Texas comparison and, on the fuels side, the Manhattan Institute framing that state-specific costs are more than half the gallon."

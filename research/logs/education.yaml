@@ -3,12 +3,12 @@ question: "Does holding third-graders back help them, and do charter schools imp
 contested: true
 registered: 2026-08-17
 slots:
-  official:  { status: pending }
-  empirical: { status: pending }
-  left:      { status: pending }
-  right:     { status: pending }
-  state:     { status: pending }
-  baseline:  { status: pending }
+  official:  { status: filled, source_id: lao }
+  empirical: { status: filled, source_id: nber }
+  left:      { status: filled, source_id: brookings }
+  right:     { status: filled, source_id: hoover }
+  state:     { status: filled, source_id: ppic }
+  baseline:  { status: filled, source_id: ppic }
 queries:
   # --- (a) grade retention ---
   - { q: "test-based grade retention third grade reading regression discontinuity long-term outcomes", direction: primary }
@@ -27,4 +27,540 @@ queries:
   # --- candidate policy ---
   - { q: "Steve Hilton education plan California retention third grade phonics charter teachers", direction: primary }
   - { q: "Xavier Becerra education policy K-12 schools plan governor 2026", direction: primary }
-examined: []
+
+examined:
+
+  # ============ (a) GRADE RETENTION ============
+
+  - source: "NBER — The Effects of Test-based Retention on Student Outcomes over Time (Florida)"
+    source_id: nber
+    url: "https://www.nber.org/papers/w21509"
+    disposition: cited
+    finding: >-
+      The best-known causal study of a third-grade reading gate. Using Florida's test-score cutoff as a
+      natural experiment, retention produced large early achievement gains — but those gains vanish
+      entirely once you compare a retained child to others the same AGE rather than others in the same
+      GRADE. Retention raised high school GPA and cut remedial coursework, and did not change the odds
+      of graduating. Note the framing trap: "still ahead in grade 10" mostly reflects being a year older
+      than classmates, not having learned more.
+    supports_quote: "We find large positive effects on achievement that fade out entirely when retained students are compared to their same-age peers, but remain substantial through grade 10 when compared to students in the same grade."
+    method: econometric-study
+    note: >-
+      Published in the Journal of Public Economics (2017). A second verified quote from the same page:
+      "Being retained in third grade due to missing the promotion standard increases students' grade point
+      averages and leads them to take fewer remedial courses in high school but has no effect on their
+      probability of graduating."
+
+  - source: "Annenberg EdWorkingPapers — Holding Back to Move Forward: Retention in the Third Grade (Indiana)"
+    source_id: edworkingpapers
+    url: "https://edworkingpapers.com/ai22-688"
+    disposition: cited
+    finding: >-
+      The strongest recent result FOR retention. A regression-discontinuity study of Indiana's third-grade
+      retention policy found substantial immediate gains in reading and math that persisted into middle
+      school, with no detectable harm to attendance or discipline — directly contradicting the older
+      literature's claim that retention damages children's engagement with school.
+    supports_quote: "third grade retention increases achievement in English Language Arts (ELA) and math immediately and substantially, and the effects persist into middle school"
+    method: econometric-study
+    note: >-
+      Preprint — EdWorkingPaper 22-688 (Hwang & Koedel), not yet peer reviewed at time of posting.
+      Also verified on the page: "Indiana's third grade retention policy improves achievement for retained
+      students without adverse impacts along (measured) non-academic dimensions."
+
+  - source: "Annenberg EdWorkingPapers — The Impacts of Grade Retention Policy With Minimal Retention (Michigan)"
+    source_id: edworkingpapers
+    url: "https://edworkingpapers.com/ai25-1188"
+    disposition: cited
+    finding: >-
+      The single most important finding in this area, and the one that most complicates Hilton's proposal.
+      Michigan flags weak third-grade readers for possible retention but retains almost none of them
+      (being flagged raised actual retention by only 3.4 percentage points). Reading scores still rose.
+      The authors found the SAME gains in districts that retained literally zero students — meaning the
+      benefit came from the extra reading support and family attention that flagging triggers, not from
+      the child repeating the year. They further warn this mechanism may have biased earlier retention
+      estimates upward.
+    supports_quote: "Our findings suggest retention may be a much less important component of literacy reforms than previously understood."
+    method: econometric-study
+    note: >-
+      Preprint — EdWorkingPaper 25-1188 (Berne, Jacob, Weiland & Strunk), not yet peer reviewed.
+      Also verified: "Survey evidence suggests flagged students receive more intensive reading support even
+      if they are not retained." and "our findings raise concerns about potential bias in previously
+      estimated retention effects".
+
+  - source: "Thomas B. Fordham Institute — Think Again: Is grade retention bad for kids?"
+    url: "https://fordhaminstitute.org/national/research/think-again-grade-retention-bad"
+    disposition: cited
+    finding: >-
+      A right-of-center steelman for retention, included deliberately so the strongest version of Hilton's
+      case is on the record. It argues the old anti-retention consensus rested on weaker studies. But even
+      this pro-retention synthesis attaches two conditions: retention works when targeted at the students
+      likely to benefit AND paired with real instructional support — and it flags that retention in MIDDLE
+      school is associated with lower high school graduation and college enrollment.
+    supports_quote: "Several recent studies have found that retention in elementary school can be beneficial for students in improving middle school outcomes when the students most likely to benefit are identified and retention is paired with appropriate instructional supports."
+    method: meta-analysis
+    roster_gap: "Fordham Institute is not on the registered roster; used as a right-of-center education-specific source to steelman the pro-retention case. The `right` slot itself is filled by Hoover."
+    note: >-
+      Also verified: "There is evidence that students who are retained in middle school are less likely to
+      graduate high school or enroll in college, suggesting that intervening sooner is a safer course." and
+      "Retention is more likely to succeed in elementary grades and when coupled with instructional supports
+      that are tailored to the educational needs of retained students."
+
+  # ============ (b) CHARTER SCHOOLS ============
+
+  - source: "Hoover Institution — Charter Schools: New Evidence of Student Success (CREDO NCSS3 2023)"
+    source_id: hoover
+    url: "https://www.hoover.org/research/charter-schools-new-evidence-student-success-matter-fact-national-charter-school-study-iii"
+    disposition: cited
+    finding: >-
+      The largest-scale pro-charter evidence: Stanford CREDO's third national study, covering 29 states,
+      DC and New York City over 2014–2019. It reports charter students outpacing matched district peers,
+      with the biggest gains among Black and Hispanic students and students in poverty. This is the
+      empirical backbone of the case for expanding charters.
+    supports_quote: "the typical charter school student had reading and math gains that outpaced those of their peers in traditional public schools"
+    method: econometric-study
+    note: >-
+      Hoover's summary of the CREDO report; CREDO's director is a Hoover fellow, so this is close to a
+      first-party account. The underlying design is a nonexperimental matched "virtual twin" comparison,
+      not a lottery — which is precisely the basis of the NEPC objection logged below. Also verified:
+      "progress was particularly strong among Blacks and Hispanics and those living in poverty".
+
+  - source: "NBER Digest — Explaining Charter School Effectiveness (Angrist, Pathak & Walters)"
+    source_id: nber
+    url: "https://www.nber.org/digest/dec11/explaining-charter-school-effectiveness"
+    disposition: cited
+    finding: >-
+      The cleanest causal evidence on charters, and the source of the honest answer "it depends on where."
+      Comparing winners and losers of Massachusetts admission lotteries — a genuine randomized comparison —
+      urban charters produced large gains (0.34 SD in math per year in middle school), concentrated among
+      non-white and low-achieving students. Non-urban charters did not merely fail to help; they reduced
+      achievement. A statewide charter expansion is therefore not one policy with one effect.
+    supports_quote: "non-urban charter schools are uniformly ineffective in raising measured achievement"
+    method: econometric-study
+    note: >-
+      Lottery-based, so effects apply only to OVERSUBSCRIBED schools — the ones families most want to get
+      into — which is a real limit on generalizing to charters as a whole. Also verified: "one year in an
+      urban lottery charter middle school boosts scores dramatically, by 0.34 standard deviations in math
+      and 0.14 standard deviations in English". Original URL nber.org/digest/dec11/w17332.html redirects here.
+
+  - source: "NBER — What Can We Learn from Charter School Lotteries? (Chabrier, Cohodes & Oreopoulos)"
+    source_id: nber
+    url: "https://www.nber.org/papers/w22390"
+    disposition: cited
+    finding: >-
+      Pools lottery-based estimates from 113 charter schools. The AVERAGE charter effect is small
+      (0.08 SD math, 0.04 SD reading per year) with enormous variation between schools. Crucially, once
+      you account for how bad the schools students would otherwise have attended were, most of the
+      "No Excuses" charter model's apparent advantage weakens — and intensive tutoring is the one
+      ingredient that keeps predicting gains, including outside cities.
+    supports_quote: "On average, each year enrolled at one of these schools increases math scores by 0.08 standard deviations and English/language arts scores by 0.04 standard deviations. There is wide variation in impact estimates."
+    method: meta-analysis
+    note: >-
+      Published in the Journal of Economic Perspectives (2016). Supports the reading that charters are a
+      governance container, not an instructional method — what is inside them does the work.
+
+  - source: "Brookings — Charter schools: Good or bad for students in district schools?"
+    source_id: brookings
+    url: "https://www.brookings.edu/articles/charter-schools-good-or-bad-for-students-in-district-schools/"
+    disposition: cited
+    finding: >-
+      Addresses the question charter opponents care most about: what happens to the children who STAY in
+      district schools when charters grow. Finds a genuine split in the literature — studies of district
+      FINANCES mostly find harm, while studies of student OUTCOMES rarely find the predicted harm and more
+      often find small benefits. Includes California-specific evidence finding no link between charter
+      growth and district fiscal distress.
+    supports_quote: "Though they do not consistently find benefits to students in district schools, they rarely find the harm predicted on the basis of districts' overall funding and costs."
+    method: meta-analysis
+    note: >-
+      A literature review rather than new estimation. Notably, this center-left source lands closer to the
+      pro-charter side on the specific competition question. Also verified: "Studies focusing on charters'
+      effects on district finances mostly find harm, and infer that school quality must be suffering."
+
+  - source: "National Education Policy Center — CREDO Report Makes Overstated Claims of Charter School Gains"
+    url: "https://nepc.colorado.edu/publication-announcement/2023/09/charter-study"
+    disposition: cited
+    finding: >-
+      The methodological case against the study Hilton's charter position leans hardest on. Reviewer Joseph
+      Ferrare argues CREDO's differences are too small to be educationally meaningful (0.028 SD reading,
+      0.011 SD math), that the matched non-experimental design cannot rule out unmeasured reasons families
+      choose charters, and that the "days of learning" translation inflates how large the findings sound.
+      It also surfaces a finding Hoover's summary omits: virtual charter schools performed strongly
+      NEGATIVELY — directly relevant in California, which has had major virtual-charter failures.
+    supports_quote: "Unobserved factors may be driving the very small reported differences in test score growth across sectors."
+    method: legal-analysis
+    roster_gap: "NEPC (University of Colorado Boulder) is not on the registered roster; included because it is the substantive published methodological critique of the CREDO study cited above. NEPC receives funding from the Great Lakes Center for Education Research and Practice, which has teacher-union ties — readers should weigh it as an interested critic, not a neutral referee."
+    note: >-
+      Method is closer to a methods review than any listed category; `legal-analysis` is the nearest fit
+      for a formal third-party review of another study. Also verified: "Virtual charter schools, meanwhile,
+      produced strongly negative outcomes." and "A review reveals, however, how the report's main findings
+      fail to meet the minimum baseline experts consider to be meaningful."
+
+  # ============ (c) READING INSTRUCTION ============
+
+  - source: "ERIC / Review of Educational Research — Systematic Phonics Instruction Helps Students Learn To Read (National Reading Panel meta-analysis)"
+    url: "https://eric.ed.gov/?id=EJ648242"
+    disposition: cited
+    finding: >-
+      The canonical evidence on the phonics-vs-whole-language question, and the strongest of the three
+      literatures in this log. Ehri et al. pooled 66 treatment-control comparisons from 38 experiments for
+      the National Reading Panel and found systematic phonics beat unsystematic or no phonics. This is the
+      part of Hilton's platform with the least serious scientific opposition.
+    supports_quote: "Results show that systematic phonics instruction is effective and should be implemented as part of literacy programs to teach beginning reading and to remediate reading difficulties."
+    method: meta-analysis
+    roster_gap: "ERIC is the U.S. Department of Education's research database (IES), not one of the listed roster ids; used because it hosts a stable, machine-verifiable record of the peer-reviewed National Reading Panel meta-analysis (Review of Educational Research, 2001)."
+    note: >-
+      Published 2001 and the underlying experiments are older still. The effect is moderate (d≈0.41) and
+      strongest when phonics starts early; phonics primarily improves decoding, and does not by itself
+      resolve reading comprehension, which depends heavily on vocabulary and background knowledge.
+
+  - source: "Educational Psychology Review (Springer) — Reconsidering the Evidence That Systematic Phonics Is More Effective Than Alternative Methods of Reading Instruction"
+    url: "https://link.springer.com/article/10.1007/s10648-019-09515-y"
+    disposition: unverifiable
+    finding: >-
+      Found via the counter-framed phonics query. Bowers (2020) is the most cited academic challenge to the
+      claim that systematic phonics outperforms alternatives, and it is the source a critic of the phonics
+      consensus would raise. Recorded here so readers know the counter-literature was searched for and
+      located, not overlooked.
+    note: >-
+      REJECTED ON VERIFIABILITY, NOT ON CONTENT. The Springer page returned only ~226 characters of
+      server-rendered text (client-side rendering), so no quotation could be machine-verified against it,
+      and our checker treats such a citation as a hard error. We did not have a way to confirm the wording,
+      so we did not cite it. This is a limitation of our verification method, and a reader should weigh
+      this paper independently.
+
+  # ============ CALIFORNIA: BASELINE, OFFICIAL, STATE ============
+
+  - source: "PPIC — California's K–12 Test Scores"
+    source_id: ppic
+    url: "https://www.ppic.org/publication/californias-k-12-test-scores/"
+    disposition: cited
+    finding: >-
+      The real baseline number, which is the fact the whole debate sits on top of. On the 2025 Smarter
+      Balanced test, 49% of California students met or exceeded the state English Language Arts standard —
+      i.e. slightly more than half did not. On the tougher national NAEP yardstick, 29% of California
+      fourth-graders were proficient in reading in 2024. Gaps are severe: 33% of Black and 39% of Latino
+      students met the state ELA standard, and low-income students (38%) were at roughly half the rate of
+      higher-income students (68%).
+    supports_quote: "Results from the 2025 Smarter Balanced assessments (SBAC) show that 49% of all students met or exceeded state standards in English Language Arts, while 37% did so in math."
+    method: descriptive-data
+    note: >-
+      The two numbers are not interchangeable and are frequently mixed up in campaign rhetoric: NAEP
+      "proficient" is a markedly higher bar than California's "standard met." Also verified: "On the 2024
+      National Assessment of Educational Progress (NAEP), a nationwide standardized test, 29% of California
+      fourth-graders and 28% of eighth-graders were proficient in reading."
+
+  - source: "PPIC — Policy Brief: Lessons from California's Early Literacy Policies"
+    source_id: ppic
+    url: "https://www.ppic.org/publication/policy-brief-lessons-from-californias-early-literacy-policies/"
+    disposition: cited
+    finding: >-
+      The most decision-relevant California source in this log. California's Early Literacy Support Block
+      Grant — professional development in evidence-based reading plus coaching and intervention money for
+      the 75 lowest-performing elementary schools — improved third-grade reading by nearly three months of
+      learning, WITHOUT any retention mandate. It also documents that Mississippi's celebrated rise from
+      49th to 9th in fourth-grade reading came from a package (teacher training, universal screening,
+      aligned prep programs) in which retention was one component among several, and it names the binding
+      constraint on scaling in California: too few trained literacy coaches and reading specialists.
+    supports_quote: "The program improved third-grade reading performance by almost three months of learning."
+    method: case-study
+    note: >-
+      Also verified: "This includes Mississippi, which has been recognized nationally for its reading
+      progress after it jumped from 49th place in 2013 for fourth-grade reading up to 9th in 2024." and
+      "the low supply of trained literacy coaches and reading specialists hinders improvement". The brief
+      also notes criticism that the science-of-reading movement has not sufficiently addressed multilingual
+      learners — a live issue in California, where a large share of students are English learners.
+
+  - source: "California Legislative Analyst's Office — The 2022-23 Budget: K-12 Early Literacy Proposals"
+    source_id: lao
+    url: "https://lao.ca.gov/Publications/Report/4539"
+    disposition: cited
+    finding: >-
+      California's official nonpartisan fiscal analyst on what actually moves early reading. The LAO finds
+      literacy coaching can raise reading scores when experienced coaches go to the lowest-performing
+      schools, but warns the benefits depend on conditions campaign proposals routinely ignore: coaching
+      must run for several years to work, qualified coaches are in short supply, and one-time grant funding
+      tends to expire just as coaches become effective. It recommended rejecting the Governor's literacy
+      proposals as duplicative of existing LCFF funding.
+    supports_quote: "Various studies suggest that literacy coaches can improve student reading test scores if experienced coaches are placed in the lowest performing schools."
+    method: official-score
+    note: >-
+      No California official body has scored third-grade retention or a statewide charter expansion, so
+      this is the closest official analysis on the reading-instruction side. Also verified: "Providing
+      additional books in school and classroom libraries would not directly improve or result in effective
+      instruction, which would benefit students most."
+
+  - source: "CalMatters — What's holding back California students? A new report urges stronger state oversight"
+    source_id: calmatters
+    url: "https://calmatters.org/education/k-12-education/2026/05/california-schools-2/"
+    disposition: cited
+    finding: >-
+      Coverage of the 2026 "Getting Down to Facts" report — a 1,000-page review by more than a hundred
+      researchers. Two things matter for this race. First, it complicates the premise that California
+      schools are in freefall: students score significantly higher in reading and math than two decades
+      ago, even as the high-needs share of enrollment grew. Second, it identifies the accountability
+      vacuum created by local control — which is the strongest available argument for Hilton's structural
+      critique, coming from a source that is not aligned with him.
+    supports_quote: "California students are scoring significantly higher in reading and math than they did two decades ago, even when accounting for pandemic setbacks and even as the percentage of English learners, low-income students and other high-needs students has grown."
+    method: descriptive-data
+    note: >-
+      Journalism reporting a research report, not independent evidence. Also verified: "The state's shift to
+      a funding system that gave school districts control has left big gaps in student performance and
+      questions over who's accountable for what, according to a new report."
+
+  - source: "PPIC — Charter Schools and California's Local Control Funding Formula"
+    source_id: ppic
+    url: "https://www.ppic.org/publication/charter-schools-and-californias-local-control-funding-formula/"
+    disposition: out-of-scope
+    finding: >-
+      The most promising California-specific charter source found, examined in full and set aside. It is a
+      study of a school FUNDING provision (the concentration-grant cap), and its outcome analysis compares
+      capped charters to uncapped charters — not charter schools to district schools. It cannot answer
+      whether charters improve results.
+    note: >-
+      Its finding that "the concentration cap does not seem to be associated with student outcomes" is
+      about funding differences between charters, and quoting it on charter effectiveness would misrepresent
+      it. Its demographic finding is sound and worth knowing — in California, charter and district student
+      populations are more similar than the national debate assumes — but that is not the question here.
+      Data are also from 2015-16.
+
+  - source: "Springer / ScienceDirect — Comprehensive early literacy policy and the 'Mississippi Miracle'"
+    url: "https://www.sciencedirect.com/science/article/abs/pii/S027277572400092X"
+    disposition: unverifiable
+    finding: >-
+      Surfaced by the Mississippi query. Would have been a strong primary source on whether Mississippi's
+      gains are attributable to the retention component or the broader literacy package.
+    note: >-
+      Publisher blocks automated access — the URL returns HTTP 403 to our checker, so neither the page nor
+      any quotation from it can be verified. The Mississippi finding is instead carried by the PPIC brief
+      above, which is verifiable. Recorded so the reader knows the primary source exists and was not cited.
+
+  # ============ WHAT THE CANDIDATES ACTUALLY PROPOSE ============
+
+  - source: "Steve Hilton for Governor — Steve Hilton's Plan to Fix Public Education by 3rd Grade (archived)"
+    url: "https://web.archive.org/web/20260626193722/https://stevehiltonforgovernor.com/policy/steve-hiltons-plan-to-fix-public-education-by-3rd-grade/"
+    disposition: cited
+    finding: >-
+      Hilton's own written education platform, and it carries an important correction to how his plan is
+      usually described. The document proposes mandating phonics statewide, A–F letter grades for schools,
+      five years of classroom experience before tenure with faster removal of low-performing teachers, and
+      a parent trigger converting persistently failing schools to charters. It does NOT propose holding
+      third-graders back — we searched both the June 2026 and August 2025 archived versions for
+      "retain," "retention," "held back," "hold back" and "repeat" and found zero occurrences.
+    supports_quote: "Phonics is the most proven method to teach children to read, but California does not require it."
+    method: descriptive-data
+    roster_gap: "Candidate campaign material — a primary source for what he proposes, not evidence that it works."
+    note: >-
+      Cited via the Internet Archive by necessity: the live page returns HTTP 200 but only 39 characters of
+      text because the campaign site was rebuilt as a client-rendered single-page app with server-side
+      rendering disabled, so nothing on it can be verified or archived by an automated checker. Also
+      verified on the archived page: "With Steve Hilton as governor, California will require at least five
+      years of classroom experience before granting tenure. Low-performing teachers must be removed quickly
+      and excellent teachers rewarded." and "If a school receives a D grade two years in a row, parents will
+      have the right to trigger administrative changes, curriculum overhauls, or conversion to a charter
+      model." The retention position is real but is documented in his interviews and in journalism, not in
+      this platform document — see the CalMatters entry below.
+
+  - source: "CalMatters — California Voter Guide 2026: Governor"
+    source_id: calmatters
+    url: "https://calmatters.org/california-voter-guide-2026/governor/"
+    disposition: cited
+    finding: >-
+      The nonpartisan side-by-side that establishes both candidates' education positions. It confirms
+      Hilton's retention position, his teacher-dismissal position and his charter-conversion position — and
+      it states directly that Becerra has published no major education policy. This is the sourced basis for
+      recording an absence on Becerra's side rather than inferring a position for him.
+    supports_quote: "Becerra has not released any major education policy proposals."
+    method: descriptive-data
+    note: >-
+      Also verified: "Hilton supports phonics instruction and would seek to hold back children in 3rd grade
+      if they are not reading-proficient at grade level." and "He wants to make it easier for districts to
+      fire teachers and for parents to petition for schools to be converted to charters." Because retention
+      appears here and in interviews but not in Hilton's written plan, a fair description is that he has
+      stated support for third-grade retention without having published it as a platform commitment.
+
+  - source: "Xavier Becerra for Governor — campaign website"
+    url: "https://www.xavierbecerra2026.com/"
+    disposition: cited
+    finding: >-
+      Primary-source confirmation of the absence. The campaign site's own issues menu lists Health Care,
+      Fighting Donald Trump, Housing, Economy & Affordability, Energy & Utilities, Disaster Preparedness,
+      Artificial Intelligence, Homelessness, and the Film Industry. Education and K-12 schools are not among
+      them. The words "education," "schools" and "K-12" do not appear anywhere in the page text.
+    supports_quote: "Issues Health Care Fighting Donald Trump Housing"
+    method: descriptive-data
+    roster_gap: "Candidate campaign material, cited only as evidence of what the campaign itself publishes."
+    note: >-
+      The quoted string is the issues navigation menu as it renders once HTML tags are stripped, which is
+      why it reads as a run-on list. Note also that /issues and /issues/ both 301-redirect to the homepage —
+      there is no standalone issues page. This is a finding about the state of the race, not a claim about
+      what Becerra would do in office; a candidate can hold education views without publishing them.
+
+  - source: "CalMatters (Dan Walters commentary) — Candidates for governor are ignoring California's education deficits"
+    source_id: calmatters
+    url: "https://calmatters.org/commentary/2026/04/candidates-governor-education-deficits-california/"
+    disposition: cited
+    finding: >-
+      Independent corroboration that education is largely absent from this race generally, not just from one
+      candidate's website. In a 90-minute televised debate among the six leading candidates, education came
+      up exactly once — from a viewer rather than a moderator, and directed at Hilton.
+    supports_quote: "when the six leading candidates for governor responded to questions during a 90-minute televised debate Wednesday night, education came up only once in a question from a viewer, not the debate moderators, and was directed at Republican Steve Hilton"
+    method: descriptive-data
+    note: >-
+      Signed commentary, not straight news reporting — Walters is arguing a thesis. Cited for the factual
+      debate observation, which is checkable, rather than for his conclusions.
+
+  - source: "Urban Institute — School Choice as an Antipoverty Strategy"
+    source_id: urban
+    url: "https://www.urban.org/urban-wire/school-choice-antipoverty-strategy"
+    disposition: cited
+    finding: >-
+      A center-left source that lands almost exactly where the causal evidence does: the best charter
+      operators produce large gains for disadvantaged students, and the sector as a whole contains many
+      low-performing schools. It is a useful corrective to both campaign framings — charters are neither a
+      uniform success nor a uniform failure, so the policy question is which operators are authorized and
+      how quickly bad ones are closed.
+    supports_quote: "Charter schools such as KIPP and the Harlem Children's Zone Promise Academy have large positive effects on the academic achievement of their (mostly disadvantaged) students. At the same time, charters vary widely in their effectiveness and thus include many low-performing schools among their ranks."
+    method: meta-analysis
+    note: >-
+      A summary of the evidence base rather than new estimation. Also verified: "Evidence indicates that
+      school choice programs can improve the educational and life outcomes of low-income students, but not
+      all programs are equally effective."
+
+  - source: "Steve Hilton for Governor — live campaign policy page"
+    url: "https://stevehiltonforgovernor.com/policy/steve-hiltons-plan-to-fix-public-education-by-3rd-grade/"
+    disposition: unverifiable
+    finding: >-
+      The current live version of Hilton's education plan. Examined and rejected as a citation target.
+    note: >-
+      Returns HTTP 200 but only ~39 characters of server-rendered text: the site is a client-rendered
+      single-page application with SSR explicitly disabled, so the policy content exists only after
+      JavaScript runs and cannot be verified by an automated checker. We cite the Internet Archive snapshot
+      above instead. Worth flagging for readers: a campaign platform that is invisible to archiving and
+      verification tools is harder for anyone to hold a candidate to later.
+
+  - source: "Economic Policy Institute — charter school expansion publications"
+    url: "https://www.epi.org/publication/exploring-the-consequences-of-charter-school-expansion-in-u-s-cities/"
+    disposition: unverifiable
+    finding: >-
+      EPI is the labor-aligned left source most likely to make the strongest case against charter expansion,
+      and we deliberately sought it out to balance Hoover. We could not use it.
+    note: >-
+      Returns HTTP 403 to automated requests (Cloudflare bot protection) across multiple EPI charter
+      publications, so no quotation could be verified. This is a genuine hole in our left-side coverage on
+      charters specifically: the `left` slot is filled by Brookings and supplemented by Urban, both of which
+      are more charter-sympathetic than EPI would be. A reader wanting the strongest anti-charter case
+      should consult EPI directly.
+
+adversarial:
+  strongest_missing: >-
+    The CREDO National Charter School Study III report itself (ncss3.stanford.edu), which is the primary
+    document behind the strongest pro-charter claim in this log. We cite Hoover's summary of it and NEPC's
+    critique of it, but not the report — it is published only as a PDF, and our checker cannot verify
+    quotations inside PDFs, so citing it would have meant an unverifiable quote. A reader auditing us
+    should read it directly. Two further gaps we could not close: (1) there is no recent, rigorous,
+    California-specific causal study of charter achievement effects that we could find — the state slot is
+    filled on reading instruction, not on charters, and California's charter sector (over 1,200 schools,
+    roughly 10% of students, with a history of virtual-charter fraud) may not behave like Massachusetts or
+    the CREDO national average; (2) the peer-reviewed Mississippi retention studies and the Bowers critique
+    of phonics were both located but sat on pages our verification method cannot read. (3) The Economic
+    Policy Institute, the left source most likely to make the hardest case against charter expansion, blocks
+    automated access with HTTP 403 across its charter publications — so our left-side charter coverage rests
+    on Brookings and Urban, both of which are more charter-sympathetic than EPI would be. That tilts this log
+    slightly pro-charter on the left flank, and readers should correct for it.
+  who_disagrees: >-
+    Charter advocates (California Charter Schools Association, Hoover/CREDO) would say we lean too hard on
+    Massachusetts lottery studies published in 2011 — old, one state, and limited to oversubscribed schools —
+    while discounting CREDO's 1.8 million students across 29 states. Their strongest point: lottery evidence
+    is internally valid but describes only the charters with waiting lists.
+    Teachers' unions, CTA and NEPC would say the opposite — that matched "virtual twin" comparisons cannot
+    separate charter quality from the family motivation that drives charter enrollment, that effects of
+    0.01–0.03 SD are educationally trivial dressed up as "days of learning," and that we should weight
+    virtual charters' strongly negative results more heavily given California's history there.
+    Retention advocates would point at Mississippi and at the Indiana study and say we are using the Michigan
+    paper to explain away a real effect. Retention opponents would point at the older meta-analytic
+    literature (Jimerson and successors) linking retention to dropout and damaged self-concept, and argue the
+    new quasi-experimental studies measure test scores over too short a horizon to see that harm — a fair
+    criticism, since the Florida study is the only one here that follows students to graduation, and it found
+    no graduation effect either way.
+
+consensus:
+  - "California's reading results leave a lot of room to improve: 49% of students met the state ELA standard in 2025, and only 29% of fourth-graders were proficient in reading on the 2024 NAEP. Everyone in this debate agrees the status quo is not good enough."
+  - "Systematic phonics instruction beats whole-language and unsystematic approaches for teaching early reading. This is the best-evidenced item on Hilton's list and is not seriously contested; California has already been moving this direction through SB-488 and its literacy grants."
+  - "Whatever retention does, it works better early than late. Every source touching the question agrees third grade is a safer intervention point than middle school, where retention is associated with lower graduation and college-going."
+  - "Retention on its own is not the active ingredient. Both the pro-retention and the skeptical sources agree that gains depend on the reading support wrapped around the flagged child; a bare hold-back with no added instruction is not what any of this evidence tested."
+  - "Charter school effects vary enormously by place and operator. No credible source claims a uniform charter effect — urban charters serving disadvantaged students look best, non-urban and virtual charters look worst."
+  - "California has already demonstrated a homegrown approach that raised third-grade reading — the Early Literacy Support Block Grant produced nearly three months of additional learning — and it did so without a retention mandate."
+
+disagreement:
+  - question: "Do the gains attributed to third-grade retention actually come from retention, or from the extra reading support that being flagged for retention triggers?"
+    nature: empirical
+    positions:
+      - { source_id: edworkingpapers, position: "Indiana (EdWorkingPaper 22-688): retention itself produced substantial gains in ELA and math that persisted into middle school, with no adverse effects on attendance or discipline." }
+      - { source_id: edworkingpapers, position: "Michigan (EdWorkingPaper 25-1188): equivalent gains appeared even in districts that retained no students at all, so flagging plus intensive reading support — not the repeated year — appears to do the work, and prior retention estimates may be biased upward as a result." }
+      - { source_id: nber, position: "Florida (NBER 21509): early gains are real but fade entirely against same-age peers, and there is no effect on high school graduation — so the durable benefit is smaller than short-run scores suggest." }
+  - question: "Do charter schools improve student results?"
+    nature: empirical
+    positions:
+      - { source_id: hoover, position: "Yes, at national scale: CREDO's 29-state study finds charter students outpacing matched district peers, with the largest gains for Black, Hispanic and low-income students." }
+      - { source_id: nber, position: "Only in some places: randomized lottery evidence finds large urban charter gains but non-urban charters that are 'uniformly ineffective' and in Massachusetts actually reduced achievement. Pooled across 113 lottery schools the average effect is small (0.08 SD math, 0.04 SD reading) with wide variation." }
+      - { source_id: brookings, position: "On the separate question of harm to children left in district schools, the feared damage mostly does not show up in student outcomes, though district finances do take a hit." }
+  - question: "Is the CREDO national study strong enough to justify statewide charter expansion?"
+    nature: empirical
+    positions:
+      - { source_id: hoover, position: "Yes — its scale (1.8 million students, 29 states plus DC and NYC) makes it the most representative picture available, and it shows gains at scale for the students least well served today." }
+      - { source_id: brookings, position: "Treats the underlying literature as genuinely mixed and cautions against confident claims in either direction pending better-designed city-level studies." }
+
+values_fork:
+  question: "Should a bright-line test score decide whether an eight-year-old repeats a year, or should that call sit with the child's teachers and parents?"
+  why: >-
+    The evidence can tell you the AVERAGE effect of a retention policy. It cannot tell you what to do about
+    the individual children the average hides. A statewide cutoff will hold back some children who would have
+    caught up without it, and the cost of that error — an extra year of childhood spent in school, separation
+    from their classmates, later entry into adult life — is borne entirely by that child, while the benefit
+    shows up as a modest gain in a statewide average. How much individual harm is acceptable in exchange for a
+    population-level gain is a moral judgment about fairness, not a finding any study produces. The Michigan
+    result sharpens the fork rather than resolving it: if most of the benefit comes from the extra help that
+    flagging triggers, a state can capture nearly all of the gain while retaining far fewer children — which
+    means the number held back is itself a policy choice, not a fact.
+  sides:
+    - label: "A hard cutoff is the only thing that actually changes behavior"
+      case: >-
+        Discretion is how children get passed along unable to read — the outcome that produced a 29% NAEP
+        proficiency rate in the first place. A mandate is what forces districts to screen every child, fund
+        intervention, and face the problem in third grade rather than ninth. Mississippi's rise from 49th to
+        9th came from a package that included a real retention backstop, and the Indiana evidence shows
+        retained children genuinely gained. Promoting a child who cannot read is not a kindness.
+      who: "Steve Hilton; Fordham Institute; Hoover; supporters of Mississippi-style literacy laws"
+    - label: "Mandate the support, not the hold-back"
+      case: >-
+        If flagging plus intensive reading help produces the gains even where no one is retained, then
+        retention is the costly part of the policy that contributes least. California's own Early Literacy
+        Support Block Grant bought nearly three months of extra reading growth with coaching and
+        intervention alone. Teachers know which children are close, and a single test on a single day is a
+        poor instrument for a decision this consequential — particularly in a state where a large share of
+        students are English learners and the reading screener may misread language acquisition as a
+        reading disability.
+      who: "Michigan EdWorkingPaper authors; PPIC; California teachers' organizations; English-learner advocates"
+
+notes:
+  - >-
+    On Becerra: confirmed by two independent routes — his campaign site's own issues menu contains no
+    education entry, and CalMatters' nonpartisan voter guide states that he "has not released any major
+    education policy proposals." Recording an absence of published policy is a finding about the state of
+    the race, not an invitation to infer what he would do in office. Dan Walters' CalMatters column
+    indicates the silence is broader than one candidate: education came up once in a 90-minute debate.
+  - >-
+    On how Hilton's platform is described: his published plan covers phonics, school letter grades, tenure
+    and dismissal reform, and parent-triggered charter conversion. Third-grade retention — the item this
+    research area was framed around — is NOT in that document; we searched two archived versions and found
+    no occurrence of retain/retention/held back/hold back/repeat. His support for retention is documented in
+    journalism and interviews. Any published guide should say he "has stated support for" retention rather
+    than that his platform proposes it.
+  - >-
+    A note on the primary sources themselves: Hilton's live campaign site renders no server-side text at all,
+    so his platform is only citable through the Internet Archive. Becerra's /issues URL redirects to his
+    homepage. Neither campaign currently publishes education policy in a form that can be independently
+    archived and checked.
+  - >-
+    Verification method: every quoted line in this log was checked before publication against the
+    server-rendered text of the cited page, using the same normalization the citation checker applies.
+    Sources whose pages could not be read that way are logged as `unverifiable` rather than quoted loosely.

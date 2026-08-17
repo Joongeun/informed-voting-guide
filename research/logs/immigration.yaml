@@ -1,0 +1,201 @@
+area: immigration
+question: "What do sanctuary policies do to crime and to crime reporting?"
+contested: true
+registered: 2026-08-17
+slots:
+  official:  { status: filled, source_id: crs }
+  empirical: { status: filled, source_id: pnas }
+  left:      { status: filled, source_id: urban }
+  right:     { status: filled, source_id: cis }
+  state:     { status: filled, source_id: calmatters }
+  baseline:  { status: filled, source_id: ppic }
+queries:
+  - { q: "sanctuary policies crime rates study evidence effect", direction: primary }
+  - { q: "sanctuary cities more crime criminal aliens released detainers public safety", direction: primary }
+  - { q: "Heritage Foundation sanctuary cities public safety criminal aliens released detainers", direction: primary }
+  - { q: "immigrants less likely to report crime to police fear deportation study Latino", direction: counter }
+  - { q: "sanctuary policies improve public safety crime reporting immigrant victims willingness", direction: counter }
+  - { q: "are immigrants less willing to report crime NCVS data evidence against sanctuary rationale", direction: counter }
+  - { q: "Congressional Research Service sanctuary jurisdictions legal analysis detainers", direction: primary }
+  - { q: "PPIC California SB 54 sanctuary law immigration enforcement", direction: state }
+  - { q: "CalMatters California sanctuary law SB 54 sheriffs ICE transfers local police", direction: state }
+  - { q: "Urban Institute immigration enforcement chilling effects immigrant families police trust report", direction: counter }
+examined:
+  - source: "Congressional Research Service, \"Sanctuary\" Jurisdictions: Legal Overview (LSB11321, updated Sept. 15, 2025)"
+    source_id: crs
+    url: "https://www.everycrsreport.com/reports/LSB11321.html"
+    disposition: cited
+    finding: "There is no federal statutory definition of a sanctuary jurisdiction; the label covers a range of policies that limit state and local assistance with federal civil immigration enforcement. ICE detainers are requests, not commands: local agencies may lawfully decline them, and several federal courts have said so."
+    supports_quote: "typically limit state or local law enforcement assistance with federal immigration authorities"
+    method: legal-analysis
+    note: "Accessed via the EveryCRSReport mirror because congress.gov blocks automated access. This is the neutral baseline for what the legal fight is actually about."
+  - source: "Congressional Research Service, \"Sanctuary\" Jurisdictions: Policy Overview (IF11438, updated Mar. 4, 2025)"
+    source_id: crs
+    url: "https://www.everycrsreport.com/files/2025-03-04_IF11438_3d0003aa4da5de2d395c2db499a4a0f0c88b8e2f.pdf"
+    disposition: cited
+    finding: "CRS lays out both cases without picking a winner. Critics say the policies impede enforcement and release removable people with convictions back into communities; supporters say entangling local police with civil immigration enforcement deters victims and witnesses from coming forward, and that federalism lets states decline to participate."
+    supports_quote: "Critics contend that sanctuary laws and policies impede"
+    method: legal-analysis
+    note: "The single most useful both-sides framing found. Also notes counts of sanctuary jurisdictions are imprecise because there is no agreed definition, which is why studies disagree on what they are even measuring."
+  - source: "David K. Hausman, \"Sanctuary policies reduce deportations without increasing crime,\" PNAS 117(44), 2020"
+    source_id: pnas
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7959582/"
+    disposition: cited
+    finding: "Best-identified study located. Sanctuary policies cut deportations by about a third overall, but did not reduce deportations of people with violent criminal convictions. Crime rates and police arrest rates were unchanged."
+    supports_quote: "sanctuary has no measurable effect on crime"
+    method: econometric-study
+    note: "Read via the PubMed Central full text; pnas.org itself is Cloudflare-blocked to automated fetches. This is a null result on crime, not a finding that sanctuary reduces crime. Data period is 2013-2015."
+    roster_gap: "PNAS / Stanford Immigration Policy Lab is not on the registered roster; used because it is the strongest causal design found on this question."
+  - source: "Yuki Otsu, \"Sanctuary Cities and Crime\" (Center for Growth and Opportunity working paper, July 2020)"
+    source_id: cgo_otsu
+    url: "https://www.thecgo.org/research/sanctuary-cities-and-crime/"
+    disposition: cited
+    finding: "Independent replication of the same null result using 42 cities with formal sanctuary policies, 1999-2010. No evidence of a crime increase; weaker evidence of a small decrease in property crime. Immigrant populations did not grow in sanctuary cities, cutting against the claim that the policies act as a magnet."
+    supports_quote: "The author finds no evidence that sanctuary policies cause an increase in crime overall"
+    method: econometric-study
+    note: "A working paper, not peer-reviewed at the version cited, and the data end in 2010. Cited as corroboration of Hausman, not as independent proof."
+    roster_gap: "Center for Growth and Opportunity (Utah State University) is not on the registered roster."
+  - source: "Ricardo D. Martinez-Schuldt & Daniel E. Martinez, \"Immigrant Sanctuary Policies and Crime-Reporting Behavior,\" American Sociological Review 86(1), 2021"
+    source_id: asr_martinez
+    url: "https://www.congress.gov/118/meeting/house/116200/documents/HHRG-118-JU01-20230713-SD003.pdf"
+    disposition: cited
+    finding: "The strongest evidence for the reporting rationale. Using national victimization data across 40 large metro areas, Latinos became more likely to report violent victimization to police after a sanctuary policy was adopted in their metro area. No comparable effect was found for other ethno-racial groups."
+    supports_quote: "Latinos are more likely to report violent crime victimization to law enforcement after"
+    method: econometric-study
+    note: "Major caveat readers deserve: the data run 1980 to 2004, so this predates SB 54, Secure Communities, and the current enforcement environment entirely. Obtained as a hearing exhibit PDF because the SAGE version is paywalled and blocks automated access."
+    roster_gap: "American Sociological Review is not on the registered roster."
+  - source: "Center for Immigration Studies, \"Are Immigrants Less Willing to Report Crime?\" (Vaughan, Camarota & Zeigler, Oct. 2021)"
+    source_id: cis
+    url: "https://cis.org/sites/default/files/2021-10/crime-report-21_0.pdf"
+    disposition: cited
+    finding: "The most serious empirical challenge to the reporting rationale. Using DOJ National Crime Victimization Survey data for 2017-2019, immigrant victimizations were reported to police at rates equal to or higher than those of the native-born, including among Hispanic non-citizens, and only about 1 percent of non-reporters cited fear of authorities."
+    supports_quote: "likely, and in some cases more likely, to be reported to police than crimes against the native-born"
+    method: descriptive-data
+    note: "CIS is an immigration-restrictionist organization, and this is descriptive cross-sectional analysis with no causal design: it compares immigrants to the native-born nationally rather than comparing the same communities before and after a policy change. Included because it uses the federal government's own victimization survey and directly contradicts a claim central to the pro-SB 54 case, and excluding it would leave the reader with a one-sided picture."
+    roster_gap: "Center for Immigration Studies is not on the registered roster. Used because every registered right-of-center source (Cato, Heritage, Manhattan, Hoover, AEI) was unreachable or had no on-point analysis."
+  - source: "Urban Institute, \"Immigrant Families Disengaged from Public Life and Essential Services Because of Immigration Concerns in 2025\" (Apr. 2026)"
+    source_id: urban
+    url: "https://www.urban.org/sites/default/files/2026-04/Immigrant%20Families%20Disengaged%20from%20Public%20Life%20and%20Essential%20Services%20Because%20of%20Immigration%20Concerns%20in%202025%20.pdf"
+    disposition: cited
+    finding: "Nationally representative survey evidence that immigration enforcement suppresses contact with police: 11 percent of adults in immigrant families avoided talking to police in 2025. Among those aware of local ICE activity it was 21 percent, versus 8 percent among those who were not; among mixed-status families, 38 percent worried about talking to police."
+    supports_quote: "11 percent reported avoiding talking to the police"
+    method: descriptive-data
+    note: "Measures avoidance under federal enforcement pressure, not the effect of a sanctuary law. It shows the mechanism sanctuary laws are meant to counteract exists; it does not show SB 54 successfully counteracts it. Self-reported avoidance, not verified reporting behavior."
+  - source: "Vera Institute of Justice, \"What Is a Sanctuary City?\" (Apr. 2025)"
+    source_id: vera
+    url: "https://www.vera.org/news/what-is-a-sanctuary-city"
+    disposition: cited
+    finding: "Useful for one factual correction that both sides' rhetoric obscures: sanctuary policies limit cooperation with civil immigration enforcement but do not shield anyone from criminal investigation, arrest, or prosecution."
+    supports_quote: "they do not prevent prosecution for criminal offenses"
+    method: legal-analysis
+    note: "An explainer written in an advocacy register, not original research. Its claim that crime rates are lower in sanctuary counties is a correlation and should not be read as causal. Cited narrowly for the legal point, which CRS independently corroborates."
+  - source: "CalMatters, \"Trump wants to break California's sanctuary state law: 5 things to know\" (Jan. 28, 2025)"
+    source_id: calmatters
+    url: "https://calmatters.org/justice/2025/01/california-sanctuary-state/"
+    disposition: cited
+    finding: "What SB 54 actually does in California: it bars state and local police from investigating, interrogating, or arresting people for immigration enforcement, but expressly permits notifying ICE about the release of people convicted of serious crimes or felonies. California jails still transferred more than 4,000 people to immigration authorities between 2018 and 2023, and nothing stops ICE from using jail websites and fingerprint databases."
+    supports_quote: "bars state and local police from investigating, interrogating, or arresting people for immigration enforcement purposes"
+    method: case-study
+    note: "Nonprofit, nonpartisan California newsroom. Quotes a USC law professor arguing the felony carve-outs make the 'shielding serious criminals' framing inaccurate; that is a sourced opinion, not a measured finding."
+  - source: "PPIC, \"Immigrants in California\" fact sheet (Jan. 2026)"
+    source_id: ppic
+    url: "https://www.ppic.org/wp-content/uploads/jtf-immigrants-in-california.pdf"
+    disposition: cited
+    finding: "Baseline scale. California is home to 10.9 million immigrants, 28 percent of the state's population and 22 percent of all immigrants nationwide. About 2.25 million were undocumented in 2023, roughly a fifth of the foreign-born population, down from a 2.8 million peak in 2007."
+    supports_quote: "California has more immigrants than any other state."
+    method: descriptive-data
+    note: "PPIC's HTML pages return 403 to automated fetches; the PDF is reachable and is the same content. Establishes that SB 54 governs police contact with a population of a few million people, not a marginal group."
+  - source: "PPIC, \"Policy Brief: California's Immigration Landscape and Current Public Opinion\" (Dec. 2025)"
+    source_id: ppic
+    url: "https://www.ppic.org/wp-content/uploads/policy-brief-californias-immigration-landscape-and-current-public-opinion.pdf"
+    disposition: duplicate
+    note: "Same demographic baseline as the fact sheet above, plus public-opinion trends. Opinion polling measures what Californians want, not what sanctuary policies do, so it is out of scope for this question and not double-counted."
+  - source: "Cato Institute, \"Sanctuary Cities Reduce Deportations Without Increasing Crime\""
+    url: "https://www.cato.org/blog/sanctuary-cities-reduce-deportations-without-increasing-crime"
+    disposition: unverifiable
+    note: "Roster source and the preferred right-of-center citation. cato.org returns an Incapsula bot-block to every automated fetch attempted, so no quote could be verified. Recorded as unreachable rather than cited from a search snippet."
+  - source: "Heritage Foundation, \"The Left's Sanctuary Cities Threaten Americans' Safety\""
+    url: "https://www.heritage.org/border-security/commentary/the-lefts-sanctuary-cities-threaten-americans-safety"
+    disposition: unverifiable
+    note: "Roster source that would have supplied the restrictionist argument directly. heritage.org returns HTTP 403 to automated fetches. Unreachable, not rejected on merits."
+  - source: "Migration Policy Institute, \"Federal-Local Cooperation on Immigration Enforcement Frayed\""
+    url: "https://www.migrationpolicy.org/commentary/federal-local-cooperation-immigration-enforcement-frayed-chance-improvement-exists"
+    disposition: unverifiable
+    note: "Roster source; migrationpolicy.org returns HTTP 403 to automated fetches. A real gap, since MPI is the standard shop for jurisdiction counts and affected-population estimates."
+  - source: "Manhattan Institute (site search for sanctuary policy analysis)"
+    url: "https://manhattan.institute/search?q=sanctuary"
+    disposition: unverifiable
+    note: "Search page renders results via JavaScript; the fetched HTML contains zero occurrences of 'sanctuary'. No on-point Manhattan Institute analysis could be located and verified."
+  - source: "Martinez-Schuldt & Martinez, ASR (SAGE publisher page)"
+    url: "https://journals.sagepub.com/doi/abs/10.1177/0003122420978406"
+    disposition: duplicate
+    note: "Publisher version of a study already cited above. Returns HTTP 403 and is paywalled; the hearing-exhibit PDF was used instead."
+  - source: "Watson & co., \"The effect of immigration enforcement on crime reporting: Evidence from Dallas,\" Journal of Urban Economics"
+    url: "https://www.sciencedirect.com/science/article/abs/pii/S0094119021000772"
+    disposition: unverifiable
+    note: "Directly on-topic and appears to be a well-identified study of enforcement and reporting. ScienceDirect is paywalled and blocks automated access, so neither the findings nor a quote could be verified. Flagged in adversarial section as the most important thing I could not read."
+  - source: "Applied Economics Letters, \"The local effect of sanctuary policies on crime: evidence from New York\""
+    url: "https://www.tandfonline.com/doi/full/10.1080/13504851.2025.2501275"
+    disposition: unverifiable
+    note: "Recent and relevant. Taylor & Francis blocks automated access; no verifiable quote obtainable."
+  - source: "National Immigration Law Center, \"Data Shows Sanctuary Policies Make Communities Safer, Healthier and More Prosperous\""
+    url: "https://www.nilc.org/articles/data-shows-sanctuary-policies-make-communities-safer-healthier-and-more-prosperous/"
+    disposition: advocacy-only
+    note: "Litigation and advocacy organization summarizing others' research to support a position it already holds. Its underlying sources were pursued directly instead."
+  - source: "Center for American Progress, \"The Effects of Sanctuary Policies on Crime and the Economy\""
+    url: "https://www.americanprogress.org/article/the-effects-of-sanctuary-policies-on-crime-and-the-economy/"
+    disposition: advocacy-only
+    note: "The widely-quoted '35.5 fewer crimes per 10,000 people' figure originates here. It is a cross-sectional county comparison from an advocacy organization with no causal identification; sanctuary counties are urban, wealthier, and differ systematically. Rejected on method, not on lean."
+  - source: "American Immigration Council, \"Sanctuary Policies: An Overview\""
+    url: "https://www.americanimmigrationcouncil.org/fact-sheet/sanctuary-policies-overview/"
+    disposition: advocacy-only
+    note: "Clear explainer but produced by an organization that litigates for immigrants' rights. CRS covers the same definitional ground neutrally."
+  - source: "FAIR (Federation for American Immigration Reform), SB 54 summary and history"
+    url: "https://www.fairus.org/legislation/state-and-local/california-sanctuary-state-bill-sb-54-summary-and-history"
+    disposition: advocacy-only
+    note: "Restrictionist advocacy summary of the bill. Rejected for the same reason as the pro-immigration advocacy pages above; CalMatters supplies the same statutory detail without a position."
+  - source: "U.S. Immigration and Customs Enforcement press releases on sanctuary jurisdictions"
+    url: "https://www.ice.gov/news/releases/nyc-sanctuary-policies-continue-shield-criminal-aliens"
+    disposition: not-independent
+    note: "ICE is a party to the dispute and the agency whose detainer requests are being declined. Its press releases select individual cases to make an enforcement argument and are not an evidentiary base."
+  - source: "House Oversight Committee, Sanctuary Jurisdictions Memorandum (Mar. 26, 2026)"
+    url: "https://oversight.house.gov/wp-content/uploads/2026/03/Sanctuary-Jurisdictions-Memorandum-03262026-FINAL.pdf"
+    disposition: not-independent
+    note: "Majority-staff memorandum prepared for a partisan oversight hearing. Potentially useful for case detail but not an independent analysis; CRS covers the same subject nonpartisanly."
+adversarial:
+  strongest_missing: "The Journal of Urban Economics paper on immigration enforcement and crime reporting in Dallas, plus the 2025 Applied Economics Letters study of sanctuary policy and crime in New York. Both are paywalled behind publishers that block automated access, so neither could be quoted. The Dallas paper matters most: it studies reporting behavior in the modern enforcement era, whereas my best reporting evidence (Martinez-Schuldt & Martinez) stops in 2004 and my best contrary evidence (CIS) has no causal design. Cato's and MPI's treatments were also unreachable, which cost this log its two best-registered sources for the pro-immigration right and for jurisdiction-level data."
+  who_disagrees: "Supporters of repealing SB 54 would say this summary launders a weak literature into reassurance. They would point at three real things. First, the crime studies find null effects using data that mostly ends before 2016, in a different enforcement and migration environment than 2026. Second, CIS's NCVS analysis shows immigrant crime reporting at or above native-born rates, which undercuts the central justification for the law; my log does not resolve that against the ASR study, because it cannot. Third, aggregate crime rates are the wrong outcome for their argument: a policy can leave a city's crime rate statistically unchanged and still result in identifiable individuals with prior convictions being released and reoffending, which is a harm to specific victims that a null coefficient does not capture. From the other direction, immigrant-rights researchers would say citing CIS at all gives descriptive advocacy analysis parity with peer-reviewed causal work, and that CIS's own data cannot separate immigrants who are undocumented from those who are not."
+consensus:
+  - "There is no federal statutory definition of a 'sanctuary' jurisdiction, and different organizations count them using incompatible criteria, so studies frequently are not measuring the same thing (CRS)."
+  - "ICE detainers are requests, not binding orders; declining them is lawful, and some jurisdictions decline them specifically to avoid Fourth Amendment liability (CRS)."
+  - "No credible study located finds that sanctuary policies increase crime. The best-identified estimates are null effects on crime, not reductions (Hausman; Otsu)."
+  - "Sanctuary policies do not prevent criminal investigation, arrest, or prosecution, and California's SB 54 expressly permits notifying ICE about people convicted of serious crimes or felonies (Vera; CalMatters)."
+  - "Sanctuary policies do measurably reduce deportations overall, and that is their intended effect (Hausman)."
+  - "The population affected in California is large: 10.9 million immigrants, roughly 2.25 million of them undocumented (PPIC)."
+disagreement:
+  - question: "Do immigrants under-report crime to police, and do sanctuary policies fix it?"
+    nature: empirical
+    positions:
+      - { source_id: asr_martinez, position: "Latinos became more likely to report violent victimization after their metro area adopted a sanctuary policy, consistent with the trust rationale. But the evidence window is 1980 to 2004." }
+      - { source_id: cis, position: "National Crime Victimization Survey data from 2017 to 2019 show immigrant victimizations reported at rates equal to or above those of the native-born, with about 1 percent of non-reporters citing fear of authorities, implying there is no reporting deficit for sanctuary policies to fix." }
+      - { source_id: urban, position: "In 2025, 11 percent of adults in immigrant families avoided talking to police, rising to 21 percent where respondents were aware of local ICE activity and 38 percent worried among mixed-status families, indicating enforcement-driven avoidance is real and currently elevated." }
+  - question: "Does the null effect on aggregate crime settle the public-safety question?"
+    nature: empirical
+    positions:
+      - { source_id: pnas, position: "Sanctuary reduced deportations by a third while leaving crime rates and arrest rates unchanged, and did not reduce deportations of people with violent convictions, so the public-safety claim against it is unsupported." }
+      - { source_id: crs, position: "Critics' argument is not primarily about aggregate rates: it is that declining custody transfers releases convicted removable individuals into communities and forces ICE to make riskier at-large arrests. CRS reports this argument without adjudicating it." }
+  - question: "How much does SB 54 actually restrict cooperation in practice?"
+    nature: empirical
+    positions:
+      - { source_id: calmatters, position: "Substantially less than the rhetoric implies: felony and serious-crime carve-outs apply, more than 4,000 people were transferred from California jails to ICE between 2018 and 2023, and ICE can still use jail records and fingerprint databases." }
+      - { source_id: crs, position: "Restricting information-sharing and declining detainers are precisely the two measures that have drawn federal challenge, and federal litigation over them is ongoing." }
+values_fork:
+  question: "Should California police resources be used to assist federal civil immigration enforcement, even if the crime evidence is a wash?"
+  why: "The best evidence says sanctuary policies leave crime rates roughly unchanged while cutting deportations by about a third. If the safety effect is genuinely near zero in both directions, the question stops being empirical: it becomes whether deporting more people who have not been convicted of violent crimes is itself the goal, or itself the harm. No study can rank those against each other."
+  sides:
+    - label: "Local police should not be an arm of federal immigration enforcement"
+      case: "Federalism lets a state decline to spend its own police resources on a federal responsibility. The removals prevented fall disproportionately on people with minor or no criminal records and often separate families, and enforcement pressure measurably drives immigrant families away from contact with police."
+      who: "CRS's summary of supporters' arguments; Vera; Urban's avoidance findings."
+    - label: "Declining custody transfers imposes real, identifiable costs"
+      case: "Transferring custody inside a jail is the safest and cheapest way for ICE to take a removable person with convictions, and refusing forces at-large arrests in neighborhoods. Aggregate null results cannot rule out harm to the specific people victimized by someone who was released rather than transferred, and the trust rationale for the policy is itself contested by federal victimization data."
+      who: "CRS's summary of critics' arguments; CIS's NCVS analysis."

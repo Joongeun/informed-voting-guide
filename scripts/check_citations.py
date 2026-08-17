@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import json
 import re
 import sys
@@ -61,14 +62,20 @@ def norm(text: str) -> str:
     return re.sub(r"\s+([,.;:!?%)\]])", r"\1", text)
 
 
-def strip_html(html: str) -> str:
-    html = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", html)
-    html = re.sub(r"(?s)<!--.*?-->", " ", html)
-    html = re.sub(r"(?s)<[^>]+>", " ", html)
-    for ent, ch in (("&nbsp;", " "), ("&amp;", "&"), ("&lt;", "<"), ("&gt;", ">"),
-                    ("&quot;", '"'), ("&#39;", "'"), ("&mdash;", "-"), ("&ndash;", "-")):
-        html = html.replace(ent, ch)
-    return html
+def strip_html(raw: str) -> str:
+    """Strip tags and decode ALL HTML entities.
+
+    Hand-listing a few named entities was not enough. California's LAO serves
+    non-breaking spaces and hyphens as numeric references (&#160;, &#8209;), so
+    "almost $18 billion" arrives as "almost $18&#160;billion" and a
+    verbatim-correct quote fails to match. That false positive would have made
+    us discard good research as fabricated -- the most expensive kind of bug
+    this checker can have.
+    """
+    raw = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", raw)
+    raw = re.sub(r"(?s)<!--.*?-->", " ", raw)
+    raw = re.sub(r"(?s)<[^>]+>", " ", raw)
+    return html.unescape(raw)
 
 
 def iter_citations(node, path=""):
@@ -99,6 +106,11 @@ def fetch(session: requests.Session, url: str, last_hit: dict) -> tuple[int | No
         resp = session.get(url, timeout=TIMEOUT, allow_redirects=True,
                            headers={"User-Agent": UA})
         last_hit[host] = time.monotonic()
+        # requests falls back to ISO-8859-1 when a page declares no charset,
+        # which mangles UTF-8: a non-breaking space becomes "\u00c2 " and a
+        # verbatim-correct quote stops matching mid-sentence. Sniff instead.
+        if "charset" not in resp.headers.get("content-type", "").lower():
+            resp.encoding = resp.apparent_encoding or "utf-8"
     except requests.RequestException as exc:
         last_hit[host] = time.monotonic()
         return None, "", f"{type(exc).__name__}: {exc}"

@@ -40,12 +40,18 @@ run "gate tests (prove each rule actually rejects what it should)" \
 run "corpus schema, sourcing, and balance rules" \
     python3 scripts/validate_primitives.py
 
+run "search-log coverage (slots, balance, rejections, adversarial pass)" \
+    python3 scripts/check_coverage.py
+
 if [[ $OFFLINE -eq 1 ]]; then
   printf '\n\033[33m── citation integrity: SKIPPED (--offline)\033[0m\n'
   printf '   Do not report work as verified on an --offline run.\n'
 else
   run "citation integrity (URLs resolve, quoted findings supported)" \
       python3 scripts/check_citations.py ${CITE_ARGS[@]+"${CITE_ARGS[@]}"}
+
+  run "research-log quote verification (refetch every cited page)" \
+      python3 scripts/verify_logs.py
 fi
 
 if [[ -f scripts/eval_mapping.py && -f evals/claim_mapping.yaml ]]; then

@@ -1,0 +1,189 @@
+area: homelessness
+question: "Does Housing First work better than requiring sobriety or treatment first?"
+contested: true
+registered: 2026-08-17
+slots:
+  official:  { status: filled, source_id: ncsl }
+  empirical: { status: filled, source_id: aea }
+  left:      { status: filled, source_id: urban }
+  right:     { status: filled, source_id: manhattan }
+  state:     { status: filled, source_id: calmatters }
+  baseline:  { status: filled, source_id: lao }
+queries:
+  - { q: "Community Guide systematic review 26 studies permanent supportive housing Housing First housing stability", direction: primary }
+  - { q: "Housing First veterans mortality reduction three-year HUD-VASH study percentage points", direction: primary }
+  - { q: "Tsemberis 2004 Housing First consumer choice harm reduction 80% housing retention 24 months dual diagnosis", direction: primary }
+  - { q: "Urban Institute Housing Matters Housing First evidence encampment clearing sweeps", direction: primary }
+  - { q: "California homelessness point-in-time count 2025 total number LAO PPIC", direction: baseline }
+  - { q: "LAO California Legislative Analyst homelessness report point-in-time count state spending encampment", direction: baseline }
+  - { q: "Manhattan Institute Housing First critique homelessness evidence", direction: counter }
+  - { q: "Manhattan Institute \"New Study Finds Housing First Less Effective Than Advocates Claim\"", direction: counter }
+  - { q: "National Academies 2018 permanent supportive housing evaluating evidence improving health outcomes insufficient", direction: counter }
+  - { q: "NCSL homeless encampment legislation Grants Pass v Johnson states camping ban", direction: counter }
+  - { q: "\"Housing First\" 65-80% remain housed two years \"23\" OR \"39\" percent treatment first retention source", direction: verification }
+
+examined:
+  - source: "National Conference of State Legislatures"
+    source_id: ncsl
+    url: "https://www.ncsl.org/state-legislatures-news/details/supreme-court-allows-enforcement-of-anticamping-laws"
+    disposition: cited
+    finding: "The Supreme Court's 2024 Johnson v. Grants Pass decision removed the federal constitutional barrier to enforcing anti-camping ordinances. Clearing encampments with police is now a lawful option for California cities, which moves the encampment question out of the courts and into politics. The three dissenting justices argued the Eighth Amendment still bars punishing people for sleeping outside when they have nowhere to go."
+    supports_quote: "An Oregon city can arrest, fine and jail people for sleeping outdoors, the U.S. Supreme Court has ruled."
+    method: legal-analysis
+    note: "Establishes that Hilton's 'categorically illegal' position is legally available post-Grants Pass. Legality is not the same as effectiveness; this source speaks only to the former."
+
+  - source: "Sydney Costantini, 'Housing First or Treatment First? Evidence from the VA's homelessness programs' (AEA 2026 conference paper / UC Berkeley)"
+    source_id: aea
+    url: "https://economics.yale.edu/sites/default/files/2026-01/Housing%20First%20or%20Treatment%20First-Costantini.pdf"
+    disposition: cited
+    finding: "Instrumental-variables study of nearly 300,000 unhoused, mentally ill veterans eligible for either HUD-VASH (Housing First) or VA transitional housing (Treatment First). Enrolling in Housing First cut three-year mortality by 4.6 percentage points versus a no-program counterfactual; Treatment First showed no long-term health effects. Housing First was also cost-saving because participants substituted away from long inpatient stays."
+    supports_quote: "reduces three-year mortality by 4.6 percentage points"
+    method: econometric-study
+    note: "VERIFIED, with an important qualifier the preliminary framing omitted: the 4.6pp is measured against a NO-PROGRAM counterfactual, not against Treatment First. The head-to-head claim is that Treatment First had no long-term health effect, which is a separate finding. Working paper, November 2025; not yet peer-reviewed. Veterans have benefits and services the general homeless population lacks, so external validity to California street homelessness is limited."
+
+  - source: "Community Preventive Services Task Force (The Community Guide, CDC)"
+    url: "https://www.thecommunityguide.org/findings/social-determinants-health-housing-first-programs.html"
+    disposition: cited
+    finding: "A federal task force systematic review of 26 studies recommends permanent supportive housing with Housing First for homeless people with a disabling condition, finding it decreases homelessness, increases housing stability, and improves quality of life, with economic benefits exceeding intervention cost."
+    supports_quote: "The CPSTF finding is based on evidence from a systematic review of 26 studies"
+    method: meta-analysis
+    roster_gap: "thecommunityguide.org (CDC / Community Preventive Services Task Force) is not on the registered roster, but it is the actual primary source behind the '26 studies' claim we were asked to verify, and it is a federal advisory body rather than an advocacy group."
+    note: "This IS the '26 studies' review from the preliminary research. Note the scope limit built into the recommendation: it covers people with a DISABLING CONDITION, not all homeless people. The page's headline effect sizes (a '41% greater housing stability' figure and an '88%' figure) appear in expandable sub-sections that are not present in the fetchable page text, so they are deliberately NOT quoted here."
+
+  - source: "Tsemberis, Gulcur & Nakae, 'Housing First, Consumer Choice, and Harm Reduction for Homeless Individuals With a Dual Diagnosis', American Journal of Public Health"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1448313/"
+    disposition: cited
+    finding: "The foundational randomized controlled trial. 225 participants randomly assigned to housing contingent on treatment and sobriety (control) versus immediate housing with no treatment prerequisites (experimental), followed every 6 months for 24 months. The Housing First group got housed sooner and stayed housed, sustaining roughly 80% housing retention. Substance abuse treatment utilization was higher in the control group, but there was NO difference between groups in actual substance use or psychiatric symptoms."
+    supports_quote: "The Housing First program sustained an approximately 80% housing retention rate"
+    method: randomized-trial
+    roster_gap: "PubMed Central (NIH) is not on the registered roster; used because it hosts the primary peer-reviewed RCT that the preliminary retention statistic traces back to."
+    note: "PARTIAL VERIFICATION of the preliminary '65-80% vs 23-39%' claim. The ~80% Housing First retention figure is real and pinned to this page. The paired '23-39% for treatment-first' range is NOT in this paper and I could not pin it to any primary source (see NLIHC row). The honest statement is: this RCT found Housing First retained roughly 80% at 24 months while requiring sobriety first did not improve substance use outcomes."
+
+  - source: "National Academies of Sciences, Engineering, and Medicine, 'Permanent Supportive Housing: Evaluating the Evidence for Improving Health Outcomes Among People Experiencing Chronic Homelessness' (2018)"
+    url: "https://www.ncbi.nlm.nih.gov/books/NBK519585/"
+    disposition: cited
+    finding: "The most authoritative counterweight in the evidence base. The committee found no substantial evidence that permanent supportive housing improves health outcomes, and insufficient evidence that it saves health care costs or is cost-effective, with HIV-positive populations the limited exception. It did not dispute the housing-stability findings."
+    supports_quote: "the committee found no substantial evidence that PSH contributes to improved health outcomes"
+    method: meta-analysis
+    roster_gap: "NCBI Bookshelf (NIH) hosting the National Academies report; neither is on the registered roster. Included because excluding the single most credible complication to the pro-Housing-First case would misrepresent the evidence base."
+    note: "Cited deliberately, not buried. This is the source a skeptical reader should check first. It substantially narrows what the pro-Housing-First evidence supports: strong on housing stability, weak-to-absent on health and cost savings. Note it predates the 2025 Costantini mortality finding, which is evidence in the other direction on health."
+
+  - source: "Urban Institute (Housing Matters)"
+    source_id: urban
+    url: "https://housingmatters.urban.org/articles/homeless-encampment-sweeps-may-be-draining-your-citys-budget"
+    disposition: cited
+    finding: "Argues encampment sweeps are more expensive than housing people and do not address root causes, citing a cost comparison of criminalizing versus housing one person per year, and pointing to Urban's own randomized evaluation of the Denver Social Impact Bond, where supportive housing participants had fewer police interactions and fewer jail and shelter stays."
+    supports_quote: "Research shows it costs taxpayers $31,065 a year to criminalize a single person experiencing homelessness while the yearly cost for providing supportive housing is $10,051."
+    method: descriptive-data
+    note: "The $31,065 / $10,051 comparison is Urban relaying figures from other research, not an original Urban estimate, and the post carries a correction notice dated 2/27/2024. Treat the cost ratio as indicative, not as a precise audited number. The underlying Denver SIB randomized evaluation is Urban's own and is the stronger part of this source."
+
+  - source: "Manhattan Institute, Stephen Eide, 'Housing First Is Not the Key to End Homelessness'"
+    source_id: manhattan
+    url: "https://manhattan.institute/article/housing-first-and-homelessness-the-rhetoric-and-the-reality"
+    disposition: cited
+    finding: "The serious right-of-center critique, and it is narrower and better-aimed than the usual caricature. Eide does NOT claim Housing First fails to house individuals; he concedes the residential-stability evidence. His argument is that (1) individual-level success does not aggregate to community-level reductions in homelessness, because supportive-housing units get absorbed by inflow, (2) Housing First's record on addiction, serious mental illness, employment and social isolation is far weaker than its record on housing retention, and (3) systemwide cost savings are not supported by the evidence, so scaling Housing First should be expected to raise, not lower, government cost."
+    supports_quote: "Housing First has not been shown to be effective in ending homelessness at the community level, but rather, only for individuals."
+    method: expert-survey
+    note: "Engaged on its actual terms. Two of Eide's three claims are corroborated by sources we cite on the other side: NASEM 2018 independently found no substantial health benefit and insufficient cost-effectiveness evidence, and the CPSTF review found no differences in substance use or mental health. His individual-vs-community distinction is the strongest argument in this area and is NOT refuted by the RCT literature, which measures individual outcomes. The claim we do not adopt is the implication that treatment-first would do better at the community level, for which he offers no comparable trial evidence."
+
+  - source: "CalMatters"
+    source_id: calmatters
+    url: "https://calmatters.org/housing/homelessness/2026/05/point-in-time-homelessness-report/"
+    disposition: cited
+    finding: "California's point-in-time count fell to 181,934, a 2.8% decrease from the prior year, even as homelessness rose sharply in the rest of the country. Officials credited targeted housing and service resources including the Emergency Housing Voucher program."
+    supports_quote: "There were 181,934 homeless Californians counted last year"
+    method: descriptive-data
+    note: "Most recent California-specific count. A single year's PIT movement is weak evidence for or against any policy; included as current state context, not as proof that either approach works."
+
+  - source: "California Legislative Analyst's Office, 'The 2025-26 Budget: Oversight of Encampment Resolution Funding'"
+    source_id: lao
+    url: "https://lao.ca.gov/Publications/Report/5007"
+    disposition: cited
+    finding: "Baseline: in January 2024, 187,000 people were counted homeless in California, an all-time state high and 24% above January 2019, with two-thirds unsheltered. Separately, the LAO found the state has spent roughly $900 million on Encampment Resolution Funding without being able to tell the Legislature how many encampment residents actually got housed."
+    supports_quote: "In January 2024 (the most recently available data), 187,000 people were counted as homeless"
+    method: official-score
+    note: "Serves as the official California baseline. The oversight finding cuts against BOTH candidates: California is already spending heavily on encampment resolution and cannot demonstrate outcomes, which undermines confident claims from either direction about what state encampment money buys."
+
+  - source: "Urban Institute, 'Housing First Is Still the Best Approach to Ending Homelessness'"
+    source_id: urban
+    url: "https://housingmatters.urban.org/articles-features/housing-first-still-best-approach-ending-homelessness"
+    disposition: duplicate
+    finding: "Restates the RCT evidence for permanent supportive housing and cites a Seattle survey in which 92.9% of respondents said they would move inside if safe, affordable housing were available."
+    supports_quote: "Misconceptions about Housing First ignore decades of evidence of its effectiveness."
+    method: descriptive-data
+    note: "Same organization and substantially the same claim as the Urban row already cited. Logged because it is the piece most directly answering the critics, but not counted twice."
+
+  - source: "Manhattan Institute, 'New Study Finds Housing First Less Effective Than Advocates Claim'"
+    url: "https://manhattan.institute/article/new-study-finds-housing-first-less-effective-than-advocates-claim"
+    disposition: duplicate
+    note: "Press release announcing the Eide report already cited above. No independent findings."
+
+  - source: "Cicero Institute, 'Housing First is a Failure'"
+    url: "https://ciceroinstitute.org/research/housing-first-is-a-failure/"
+    disposition: contradicts-cited
+    finding: "Argues flatly that the federal Housing First mandate has failed, pointing to street homelessness rising by almost a quarter since the mandate took effect, and advocates replacing it with treatment-mandated and sanctioned-camping models."
+    supports_quote: "Despite some early hopes, the results are in, and we now know that Housing First has failed."
+    method: descriptive-data
+    roster_gap: "ciceroinstitute.org is not on the registered roster."
+    note: "JUSTIFICATION FOR EXCLUSION: This is the source closest to Hilton's actual platform, and its central time-series observation (street homelessness rose under a Housing First mandate) is real and is the same trend Eide cites. It is excluded as our cited right-of-center source for two reasons. First, it is off-roster and functions as a legislative-advocacy shop that drafts model anti-camping bills, so it is not independent of the policy it evaluates. Second, its core inference is a bare before-and-after comparison with no counterfactual, attributing a national trend driven substantially by rent increases to a single federal funding preference. Manhattan Institute makes the same directional argument with the study literature engaged, so we cite the stronger version rather than the weaker one. A reader who thinks we are soft on Housing First should read this row and then read the Eide report."
+
+  - source: "National Low Income Housing Coalition, 'Housing First' advocacy guide fact sheet"
+    url: "https://nlihc.org/sites/default/files/2022-03/2022AG_7-10_Housing-First.pdf"
+    disposition: advocacy-only
+    note: "This class of advocacy fact sheet is where the '65-80% remain housed at two years vs 23-39% in treatment-first' pairing circulates. Traced the claim and could not pin the 23-39% treatment-first range to any primary study; it appears in advocacy summaries that do not cite a retrievable source for that specific range. The statistic is therefore DROPPED, and only the ~80% Housing First retention figure, which is verifiable in the Tsemberis RCT, is retained."
+
+  - source: "Public Policy Institute of California, 'An Update on Homelessness in California'"
+    url: "https://www.ppic.org/blog/an-update-on-homelessness-in-california/"
+    disposition: unverifiable
+    note: "PPIC is a preferred roster source and would have been a strong fit for the state slot, but ppic.org returns HTTP 403 to automated fetchers, so no quote from it can be mechanically re-verified by the checker. Recorded as unreachable and replaced with LAO and CalMatters."
+
+  - source: "U.S. Government Accountability Office, 'Homelessness: Better HUD Oversight of Data Collection Could Improve Estimates of Homeless Population' (GAO-20-433)"
+    url: "https://www.gao.gov/products/gao-20-433"
+    disposition: unverifiable
+    note: "Would have filled the official slot: GAO found the point-in-time count likely underestimates the homeless population, which matters because every number in this area rests on that count. gao.gov returns HTTP 403 to automated fetchers on the product page, the PDF, and the topic landing page, so no quote survives mechanical verification. Recorded as unreachable per the roster note on blocked domains; official slot reassigned to NCSL. The undercount caveat is retained as a known limitation on the baseline rather than as a cited claim."
+
+adversarial:
+  strongest_missing: "The National Academies 2018 report is the strongest source that cuts against the pro-Housing-First case, and we chose to cite it rather than omit it, because burying it would misrepresent the evidence. The strongest source we genuinely did NOT cite is the Cicero Institute's 'Rejecting Housing First' report, which assembles the fullest available case that the federal Housing First mandate coincided with rising street homelessness. We excluded it for lack of independence and lack of a counterfactual, not because its underlying trend observation is false. The second genuine gap is that we have no randomized or quasi-experimental evidence at all on the specific intervention Hilton proposes, which is police-enforced encampment clearance paired with sober housing. We could not find a credible causal study of that package. Its absence is a real hole in the evidence base, and it cuts against confident claims in BOTH directions: we cannot show it works, and we also cannot show it fails."
+  who_disagrees: "Stephen Eide and the Manhattan Institute would say our summary commits the standard error of treating individual-level trial results as if they answered a community-level question. Their point: every RCT we cite measures whether a person handed a subsidized apartment stays housed, and unsurprisingly they do. None of them measures whether a city that reorients its whole homelessness system around Housing First sees fewer people on the street, and California, which did exactly that, saw its count hit an all-time high. They would also point at NASEM 2018 and at the CPSTF review's own null results on substance use and mental health to argue that Housing First's advocates have oversold it as 'proven' in domains where it is not. From the other side, Urban and the CPSTF would say any summary implying a genuine evidentiary tie is wrong, because no trial has ever found that requiring sobriety first produces better housing or health outcomes, and Tsemberis found that mandating treatment increased treatment utilization without reducing substance use at all."
+
+consensus:
+  - "Housing First reliably improves housing stability and retention for the people who receive it. The Manhattan Institute concedes this explicitly; it is not in dispute."
+  - "Requiring sobriety or treatment as a precondition for housing has never been shown in a randomized trial to produce better housing outcomes than unconditional housing."
+  - "Housing First's effects on substance use and mental illness are weak or null. The CPSTF review, NASEM 2018, and Manhattan Institute all agree; they differ only on what follows from it."
+  - "California homelessness is severe and heavily unsheltered: 187,000 counted in January 2024, an all-time high, roughly two-thirds unsheltered."
+  - "Since Johnson v. Grants Pass (2024), enforcing anti-camping ordinances is constitutionally permissible, so the encampment question is a policy choice rather than a legal constraint."
+  - "California cannot currently demonstrate outcomes for the roughly $900 million it has already spent on encampment resolution, per the LAO."
+
+disagreement:
+  - question: "Does Housing First's individual-level success translate into fewer homeless people at the community level?"
+    nature: empirical
+    positions:
+      - { source_id: manhattan, position: "No, and this is the central objection. Individual retention is real but does not aggregate, because new inflow replaces every person housed; scholars studying community-level effects have found very large numbers of units needed per one-person reduction in the local homeless population." }
+      - { source_id: urban, position: "The rise in homelessness is driven by housing costs and the end of pandemic relief, not by Housing First. Blaming the approach for a shortage of the housing it depends on confuses the disease with the treatment." }
+  - question: "Does permanent supportive housing improve health, and does it save money?"
+    nature: empirical
+    positions:
+      - { source_id: aea, position: "Yes on health, at least for veterans: enrolling in Housing First cut three-year mortality by 4.6 percentage points, and it was cost-saving through reduced inpatient stays." }
+      - { source_id: manhattan, position: "No. Systemwide cost savings are unsupported; savings appear only for a small 'high utilizer' subgroup, and scaling the model should be expected to raise total government cost." }
+  - question: "How much does the evidence actually license us to claim?"
+    nature: empirical
+    positions:
+      - { source_id: urban, position: "Decades of RCT evidence support Housing First as the best available approach for helping people exit homelessness." }
+      - { source_id: manhattan, position: "The evidence supports residential stability and little else; calling Housing First 'proven' is an attempt to remove homelessness from ordinary policy debate." }
+  - question: "Should police clear encampments?"
+    nature: values
+    positions:
+      - { source_id: ncsl, position: "Legally permitted after Grants Pass: a city may arrest, fine, and jail people for sleeping outdoors. The Court did not rule on whether doing so is effective or wise." }
+      - { source_id: urban, position: "Sweeps cost more than housing people and do not address root causes; they displace rather than resolve." }
+      - { source_id: lao, position: "California already funds encampment resolution at scale and cannot yet report how many encampment residents were actually housed, so outcome claims on either side are currently unsupported by state data." }
+
+values_fork:
+  question: "If housing people unconditionally keeps them housed but does not make them sober, and requiring sobriety first does not keep them housed, which failure is the state obliged to accept?"
+  why: "The research answers a narrower question than the one voters are actually deciding. It can tell us that unconditional housing produces better housing retention and that sobriety mandates do not reduce substance use, and it now suggests unconditional housing reduces mortality for at least one population. It cannot tell us how to weigh a stably housed person who is still using drugs against a public sidewalk that is clear, or whether the state's obligation runs primarily to the person on the street or to the neighborhood around them. Those are rankings of goods, not findings. Two people can accept every number in this file and still disagree, because they disagree about what government is for. The empirical record is genuinely lopsided in favor of Housing First on housing outcomes; the values question underneath it is genuinely open, and neither fact cancels the other."
+  sides:
+    - label: "Housing is the precondition, and the state's duty runs to the person"
+      case: "Trials consistently show people housed unconditionally stay housed, while sobriety requirements screen out the sickest people without making anyone sober. Requiring treatment first is a barrier dressed as a standard. A person alive and indoors and still using is a better outcome than that person outside, and the veterans evidence suggests the difference is measured in deaths. Clearing camps without somewhere to go moves people around and burns money that could have housed them."
+      who: "Urban Institute, the CPSTF review, Tsemberis, and broadly Becerra's prevention-and-rent-assistance framing."
+    - label: "Sobriety and public order are goods in themselves, and the state's duty runs to the community too"
+      case: "Housing retention is not the only thing worth measuring. Subsidizing an apartment for someone in active addiction, with no expectation of treatment, may keep them housed while leaving the addiction that is killing them untouched, and the evidence agrees Housing First does not fix that. Meanwhile residents lose the shared use of streets and parks, which is a real cost borne by people who did not choose it. After Grants Pass the state may lawfully insist that public space is not a place to live, and funding sober housing expresses an expectation that recovery is possible rather than writing people off."
+      who: "Manhattan Institute, Cicero Institute, and Hilton's 'categorically illegal' position."

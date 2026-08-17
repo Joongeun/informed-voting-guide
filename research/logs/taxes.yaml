@@ -1,0 +1,256 @@
+area: taxes
+question: "What would eliminating California income tax on the first $150,000 cost, and who would gain?"
+contested: true
+registered: 2026-08-17
+slots:
+  official:  { status: filled, source_id: lao }
+  empirical: { status: filled, source_id: nber }
+  left:      { status: filled, source_id: itep }
+  right:     { status: filled, source_id: taxfoundation }
+  state:     { status: filled, source_id: lao }
+  baseline:  { status: filled, source_id: lao }
+  public_opinion: { status: unfilled, reason: "PPIC is the right source for Californians' views on taxes, but ppic.org returned HTTP 403 to every automated fetch (survey page and blog alike). Rather than quote a search snippet we could not verify on the page, we left this slot empty." }
+
+queries:
+  - { q: "Steve Hilton eliminate California income tax first $150,000 flat tax plan cost", direction: primary }
+  - { q: "LAO California personal income tax revenue share top 1 percent taxpayers", direction: baseline }
+  - { q: "LAO fiscal outlook personal income tax General Fund revenue billion 2026-27", direction: baseline }
+  - { q: "Tax Foundation California flat income tax proposal revenue analysis 2026", direction: primary }
+  - { q: "ITEP flat tax state income tax who benefits distributional analysis", direction: primary }
+  - { q: "state income tax cuts economic growth broaden the base evidence", direction: counter }
+  - { q: "NBER state income tax cuts economic growth evidence migration high earners", direction: counter }
+  - { q: "Kansas income tax cut experiment revenue shortfall results", direction: primary }
+  - { q: "LAO California gas tax excise revenue per year billion transportation funding", direction: baseline }
+  - { q: "PPIC survey Californians state income tax high earners pay fair share 2026", direction: primary }
+  - { q: "has any independent organization scored or costed Hilton's tax plan", direction: counter }
+
+examined:
+  # ---------- THE CENTRAL FINDING: THE ABSENCE OF A SCORE ----------
+  - source: "California Legislative Analyst's Office — Comparing Options to Raise and Lower Taxes (2026-27)"
+    source_id: lao
+    url: "https://lao.ca.gov/reports/2026/5170/Comparing_Options_to_Raise_and_Lower_Taxes_032426.pdf"
+    disposition: unverifiable
+    finding: "This is the LAO's most recent menu of California tax-change options, and it is the closest thing that exists to an official reference point. It contains NO analysis of Hilton's plan. Its tax-cut menu tops out at options costing $1 billion to $3 billion per year (e.g. a '2 Percent Across-the-Board Income Tax Decrease'), and it notes that combining options to reach 'tens of billions of dollars per year' is a different proposition entirely. We could read the PDF's text layer locally but the LAO's HTML version of this report renders as 'No Text Found' and the PDF is not machine-readable to an automated fetcher, so we cannot supply a checkable quote."
+    supports_quote: ""
+    method: official-score
+    note: "REJECTED FOR QUOTE-VERIFIABILITY, NOT FOR RELEVANCE. Readers who want the official context should open this PDF by hand. The substantive point — that the LAO has scored nothing resembling Hilton's plan — is load-bearing and is carried by the other LAO entries below."
+
+  - source: "LAist — 2026 California primary candidate interview transcript, Steve Hilton"
+    source_id: laist
+    url: "https://laist.com/news/politics/2026-election-california-primary-candidate-steve-hilton-governor-transcript"
+    disposition: cited
+    finding: "The $8 billion figure circulating as the cost of Hilton's income tax exemption is not an independent score. In this interview Hilton attributes it to a conversation with Katie Porter, and the interviewer presses him on where his numbers come from. This is the clearest on-the-record evidence that the plan's price tag has never been independently established."
+    supports_quote: "her estimate of the cost of that is $8 billion"
+    method: descriptive-data
+    roster_gap: "LAist (Southern California Public Radio) is not on the registered roster. Included because it is the primary-source transcript for the candidate's own cost claim, not because it is evidence about effects."
+    note: "Quotable as a claim about what Hilton says, never as evidence about what the plan would cost."
+
+  - source: "The White House, Council of Economic Advisers — The Economic Impact of State Income Tax Elimination (January 2026)"
+    url: "https://www.whitehouse.gov/wp-content/uploads/2026/01/The-Economic-Impact-of-State-Income-Tax-Elimination.pdf"
+    disposition: not-independent
+    finding: "The single most on-point document we found for the pro-elimination case: a federal executive-branch analysis arguing state income tax elimination raises growth and draws in-migration. We did not cite it on two grounds — it is an administration advocacy document rather than an independent score, and the PDF returned no extractable text to an automated fetcher, so no quote could be verified."
+    supports_quote: ""
+    method: modeling-projection
+    roster_gap: "whitehouse.gov is not on the registered roster."
+    note: "This is our answer to 'strongest source not cited.' A reader who thinks our summary is too pessimistic should start here."
+
+  - source: "Hoover Institution / Hilton campaign static estimate (~18.5% revenue reduction, $60-65 billion)"
+    url: "https://finance.biggo.com/news/b768c10e98467d53"
+    disposition: unverifiable
+    finding: "A larger figure — roughly $60-65 billion, or an 18.5 percent revenue reduction — circulates for the full restructure. We could not verify it against any primary document. The aggregator page carrying it gives no attribution; secondary reporting traces it to Hilton and colleagues at the Hoover Institution, where Hilton is himself a fellow, which makes it a candidate-side number rather than an independent one."
+    supports_quote: ""
+    method: modeling-projection
+    note: "We deliberately do NOT report this number as a finding. Note also that it and the $8 billion figure are not comparable: the $8 billion is the campaign's estimate for the exemption alone. The plan's terms have also moved (earlier coverage says $100,000 exemption at a 7.5% flat rate; current coverage says $150,000 at 8%), so any figure must be matched to the version it scored."
+
+  - source: "Steve Hilton for Governor — A Califordable Tax Plan"
+    url: "https://stevehiltonforgovernor.com/policy/a-califordable-tax-plan/"
+    disposition: advocacy-only
+    finding: "The campaign's own statement of the plan. Returned HTTP 403 to automated fetch, so we sourced the plan's terms to CalMatters instead."
+    supports_quote: ""
+    method: descriptive-data
+    note: "Candidate material — quotable as a claim, never as evidence about effects."
+
+  # ---------- BASELINE: WHAT THE INCOME TAX ACTUALLY RAISES ----------
+  - source: "California Legislative Analyst's Office — ballot analysis, personal income tax rates for high-income taxpayers"
+    source_id: lao
+    url: "https://lao.ca.gov/BallotAnalysis/Initiative/2025-016"
+    disposition: cited
+    finding: "California's income tax is the state's largest tax and pays for the majority of General Fund spending. The top 2 percent of California taxpayers pay the higher rates, and those taxpayers pay about half of all state income taxes. This is the official baseline that makes the scale of Hilton's proposal legible: the revenue he would exempt sits underneath the single largest pillar of the state budget. This analysis also covers the measure Becerra supports — making a higher rate on top earners permanent instead of letting it expire in 2031."
+    supports_quote: "These taxpayers pay about half of all state income taxes."
+    method: official-score
+    note: "Fills both the official and baseline slots. This is the LAO scoring the Becerra-aligned proposal, not the Hilton one — the asymmetry is itself informative."
+
+  - source: "California Legislative Analyst's Office — The 2026-27 Budget: California's Fiscal Outlook"
+    source_id: lao
+    url: "https://lao.ca.gov/Publications/Report/5091"
+    disposition: cited
+    finding: "California enters this debate already in deficit. The LAO projects an almost $18 billion budget problem in 2026-27 before any tax change. Its multiyear forecast puts personal income tax revenue in the $125-134 billion range against total General Fund revenues of roughly $213-219 billion — i.e. the income tax supplies well over half of General Fund revenue. Any exemption of the first $150,000 of earnings is subtracted from a budget that is already short."
+    supports_quote: "faces an almost $18 billion budget problem"
+    method: official-score
+    note: "The dollar detail comes from the report's revenue tables. We quote the deficit sentence because table text does not grep reliably; readers should open the revenue table for the PIT line."
+
+  - source: "Tax Foundation — California tax rates and rankings"
+    source_id: taxfoundation
+    url: "https://taxfoundation.org/location/california/"
+    disposition: cited
+    finding: "Independent confirmation of the structure Hilton would replace: California's income tax is graduated from 1.00 to 13.30 percent, and individual income taxes supply 27.5 percent of total state and local tax revenue. Tax Foundation also ranks California 48th on its 2026 State Tax Competitiveness Index — the strongest sourced statement of the case that California's current structure is a competitive liability."
+    supports_quote: "California has a graduated state individual income tax, with rates ranging from 1.00 percent to 13.30 percent."
+    method: descriptive-data
+    note: "Note the two shares differ because they measure different denominators: about half of the STATE income tax comes from top earners; the income tax itself is 27.5% of ALL state and local tax revenue. Neither is wrong."
+
+  - source: "California Legislative Analyst's Office — Volatility of California's Personal Income Tax Structure"
+    source_id: lao
+    url: "https://lao.ca.gov/publications/report/3703"
+    disposition: cited
+    finding: "Steelmans a real Hilton-side argument. The LAO finds income tax revenue is more than five times as volatile as personal income itself, and attributes roughly 40 percent of that excess volatility to the progressive rate structure. A flatter tax would genuinely be a more stable one. The LAO does not draw the conclusion that flattening is therefore desirable — stability and adequacy are different things — but the volatility problem is officially confirmed, not a campaign talking point."
+    supports_quote: "revenue from the PIT is more than five times as volatile as personal income itself"
+    method: official-score
+    note: "Included specifically because it cuts toward the challenger. A log that only produced arguments against the contested proposal would not be doing its job."
+
+  # ---------- THE CONTESTED EFFECTS ----------
+  - source: "NBER Working Paper 26349 — Behavioral Responses to State Income Taxation of High Earners (Rauh & Shyu)"
+    source_id: nber
+    url: "https://www.nber.org/papers/w26349"
+    disposition: cited
+    finding: "The best California-specific evidence, and it cuts both ways. Studying Proposition 30's up-to-3-point increase on high earners, the authors find an additional 0.8% of the top-bracket tax base left California, and large income responses among those who stayed — together eroding 45.2% of the expected windfall revenue in year one and 60.9% within two years. Read one way this supports Hilton: high earners respond sharply to California rates. Read the other way it constrains him: even with those large responses, roughly 39-55% of the revenue was still collected, so behavioral response softened but did not erase the fiscal effect."
+    supports_quote: "These responses together eroded 45.2% of state windfall tax revenues within the first year"
+    method: econometric-study
+    note: "This measures a tax INCREASE on top earners. Hilton's plan is mostly a cut for people below $150,000, whose migration elasticity is far lower. Applying these elasticities to his plan would be an extrapolation the paper does not license."
+
+  - source: "Tax Foundation — The Impact of Individual Income Tax Changes on Economic Growth"
+    source_id: taxfoundation
+    url: "https://taxfoundation.org/research/all/state/income-taxes-affect-economy/"
+    disposition: cited
+    finding: "The strongest sourced statement of the growth case for cutting income taxes. Tax Foundation's literature review reports that research almost invariably shows a negative relationship between income tax rates and GDP, and cites estimates that a 1 percentage point cut in taxes as a share of GDP raises GDP by 0.6 percent within a quarter and about 2.5 percent after three years. Worth noting for voters: even this source frames tax cuts as producing revenue decreases, describing them as short-lived rather than absent."
+    supports_quote: "Research almost invariably shows a negative relationship between income"
+    method: meta-analysis
+    note: "Quote is truncated mid-sentence on purpose: this page injects glossary hyperlinks inside its sentences, so longer strings are not contiguous in the fetched text. Full sentence reads 'Research almost invariably shows a negative relationship between income tax rates and gross domestic product (GDP).' Counter-framed slot: this is the case FOR the cut, cited at full strength. Caveat a reader should hold: these are largely national/federal estimates, and even a 2.5% GDP gain does not recoup a revenue loss of this magnitude on any standard elasticity."
+
+  - source: "Institute on Taxation and Economic Policy — The Pitfalls of Flat Income Taxes"
+    source_id: itep
+    url: "https://itep.org/the-pitfalls-of-flat-income-taxes-2025/"
+    disposition: cited
+    finding: "The distributional case against. ITEP argues flat taxes cut bills most for high-income households and so raise less revenue than graduated taxes when inequality is rising, and that a flat tax guarantees wealthy families pay a smaller share of income in total state and local tax than families of modest means. In one state's flat-tax conversion ITEP measured roughly $16,000 in annual tax cuts for the average top-1% family versus $58 for a typical middle-income earner."
+    supports_quote: "produce less revenue than graduated taxes during times of rising inequality"
+    method: modeling-projection
+    note: "ITEP's $16,000-vs-$58 example is from another state's conversion, not California, and not Hilton's plan — which pairs its flat rate with a large exemption that Hilton's side argues makes the distribution look different. We flag this rather than let the number stand in for California."
+
+  - source: "Brookings Institution — The Kansas tax cut experiment"
+    source_id: brookings
+    url: "https://www.brookings.edu/articles/the-kansas-tax-cut-experiment"
+    disposition: cited
+    finding: "The best-documented natural experiment in a state cutting income taxes on a promise of self-financing growth. Kansas cut rates sharply in 2012; the growth did not arrive, revenues came in below expectations, core services and infrastructure were cut, the state's bond rating fell, and a Republican legislature reversed the cuts in 2017."
+    supports_quote: "The Kansas economy did not grow faster than neighboring states"
+    method: case-study
+    note: "Fair objection to the analogy: Kansas exempted pass-through business income, a specific loophole not present in Hilton's plan, and Kansas is not a high-tax, high-income state on California's scale. The case study establishes that the self-financing claim can fail badly, not that it must."
+
+  - source: "Center on Budget and Policy Priorities — Kansas Provides Compelling Evidence of Failure of Supply-Side Tax Cuts"
+    source_id: cbpp
+    url: "https://www.cbpp.org/research/state-budget-and-tax/kansas-provides-compelling-evidence-of-failure-of-supply-side-tax"
+    disposition: unverifiable
+    finding: "CBPP's fuller quantitative account of the Kansas experience, including the revenue shortfall figures. cbpp.org returned HTTP 403 to automated fetch, so we could not verify a quote and substituted Brookings for the same case study."
+    supports_quote: ""
+    method: case-study
+    note: "Unreachable to automated access, not rejected on merit."
+
+  # ---------- THE GAS TAX HALF OF THE PROPOSAL ----------
+  - source: "California Legislative Analyst's Office — Assessing California's Climate Policies: Implications for State Transportation Funding"
+    source_id: lao
+    url: "https://lao.ca.gov/Publications/Report/4821"
+    disposition: cited
+    finding: "The gas tax half of Hilton's plan lands on a revenue stream that is already shrinking. The LAO projects gasoline excise tax revenues will fall by $5 billion — 64 percent — between 2023-24 and 2034-35 as vehicles electrify, from a base of roughly $7.8 billion. Halving the rate would compound a decline the state is already struggling to plan around, and these are constitutionally restricted transportation funds, so the loss falls on road maintenance rather than the General Fund."
+    supports_quote: "gasoline excise tax revenues decrease by $5 billion (64 percent)"
+    method: official-score
+    note: "Fills the state slot. We found NO published cost estimate for the gas tax halving from anyone — including the campaign."
+
+  # ---------- CANDIDATE POSITIONS ----------
+  - source: "CalMatters — 2026 California Voter Guide, Governor"
+    source_id: calmatters
+    url: "https://calmatters.org/california-voter-guide-2026/governor/"
+    disposition: cited
+    finding: "Sources both candidates' positions. Hilton would eliminate state income tax on the first $150,000 of earnings with a flat rate above that, halve the gas tax, and opposes Proposition 40. Becerra supports the progressive income tax and extending a higher rate on high earners to pay for schools, and also opposes Proposition 40. Notably, CalMatters describes the plan without attaching any cost figure to it."
+    supports_quote: "eliminate state income tax on the first $150,000 of Californians"
+    method: descriptive-data
+    note: "Also the source for Becerra's position: 'Becerra supports a progressive income tax system and the proposal to extend a higher tax rate on high earners to pay for schools.'"
+
+  # ---------- REJECTED ----------
+  - source: "Tax Foundation — California Governor Floats Flat Tax"
+    source_id: taxfoundation
+    url: "https://taxfoundation.org/blog/california-governor-floats-flat-tax/"
+    disposition: out-of-scope
+    finding: "Surfaces high in searches for 'California flat tax' but dates from 2009 and concerns a Schwarzenegger-era proposal, not Hilton's."
+    supports_quote: ""
+    method: descriptive-data
+    note: "Flagged as a trap for anyone repeating this research: it is easy to mistake for current analysis."
+
+  - source: "Hoover Institution — California's proposed billionaire tax will cost the state an estimated $25 billion"
+    source_id: hoover
+    url: "https://www.hoover.org/press/californias-proposed-billionaire-tax-will-cost-state-estimated-25-billion-hoover-study-finds"
+    disposition: out-of-scope
+    finding: "Hoover has published a scored study on California tax policy this cycle — but on Proposition 40, the billionaire wealth tax, which both candidates oppose. It is not a score of Hilton's plan."
+    supports_quote: ""
+    method: modeling-projection
+    note: "Worth recording precisely because its existence shows the scoring capacity exists and simply has not been pointed at this proposal."
+
+  - source: "Public Policy Institute of California — Statewide Survey, February 2026"
+    source_id: ppic
+    url: "https://www.ppic.org/publication/ppic-statewide-survey-californians-and-their-government-february-2026/"
+    disposition: unverifiable
+    finding: "PPIC is the right source for how Californians actually feel about this trade-off, and search results suggest it holds directly relevant findings on support for taxing the wealthiest and on perceived unfairness of the tax system. Every ppic.org URL we tried returned HTTP 403 to automated fetch."
+    supports_quote: ""
+    method: expert-survey
+    note: "We will not launder an unverified search snippet into a citation. Recorded as unreachable."
+
+  - source: "factually.co fact-check aggregator"
+    url: "https://factually.co/fact-checks/politics/steve-hilton-key-california-policy-proposals-cost-estimates-201a56"
+    disposition: unverifiable
+    finding: "An automated aggregator page promising cost estimates for Hilton's proposals. It is not a primary source, carries no identifiable methodology or author, and its figures trace back to the same campaign claims."
+    supports_quote: ""
+    method: descriptive-data
+    note: "Excluded. Aggregators recycling a candidate's own numbers can create a false impression that a figure has been independently checked."
+
+adversarial:
+  strongest_missing: "The White House Council of Economic Advisers' January 2026 paper, 'The Economic Impact of State Income Tax Elimination.' It is the most directly on-point document in existence for the case Hilton is making — a full argument that eliminating a state income tax raises growth and attracts residents — and we left it out on two grounds we want readers to weigh for themselves: it is an executive-branch advocacy document rather than an independent score, and its PDF yielded no verifiable text to our checker. If you think this page leans toward the fiscal-hole framing, that paper is the strongest thing on the other side, and its absence here is a limitation of our verification rules as much as a judgment about its quality. Runner-up: the Hilton/Hoover static estimate of roughly $60-65 billion, which we could not trace to any publishable primary document."
+  who_disagrees: "The Hilton campaign would say this summary asks the wrong question. Their position is that the exemption costs about $8 billion, not tens of billions, and that it is paid for out of an $80 billion annual figure they attribute to waste, fraud, and abuse — so no service cuts are required at all. They would add, with genuine support from the LAO's own volatility work and from Tax Foundation's growth literature, that California's top-heavy income tax is dangerously unstable and a competitive liability, and that our framing treats current revenue as a fixed entitlement. Where we think they are vulnerable: the $8 billion figure has no independent provenance — Hilton attributes it to a conversation, not an analysis — it appears to cover the exemption alone rather than the full restructure or the gas tax cut, and the waste-and-fraud offset is itself an unscored number. From the other direction, ITEP and the California Budget & Policy Center would say we were too generous in giving the growth and volatility arguments equal billing when no one has demonstrated growth effects anywhere near the scale required here."
+
+consensus:
+  - "California's personal income tax is the state's largest tax and funds the majority of General Fund spending — the LAO, Tax Foundation, and ITEP all treat this as settled."
+  - "High-income taxpayers pay roughly half of all California state income taxes (LAO), which is why the tax is unusually volatile — more than five times as volatile as personal income itself."
+  - "No independent organization — not the LAO, the Department of Finance, ITEP, the Tax Foundation, the California Budget & Policy Center, nor any news outlet — has published a dollar cost estimate for Hilton's plan. Every figure in circulation originates with Hilton, his campaign, or Hoover colleagues."
+  - "High earners do respond to state tax rates; the disagreement is about magnitude, not existence."
+  - "California's gas tax revenue is already projected to fall by 64 percent by 2034-35, independent of any policy change."
+  - "Both candidates oppose Proposition 40, the billionaire wealth tax on this year's ballot."
+
+disagreement:
+  - question: "Would cutting California's income tax generate enough growth and in-migration to substantially offset the revenue loss?"
+    nature: empirical
+    positions:
+      - { source_id: taxfoundation, position: "Research almost invariably shows a negative relationship between income tax rates and GDP; a 1 percentage point cut in taxes as a share of GDP raises GDP about 2.5 percent after three years, so a cut of this kind expands the base and partly finances itself." }
+      - { source_id: nber, position: "Prop 30 showed real and large behavioral responses — 45.2% of expected revenue eroded in year one, 60.9% within two years — but the state still collected roughly 39-55% of it. Responses are big and also bounded, and the paper studies an increase on top earners, not a cut for people under $150,000." }
+      - { source_id: brookings, position: "Kansas ran this experiment. The economy did not grow faster than neighboring states, revenues fell short, services and bond ratings were cut, and a Republican legislature reversed it." }
+      - { source_id: itep, position: "Flat structures produce less revenue than graduated ones during periods of rising inequality; there is no offsetting growth mechanism large enough to close that gap." }
+  - question: "Is California's top-heavy progressive income tax a strength or a structural weakness?"
+    nature: modeling-assumption
+    positions:
+      - { source_id: lao, position: "It is measurably unstable: PIT revenue is more than five times as volatile as personal income, with roughly 40 percent of that excess volatility attributable to the progressive rate structure. The LAO documents the volatility without prescribing flattening as the remedy." }
+      - { source_id: taxfoundation, position: "It is a competitive liability — California ranks 48th on the 2026 State Tax Competitiveness Index." }
+      - { source_id: itep, position: "Progressivity is the feature, not the bug: a flat tax guarantees wealthy families pay a smaller share of their income in total state and local tax than families of more modest means." }
+  - question: "Who actually gains from pairing a large exemption with a flat rate above it?"
+    nature: modeling-assumption
+    positions:
+      - { source_id: itep, position: "Flat taxes deliver their largest cuts to high-income households; in one state's conversion the average top-1% family gained about $16,000 a year against $58 for a typical middle-income earner." }
+      - { source_id: taxfoundation, position: "Distributional analyses of this kind understate the growth and mobility effects of high marginal rates and rest on incidence assumptions ITEP does not share." }
+    note: "This is a methodological dispute, not merely a numerical one. ITEP and Tax Foundation disagree about how to assign tax incidence and whether to model behavioral response — which is why both are cited here and neither is presented as the neutral answer. Neither has modeled Hilton's specific structure, in which the exemption's benefit is capped for high earners while the flat rate above it is what benefits them."
+
+values_fork:
+  question: "Should California trade a progressive, top-heavy income tax for a flatter one with a large exemption — accepting more revenue risk in exchange for lower taxes on middle-income households?"
+  why: "Both sides here are partly right about facts that point in opposite directions, and no additional evidence reconciles them. The LAO confirms the current structure is genuinely volatile; ITEP confirms flattening genuinely shifts the burden downward. Whether stability and middle-class relief are worth a less progressive system — and whether current spending is a floor to be protected or a ceiling to be cut — is a judgment about what a state budget is for. It cannot be resolved by better modeling, and voters should not be told that it can."
+  sides:
+    - label: "Progressivity and adequacy first"
+      case: "The income tax funds the majority of the General Fund, the state already faces an almost $18 billion shortfall, and no one has shown where tens of billions in replacement revenue or cuts would come from. A flat tax lowers wealthy families' share of income paid in tax; Kansas showed what happens when the promised growth does not arrive. Volatility is real but is better managed with reserves than by shrinking the base."
+      who: "ITEP, California Budget & Policy Center, Brookings — center-left"
+    - label: "Stability, competitiveness, and letting people keep more"
+      case: "A tax where half the revenue comes from the top 1 percent and which swings more than five times as much as income itself is a budget built on a fault line — the LAO says so. Californians under $150,000 face a severe cost-of-living squeeze, and the growth literature finds real, if contested, output gains from lower marginal rates. California ranks 48th on tax competitiveness; the status quo has its own costs, which are simply less visible than a scored revenue loss."
+      who: "Tax Foundation, Hoover, the Hilton campaign — center-right"
+
+verdict_for_voters: "The honest answer to the central question is that nobody has answered it. As of August 2026, no independent fiscal analyst has costed Hilton's plan — not the LAO, not the Department of Finance, not ITEP, not the Tax Foundation. The only figures available are the candidate's own, they are not mutually consistent, and they have shifted along with the plan's terms. What is officially established is the scale of what is at stake: personal income tax revenue of roughly $125-134 billion a year against total General Fund revenues of about $213-219 billion, an existing shortfall of almost $18 billion, and a gas tax already projected to lose 64 percent of its value by 2034-35. Voters should press for a real score rather than choose between competing unsourced numbers."

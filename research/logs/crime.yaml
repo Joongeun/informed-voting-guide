@@ -1,0 +1,413 @@
+area: crime
+question: "Does more incarceration reduce crime, and does court-mandated treatment work?"
+contested: true
+registered: 2026-08-17
+
+# ---------------------------------------------------------------------------
+# STEP 1 — slots pre-registered before any search was run
+# ---------------------------------------------------------------------------
+slots:
+  official:  { status: filled, source_id: lao }
+  empirical: { status: filled, source_id: nber }
+  left:      { status: filled, source_id: vera }
+  right:     { status: filled, source_id: manhattan }
+  state:     { status: filled, source_id: ppic }
+  baseline:  { status: filled, source_id: ppic }
+
+slot_notes:
+  - "official: the LAO is California's scorekeeper. It has scored BOTH contested policies — Prop 36's cost (ballot analysis) and prison capacity/closure economics (2026-27 CDCR budget brief). No CBO/GAO score exists because both are state policies."
+  - "empirical: no single study answers the whole question, so the empirical slot is filled by the best-identified study of the DETERRENCE mechanism (Kessler & Levitt, NBER, exploiting California's own Prop 8 sentence enhancements). It is deliberately the study most favorable to the pro-incarceration side, to avoid stacking the empirical slot against Hilton's proposal. Counterweights (PPIC, NIJ/CrimeSolutions, Vera) are logged separately."
+  - "right: Manhattan Institute is filled, but on the SECOND contested policy only (Prop 47/36 penalties). No roster right-of-center source was found analyzing California prison closures or good-conduct credits specifically — searched Hoover, AEI, Manhattan, Cato, Heritage. That gap is recorded honestly rather than papered over with an op-ed."
+  - "empirical (treatment): court-mandated treatment is covered by GAO's systematic review and Urban's MADCE multi-site evaluation, both logged below."
+
+# ---------------------------------------------------------------------------
+# STEP 2 — queries written down BEFORE results were read, both directions
+# ---------------------------------------------------------------------------
+queries:
+  - { q: "does incarceration reduce crime evidence diminishing returns", direction: primary }
+  - { q: "deterrence incapacitation evidence longer sentences work sentence enhancements", direction: counter }
+  - { q: "prison closure California capacity savings LAO analysis", direction: primary }
+  - { q: "Hoover OR Manhattan Institute prison capacity closures public safety risk California", direction: counter }
+  - { q: "drug court court-mandated treatment recidivism evaluation evidence", direction: primary }
+  - { q: "mandated treatment does not work coerced treatment completion rates fail", direction: counter }
+  - { q: "PPIC California Proposition 36 implementation funding treatment", direction: primary }
+  - { q: "Proposition 47 increased crime recidivism California study", direction: counter }
+  - { q: "Steve Hilton reopen closed prisons good time credits proposal", direction: primary }
+  - { q: "Becerra Proposition 36 fund fully governor crime position", direction: primary }
+
+# ---------------------------------------------------------------------------
+# STEP 3 — every source examined, cited and rejected
+# ---------------------------------------------------------------------------
+examined:
+
+  # ---- CANDIDATE POSITIONS (sourced, not asserted) ----
+  - source: "CalMatters 2026 California Voter Guide — Governor"
+    source_id: calmatters
+    url: "https://calmatters.org/california-voter-guide-2026/governor/"
+    disposition: cited
+    finding: "Hilton's crime platform is reopening closed state prisons, cutting back release credits earned for good conduct, and expanding in-prison rehabilitation programs."
+    supports_quote: "Hilton would reopen closed state prisons, reduce the practice of early release based on prisoners' good conduct and boost rehabilitation programs in prisons."
+    method: descriptive-data
+    note: "Used for the candidate's position only, not as evidence about whether the policy works."
+
+  - source: "CalMatters 2026 California Voter Guide — Governor"
+    source_id: calmatters
+    url: "https://calmatters.org/california-voter-guide-2026/governor/"
+    disposition: cited
+    finding: "Becerra voted for Prop 36 and would fully fund it, including its court-mandated treatment track — a break with Newsom — but does not back longer sentences generally."
+    supports_quote: "Becerra voted for Proposition 36, the tougher-on-crime 2024 measure that voters backed, and he says he would fully fund its provisions and make sure defendants are given court-mandated drug treatments to avoid jail time."
+    method: descriptive-data
+    note: "Same page, second position. Note the internal tension: he funds tougher penalties but declines to endorse longer sentences."
+
+  # ---- OFFICIAL SCOREKEEPER ----
+  - source: "California Legislative Analyst's Office — Proposition 36 (2024) ballot analysis"
+    source_id: lao
+    url: "https://lao.ca.gov/BallotAnalysis/Proposition?number=36&year=2024"
+    disposition: cited
+    finding: "The state's official scorekeeper put Prop 36's ongoing cost at several tens of millions to low hundreds of millions of dollars a year to the state, plus tens of millions to counties — and said flatly that whether the measure reduces crime is unknown."
+    supports_quote: "In total, Proposition 36 would increase state criminal justice costs, likely ranging from several tens of millions of dollars to the low hundreds of millions of dollars each year (annually)"
+    method: official-score
+    note: "This is the cost of the policy Becerra says he would fully fund."
+
+  - source: "California Legislative Analyst's Office — Proposition 36 (2024) ballot analysis"
+    source_id: lao
+    url: "https://lao.ca.gov/BallotAnalysis/Proposition?number=36&year=2024"
+    disposition: cited
+    finding: "The LAO explicitly declined to score any crime-reduction benefit from Prop 36's tougher penalties or mandated treatment, calling the effect unknown. The official scorer scored the costs and refused to score the benefits."
+    supports_quote: "For example, if the increased punishments or mandated treatment reduce crime, some state and local criminal justice costs could be avoided. However, it is unknown if these or other effects would occur."
+    method: official-score
+    note: "Single most load-bearing 'we don't know' in this area, from the body with the least incentive to editorialize."
+
+  - source: "California Legislative Analyst's Office — The 2026-27 Budget: CDCR"
+    source_id: lao
+    url: "https://www.lao.ca.gov/Publications/Report/5137"
+    disposition: cited
+    finding: "As of January 2026 California incarcerated about 90,300 people and the LAO recommends closing yet another prison — the opposite direction from reopening prisons. The prison population is projected to keep falling through 2030."
+    supports_quote: "We find that the state could close an additional prison within the next few years and still retain a significant buffer to manage unexpected population increases."
+    method: official-score
+    note: "Directly relevant to Hilton's proposal: the official analyst says the state has surplus, not deficient, prison capacity."
+
+  - source: "California Legislative Analyst's Office — The 2026-27 Budget: CDCR"
+    source_id: lao
+    url: "https://www.lao.ca.gov/Publications/Report/5137"
+    disposition: cited
+    finding: "Each additional prison closure is worth roughly $150 million a year in operating costs plus avoided infrastructure spending — which is also the price tag, in reverse, of reopening one."
+    supports_quote: "annually in operational costs and avoid the need for infrastructure projects at the closed prison."
+    method: official-score
+    note: "Quote is a fragment because the LAO page encodes the dollar figure with a raw &#160; entity that survives HTML stripping; the full sentence reads 'This could save around $150 million annually in operational costs and avoid the need for infrastructure projects at the closed prison.'"
+
+  - source: "California Legislative Analyst's Office — The 2026-27 Budget: CDCR"
+    source_id: lao
+    url: "https://www.lao.ca.gov/Publications/Report/5137"
+    disposition: cited
+    finding: "A federal court order caps California's prison population at 137.5 percent of design capacity — about 98,500 people. Any plan to increase incarceration runs into a hard legal ceiling, not just a fiscal one."
+    supports_quote: "Currently, this means that the state is prohibited from housing more than a total of about 98,500 people in its prisons."
+    method: legal-analysis
+    note: "Constraint neither campaign discusses. Reopening capacity does not by itself raise this cap."
+
+  # ---- BASELINE: OFFICIAL CRIME STATISTICS ----
+  - source: "PPIC — Crime Trends in California (fact sheet, February 2026)"
+    source_id: ppic
+    url: "https://www.ppic.org/wp-content/uploads/JTF_CrimeTrendsJTF.pdf"
+    disposition: cited
+    finding: "Where things actually stand: California's 2024 property crime rate is the lowest since at least 1985 and violent crime fell 5.3% in 2024, though violent crime remains 9.8% above 2019 and shoplifting is 48% above 2019. Crime is falling overall while one salient category keeps rising — which is why both campaigns can cite real numbers."
+    supports_quote: "The 2024 property crime rate is 2,084 per 100,000 residents, a 9.9% decrease from 2023 and its lowest level since 1985."
+    method: descriptive-data
+    note: "PDF — the automated checker verifies the URL resolves but cannot grep the quote. Quote confirmed by hand against the extracted PDF text. PPIC's HTML pages return 403 to automated clients; the PDF does not."
+
+  # ---- STATE-SPECIFIC EMPIRICAL: THE PROP 47 NATURAL EXPERIMENT ----
+  - source: "PPIC — The Impact of Proposition 47 on Crime and Recidivism (Bird, Lopez, Nguyen, Grattet)"
+    source_id: ppic
+    url: "https://www.ppic.org/wp-content/uploads/r_0618mbr.pdf"
+    disposition: cited
+    finding: "California's own decarceration experiment: cutting penalties for these exact offenses produced no detectable increase in violent crime, but roughly a 9% rise in larceny theft versus other states — three-quarters of it thefts from cars. Recidivism went down slightly, not up."
+    supports_quote: "We find no evidence that violent crime increased as a result of Proposition 47."
+    method: econometric-study
+    note: "PDF — quote hand-verified. This is the closest thing to a direct test of the Hilton/Prop 36 theory in California, because Prop 36 partially reverses Prop 47. It cuts both ways: no violent-crime effect (against the tough-on-crime case), a real theft effect (for it)."
+
+  - source: "NIJ CrimeSolutions — Program Profile: Impact of California's Proposition 47 on Recidivism"
+    source_id: nij
+    roster_gap: "National Institute of Justice / OJP is a federal research scorekeeper but is not on the registered roster. Included because it is the only source found that independently rates the quality of the Prop 47 recidivism evidence rather than producing it."
+    url: "https://crimesolutions.ojp.gov/ratedprograms/impact-californias-proposition-47-reduced-penalties-some-crimes-initiative-recidivism"
+    disposition: cited
+    finding: "The federal government's evidence-rating clearinghouse rates Prop 47 'Promising' for reducing recidivism — reduced penalties were followed by statistically significant declines in rearrest and reconviction."
+    supports_quote: "The program is rated Promising. In an evaluation of recidivism, the intervention group had statistically significantly fewer rearrests and reconvictions for any crime or revocation, compared with the control group, at the 1-year follow-up."
+    method: econometric-study
+    note: "Directly contradicts the Manhattan Institute's Riverside County finding. Both are cited; neither is suppressed."
+
+  - source: "NIJ CrimeSolutions — Program Profile: Impact of California's Proposition 47 on Recidivism"
+    source_id: nij
+    roster_gap: "NIJ/OJP not on registered roster."
+    url: "https://crimesolutions.ojp.gov/ratedprograms/impact-californias-proposition-47-reduced-penalties-some-crimes-initiative-recidivism"
+    disposition: cited
+    finding: "The same federal review found a genuinely bad subgroup result the headline rating hides: the Prop 47 group had a statistically significant INCREASE in rearrests for crimes against persons, including assault and domestic violence."
+    supports_quote: "the intervention group had a statistically significant increase in rearrests for crimes against persons (specifically, assaults and domestic violence) and reconviction rates for assault with a deadly weapon, compared with the control group."
+    method: econometric-study
+    note: "Logged separately and deliberately. Reporting only the 'Promising' rating from this page would be cherry-picking within a single source."
+
+  # ---- EMPIRICAL, COUNTER-FRAMED: THE DETERRENCE CASE ----
+  - source: "NBER Working Paper 6484 — Kessler & Levitt, Using Sentence Enhancements to Distinguish between Deterrence and Incapacitation"
+    source_id: nber
+    url: "https://www.nber.org/papers/w6484"
+    disposition: cited
+    finding: "The cleanest evidence that tougher sentences deter, and it comes from California: after Prop 8 (1982) added sentence enhancements, covered crimes fell more than 10% relative to comparable uncovered crimes within a year — before any extra incapacitation could occur, so the drop must be deterrence."
+    supports_quote: "In the year following its passage, crimes covered by Proposition 8 fell by more than 10 percent relative to similar crimes not affected by the law, suggesting a large deterrent effect."
+    method: econometric-study
+    note: "The strongest source for the Hilton side. Caveats stated openly: 1998 paper, 1982 policy, and its identification strategy has been contested in later literature (Webster, Doob & Zimring 2006). Age is a real limitation, not a formality — California's incarceration rate in 1982 was a fraction of today's, and the diminishing-returns literature predicts a smaller effect at today's margin."
+
+  # ---- LEFT ----
+  - source: "Vera Institute of Justice — The Prison Paradox: More Incarceration Will Not Make Us Safer"
+    source_id: vera
+    url: "https://vera-institute.files.svdcdn.com/production/downloads/publications/for-the-record-prison-paradox-incarceration-not-safer/legacy_downloads/for-the-record-myth-of-mass-incarceration.pdf"
+    disposition: cited
+    finding: "Vera's synthesis: between 1980 and 2000 each 10% rise in incarceration bought only a 2-4% drop in crime, and after 2000 essentially nothing — 75 to 100 percent of the crime decline since the 1990s is attributable to other factors. The effect shrinks as incarceration rises, because the marginal person imprisoned is less dangerous."
+    supports_quote: "each 10 percent increase in incarceration rates was associated with just a 2 to 4 percent lower crime rate"
+    method: meta-analysis
+    note: "PDF — quote hand-verified against extracted text. Vera's own vera.org page is client-rendered and returns no server-side prose, so it would fail automated quote checking; the Vera-hosted PDF is used instead. Vera is an advocacy-aligned research organization and its literature summary is selected to support decarceration — read alongside Kessler & Levitt and Bhuller et al., both logged here."
+
+  # ---- RIGHT ----
+  - source: "Manhattan Institute — Not Taking Crime Seriously: California's Prop 47 Exacerbated Crime and Drug Abuse (Hannah Meyers, Oct 2024)"
+    source_id: manhattan
+    url: "https://manhattan.institute/article/not-taking-crime-seriously-californias-prop-47-exacerbated-crime-and-drug-abuse"
+    disposition: cited
+    finding: "Using matched Riverside County prosecution records, MI finds Prop 47 raised reoffending — including serious felony reoffending — failures to appear, warrants, and case length, and argues that removing the threat of a felony removed the leverage that pushed defendants into supervised treatment."
+    supports_quote: "suggest that Prop 47 increased re-offending, including serious felony re-offending, detention times, failures to appear in court, warrants issued on offenders, case dismissals in conjunction with plea deals, and the persistence levels of drug and theft offenders."
+    method: case-study
+    note: "Weakest link is design, and the report says so: one county, prosecutor-office data, before/after matching with no untreated control jurisdiction. It cannot separate Prop 47 from everything else that changed in California after 2014 the way PPIC's cross-state comparison can. Cited as the strongest available statement of the right's case, with that limitation attached."
+
+  # ---- DOES COURT-MANDATED TREATMENT WORK? ----
+  - source: "GAO-05-219 — Adult Drug Courts: Evidence Indicates Recidivism Reductions and Mixed Results for Other Outcomes"
+    source_id: gao
+    roster_gap: "GAO is on the roster but gao.gov returns 403 to automated clients. Cited via the government's own govinfo.gov mirror of the identical report."
+    url: "https://www.govinfo.gov/content/pkg/GAOREPORTS-GAO-05-219/html/GAOREPORTS-GAO-05-219.htm"
+    disposition: cited
+    finding: "GAO's systematic review of 27 evaluations covering 39 adult drug courts: most cut recidivism while people were in the program, and reductions persisted after completion in most programs reporting it. Effects on drug use itself were mixed."
+    supports_quote: "Most of the adult drug court programs assessed in the evaluations GAO reviewed led to recidivism reductions during periods of time that generally corresponded to the length of the drug court program."
+    method: meta-analysis
+    note: "2005. Old, and that is a genuine weakness — but it remains the federal systematic review of this exact intervention and no newer GAO review was found."
+
+  - source: "GAO-05-219 — Adult Drug Courts (via govinfo)"
+    source_id: gao
+    roster_gap: "gao.gov blocks automated access; govinfo mirror used."
+    url: "https://www.govinfo.gov/content/pkg/GAOREPORTS-GAO-05-219/html/GAOREPORTS-GAO-05-219.htm"
+    disposition: cited
+    finding: "The number that matters for Prop 36: even in well-run drug courts, only 27 to 66 percent of participants complete the program. Court-mandated treatment that works still loses a third to three-quarters of the people it enrolls."
+    supports_quote: "Completion rates, which refer to the percentage of individuals who successfully completed a program, in selected adult drug court programs ranged from 27 to 66 percent."
+    method: meta-analysis
+    note: "Logged separately because it is the benchmark against which Prop 36's actual completion numbers should be read."
+
+  - source: "Urban Institute — The Multi-Site Adult Drug Court Evaluation (MADCE), Executive Summary"
+    source_id: urban
+    url: "https://www.urban.org/sites/default/files/publication/27361/412353-The-Multi-site-Adult-Drug-Court-Evaluation-Executive-Summary.PDF"
+    disposition: cited
+    finding: "The largest multi-site drug court evaluation (23 drug courts, 6 comparison sites, ~1,800 people): participants were less likely to report committing crimes at 18 months (40% vs 53%) and reported about half as many criminal acts. But the harder outcome — official rearrest over 24 months — moved the right way and was NOT statistically significant."
+    supports_quote: "Finally, drug courts reduced the probability of an official re-arrest over 24 months (52 vs. 62 percent), but this last effect was not statistically significant."
+    method: econometric-study
+    note: "PDF — quote hand-verified. Deliberately quoting the null result rather than the headline: self-reported crime fell significantly, administratively recorded rearrest did not. That gap is the honest state of the treatment evidence."
+
+  # ---- WHAT PROP 36 IS ACTUALLY DOING ----
+  - source: "CalMatters — California's Prop. 36 promised 'mass treatment' for defendants. A new study shows how it's going"
+    source_id: calmatters
+    url: "https://calmatters.org/justice/2025/10/proposition-36-treatment-study/"
+    disposition: cited
+    finding: "The state Judicial Council's first report: in Prop 36's first six months about 9,000 people were charged with a treatment-mandated felony, 1,290 elected treatment, 771 were placed in it, and 25 completed it. The treatment pathway is barely functioning."
+    supports_quote: "So far, of the 771 people placed into treatment, 25 completed it."
+    method: descriptive-data
+    note: "This is the strongest available evidence bearing on 'would funding Prop 36 deliver treatment.' Caveat carried in the same article: San Diego County reported elections but not placements, so placement and completion counts are undercounts, and none of the $100M or $127M in later funding was available during the reporting window."
+
+  - source: "CalMatters — Prop. 36 treatment study"
+    source_id: calmatters
+    url: "https://calmatters.org/justice/2025/10/proposition-36-treatment-study/"
+    disposition: cited
+    finding: "Prop 36 passed without a dedicated funding stream. Lawmakers of both parties asked for upwards of $600 million a year; the state provided a one-time $100 million."
+    supports_quote: "In the first six months since the law took effect, roughly 9,000 people have been charged with a treatment-mandated felony"
+    method: descriptive-data
+    note: "The funding gap is the specific thing Becerra proposes to close, which makes the size of the gap a load-bearing fact rather than context."
+
+  - source: "Center on Juvenile and Criminal Justice — Prop 36 Promised Treatment. It's Delivering Incarceration"
+    source_id: cjcj
+    roster_gap: "CJCJ is a California criminal-justice research and advocacy nonprofit, not on the registered roster. Included because it is the only source found with a full first YEAR of Prop 36 outcome data (Judicial Council + BSCC + jail data), where CalMatters covers six months. Its policy conclusions are advocacy; its underlying counts come from state agencies."
+    url: "https://www.cjcj.org/reports-publications/report/prop-36-promised-treatment-its-delivering-incarceration"
+    disposition: cited
+    finding: "After a full year: fewer than one in five people arrested on Prop 36 drug charges were ordered into treatment and fewer than one in a hundred completed a program, while jail populations rose by roughly 2,600 and nearly 900 people were sent to state prison on Prop 36 charges."
+    supports_quote: "Fewer than one in five people arrested on Proposition 36 drug charges have been ordered to treatment, and fewer than one in one hundred have completed a program."
+    method: descriptive-data
+    note: "Read with its lean in mind — CJCJ opposed Prop 36 and argues counties could fund treatment from existing AB 109 money. The completion counts are consistent with the Judicial Council data CalMatters reported independently, which is why it survived screening."
+
+  # ---- REJECTED ----
+  - source: "NBER Working Paper 22648 — Bhuller, Dahl, Løken & Mogstad, Incarceration, Recidivism and Employment"
+    source_id: nber
+    url: "https://www.nber.org/papers/w22648"
+    disposition: contradicts-cited
+    finding: "Using random assignment of Norwegian judges as an instrument, this study finds incarceration REDUCES the probability of reoffending within five years by 29 percentage points, and argues the apparent criminogenic effect of prison is selection, not causation. It contradicts Vera directly."
+    supports_quote: "Incarceration decreases the probability an individual will reoffend within 5 years by 29 percentage points, and reduces the number of offenses over this same period by 11 criminal charges."
+    method: econometric-study
+    note: >-
+      JUSTIFICATION FOR EXCLUSION FROM THE SUMMARY, not from the log. This is arguably the
+      best-identified study of prison's effect on individual recidivism in existence, and it
+      points the opposite way from Vera. It is kept out of the summary because its own
+      mechanism section says the effect runs through Norwegian prisons' rehabilitation and
+      employment programming, for people not working before incarceration — the paper's closing
+      claim is that "time spent in prison with a focus on rehabilitation can indeed be
+      preventive." California's prisons are not that institution, so transporting the 29-point
+      estimate to CDCR is not warranted. A reader who thinks that reasoning is motivated should
+      weight this row heavily: it is the single strongest piece of evidence against the
+      decarceration side that this log does not carry into the summary. It also partly supports
+      Hilton, whose proposal pairs more capacity WITH expanded in-prison rehabilitation.
+
+  - source: "PPIC — Early Implementation of Prop 36 Varies Widely across Counties"
+    source_id: ppic
+    url: "https://www.ppic.org/blog/early-implementation-of-prop-36-varies-widely-across-counties/"
+    disposition: unverifiable
+    finding: "Appears to document wide county-level variation in Prop 36 charging and the absence of a dedicated funding stream — but the claim could not be confirmed on the page."
+    method: descriptive-data
+    note: "ppic.org HTML returns HTTP 403 to every automated client tried, including WebFetch and the citation checker's own user-agent. Recorded as unverifiable rather than cited from a search-engine snippet. PPIC's PDF-hosted publications are reachable and two are cited above, so this is a page-level block, not an organization-level one."
+
+  - source: "GAO — Adult Drug Courts (gao.gov canonical page and PDF)"
+    source_id: gao
+    url: "https://www.gao.gov/products/gao-05-219"
+    disposition: unverifiable
+    finding: "Same report cited above, at its canonical home."
+    method: meta-analysis
+    note: "gao.gov returns HTTP 403 to automated clients (consistent with the brief's warning about cbo.gov/congress.gov-style blocking). Substituted the govinfo.gov mirror of the identical document, which resolves."
+
+  - source: "Steve Hilton for Governor — Prisons policy page"
+    url: "https://stevehiltonforgovernor.com/policy/prisons"
+    disposition: advocacy-only
+    finding: "The campaign's own statement of the prisons platform."
+    method: descriptive-data
+    note: "Candidate's own site: a position statement, not evidence, and it cites no underlying analysis. Also client-rendered — the server returns under 3KB of text, so no quote could be machine-verified. Hilton's position is instead sourced to CalMatters above. No equivalent Becerra crime-policy page was located; his position is likewise sourced to CalMatters."
+
+  - source: "City Journal — Restore Deterrence (Hannah Meyers)"
+    url: "https://www.city-journal.org/article/restore-deterrence"
+    disposition: not-independent
+    finding: "Argues Prop 36 does not go far enough and that prosecutors and judges need full charging and sentencing discretion."
+    supports_quote: "prosecutors and judges need full discretion in charging and sentencing to discourage criminal behavior"
+    method: case-study
+    note: "This is the Manhattan Institute's magazine restating the same author's same Riverside County report already cited. Counting it as a second right-of-center source would manufacture the appearance of independent corroboration."
+
+  - source: "Davis Vanguard — LAO Urges Additional Prison Closure as Budget Report Highlights Empty Beds and Rising Costs"
+    url: "https://davisvanguard.org/2026/02/california-corrections-budget-shortfall/"
+    disposition: not-independent
+    finding: "Reports the LAO's February 2026 CDCR findings, quoting them directly."
+    method: descriptive-data
+    note: "Straight secondary coverage of a primary source already cited. Cited the LAO report itself instead."
+
+  - source: "Brennan Center for Justice — New Report: Increased Incarceration Had Limited Effect on Reducing Crime for Over Two Decades"
+    url: "https://www.brennancenter.org/our-work/analysis-opinion/new-report-increased-incarceration-had-limited-effect-reducing-crime-over"
+    disposition: duplicate
+    finding: "Makes the diminishing-returns argument — that post-1990s incarceration growth had near-zero effect on crime."
+    method: econometric-study
+    note: "Same claim, same underlying literature, as the Vera source already filling the left slot. Not on the roster and adds no independent evidence."
+
+  - source: "Ballotpedia — California Proposition 36 (2024)"
+    url: "https://ballotpedia.org/California_Proposition_36,_Drug_and_Theft_Crime_Penalties_and_Treatment-Mandated_Felonies_Initiative_(2024)"
+    disposition: out-of-scope
+    finding: "Reference description of what Prop 36 does and the vote totals."
+    method: descriptive-data
+    note: "Descriptive reference, not evidence on effectiveness. The LAO ballot analysis covers the same ground with an official fiscal score attached."
+
+  - source: "Prison Policy Initiative — Diminishing Returns / incarceration rates and trends"
+    url: "https://www.prisonpolicy.org/research/incarceration_rates_and_trends/"
+    disposition: advocacy-only
+    finding: "Presents incarceration trend data with an explicit decarceration argument."
+    method: descriptive-data
+    note: "Advocacy organization, not on the roster, and its trend data duplicates what Vera and PPIC supply with more methodological transparency."
+
+# ---------------------------------------------------------------------------
+# STEP 4 — adversarial completeness pass
+# ---------------------------------------------------------------------------
+adversarial:
+  strongest_missing: >-
+    Two. (1) David Roodman's "The Impacts of Incarceration on Crime" (Open Philanthropy, 2017) —
+    a full replication-and-reanalysis of the incarceration-crime literature that re-ran the major
+    studies' code and found several headline effects did not survive. It is more rigorous than
+    the Vera synthesis this log cites for the same conclusion and would have been the better
+    left-of-center empirical anchor; it is not cited because Open Philanthropy is not on the
+    roster and time did not permit verifying a stable quotable URL. (2) No source was found
+    quantifying the effect of California's specific good-conduct credit expansions (the 2021-22
+    CDCR credit regulations) on recidivism or crime. Hilton's proposal to cut back those credits
+    is therefore recorded but NOT evaluated on evidence — the log contains no study of the exact
+    policy. That is a real hole, and the summary should not imply otherwise.
+  who_disagrees: >-
+    A serious critic on the right would say this summary leans on the diminishing-returns
+    literature and treats "no violent-crime effect" as the headline finding, when the thing
+    Californians actually experience — theft, shoplifting, open drug use — is exactly where the
+    evidence of harm is strongest. They would point at PPIC's own ~9% larceny finding, at
+    shoplifting running 48% above 2019 in the PPIC baseline, at the NIJ subgroup result showing
+    increased rearrests for assault and domestic violence, at Kessler & Levitt's clean deterrence
+    estimate, and at Bhuller et al.'s 29-point recidivism reduction, and argue the log discounts
+    the last one on a mechanism argument it would not apply so strictly in the other direction.
+    A serious critic on the left would say the treatment-side sourcing is thin and dated — a 2005
+    GAO review and a 2011 evaluation — and that judging Prop 36's treatment track on its first
+    six to twelve months, before its funding arrived, is judging a policy by its startup costs.
+    Both criticisms are fair and neither is resolved by the evidence assembled here.
+
+consensus:
+  - "California's prison population has fallen sharply and is projected to keep falling; the state currently operates more prison beds than its projected population needs (LAO)."
+  - "Prop 36 increases state and local criminal justice costs and passed without a dedicated funding stream; the funding actually provided is far below what its bipartisan backers requested (LAO, CalMatters)."
+  - "The treatment pathway Prop 36 promised is, so far, reaching a small fraction of the people charged under it — this is agreed by the measure's supporters and opponents alike, who disagree only about why (CalMatters quoting the California District Attorneys Association, CJCJ)."
+  - "Drug courts reduce recidivism while people are enrolled; completion rates are far below 100% and effects on drug use itself are weaker and less consistent (GAO, Urban)."
+  - "Neither campaign's crime proposal has been scored for its effect on crime by any official body. The LAO scored Prop 36's costs and expressly declined to score its crime effect."
+
+disagreement:
+  - question: "Did cutting penalties for theft and drug offenses (Prop 47) increase crime and reoffending in California?"
+    nature: empirical
+    positions:
+      - { source_id: ppic, position: "No detectable effect on violent crime; roughly a 9% increase in larceny theft relative to other states, concentrated in thefts from vehicles; recidivism fell slightly." }
+      - { source_id: manhattan, position: "Matched Riverside County prosecution data show increased reoffending including serious felony reoffending, more failures to appear, more warrants, and longer cases — deterrence collapsed." }
+      - { source_id: nij, position: "Rates the recidivism evidence 'Promising' in the direction of REDUCED rearrest and reconviction overall — while flagging a significant increase in rearrests for assault and domestic violence." }
+    note: "This is a live methodological dispute, not a values dispute. PPIC and the NIJ-rated study use cross-state or matched pre/post designs with control groups; the Manhattan Institute study uses one county with no untreated comparison jurisdiction. Design quality favors PPIC/NIJ; the Manhattan finding is not thereby refuted, but it is weaker evidence than its rhetoric implies."
+
+  - question: "Does adding incarceration at California's current margin reduce crime?"
+    nature: empirical
+    positions:
+      - { source_id: vera, position: "Barely, and decreasingly. Each 10% incarceration increase bought a 2-4% crime reduction in 1980-2000 and roughly nothing after 2000, because the marginal person imprisoned is progressively less dangerous." }
+      - { source_id: nber, position: "Deterrence is real and measurable: California's own Prop 8 sentence enhancements cut covered crimes more than 10% within a year, before incapacitation could operate." }
+    note: "These are less contradictory than they appear. Kessler & Levitt measure the deterrent effect of announcing tougher sentences for specific serious crimes in 1982; Vera measures the average crime-reduction return on incarceration volume decades later. Both can be true, and together they suggest sentence structure and certainty may matter more than bed count."
+
+  - question: "Does court-mandated treatment work?"
+    nature: empirical
+    positions:
+      - { source_id: gao, position: "Yes for recidivism during the program and, in most programs measuring it, afterward; mixed for actual substance use; completion runs 27-66%." }
+      - { source_id: urban, position: "Yes on self-reported crime and drug use at 18 months, with meaningfully large effects — but the official 24-month rearrest reduction was not statistically significant." }
+      - { source_id: cjcj, position: "Whatever the model can do in principle, California's version is not doing it: under one in five ordered to treatment, under one in a hundred completing." }
+    note: "The disagreement is really between the intervention's efficacy under study conditions and its implementation at scale in an underfunded system. Becerra's proposal targets exactly that gap; whether money closes it is untested."
+
+values_fork:
+  question: "When the evidence says extra incarceration buys a small, shrinking crime reduction, is buying it still worth it?"
+  why: >-
+    Every source here agrees the marginal return on incarceration is positive-but-small and
+    declining, and that the costs are large and concrete — roughly $150 million a year per prison
+    (LAO), against theft reductions on the order of a few percent (PPIC). No study can tell you
+    how many prevented thefts justify a year of a person's liberty and a hundred and fifty
+    million dollars of public money, because that is a rate of exchange between incommensurable
+    things. Better data narrows the estimate; it never sets the price. The same fork governs
+    court-mandated treatment: coerced treatment that works on 27-66% of participants is either a
+    lifeline or a punishment dressed as care, depending on what you think the state owes someone
+    who did not choose it.
+  sides:
+    - label: "The victim's ledger"
+      case: >-
+        A shoplifting rate 48% above 2019 is not an abstraction — it is borne disproportionately
+        by small retailers and the neighborhoods they serve, and the deterrence evidence
+        (Kessler & Levitt) shows the state can move that number by credibly threatening
+        consequences. A small measured effect on an average is compatible with a large effect on
+        the specific repeat offenders who commit most of these crimes. Declining to act because
+        the elasticity is low is a choice to let identifiable people keep being victimized to
+        protect an abstraction.
+      who: "Manhattan Institute, right"
+    - label: "The ledger of what the money and the years could otherwise buy"
+      case: >-
+        If 75-100% of the crime decline came from things other than prison, then prison is a
+        remarkably expensive lever to keep pulling — and the same $150 million per prison per
+        year is the treatment funding Prop 36 never received. Incarceration also lands on people
+        who are, at this margin, mostly poor and addicted rather than dangerous. Spending on the
+        thing with the higher measured return is not softness; it is arithmetic.
+      who: "Vera Institute of Justice, center-left"
+  note: >-
+    Stated plainly because the balance here is not symmetric on every sub-question: the evidence
+    that reduced penalties raised violent crime in California is weak, the evidence that they
+    raised theft is real but modest, and the evidence that Prop 36's treatment promise is
+    currently being delivered is poor. Where the weight of evidence is lopsided this log says so
+    rather than manufacturing a tie.

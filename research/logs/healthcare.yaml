@@ -1,0 +1,338 @@
+area: healthcare
+question: "What happens if California ends full Medi-Cal coverage for immigrants without legal status?"
+contested: true
+registered: 2026-08-17
+
+slots:
+  official:  { status: filled, source_id: lao,             note: "LAO scores both the savings and the coverage loss of the already-enacted partial version." }
+  empirical: { status: filled, source_id: nber,            note: "Miller & Wherry causal study of California's prenatal Medicaid expansion to undocumented immigrants." }
+  left:      { status: filled, source_id: calbudgetcenter, note: "CBPP itself was unreachable (see examined); calbudgetcenter is the California left-of-center analogue." }
+  right:     { status: filled, source_id: manhattan,       note: "Cato's on-point blog post was unreachable; AEI cited as a second right-of-center source." }
+  state:     { status: filled, source_id: calmatters,      note: "PPIC blocks automated access entirely (see examined), so CalMatters carries the state slot." }
+  baseline:  { status: filled, source_id: kff,             note: "KFF Key Facts for uninsured rates by status; KFF state-coverage tracker for the policy baseline." }
+
+queries:
+  - { q: "LAO Medi-Cal coverage undocumented immigrants cost General Fund analysis", direction: primary }
+  - { q: "KFF Medi-Cal undocumented immigrants coverage California enrollment", direction: primary }
+  - { q: "PPIC undocumented immigrants health coverage California Medi-Cal", direction: primary }
+  - { q: "study effect Medi-Cal expansion undocumented adults uninsured rate emergency department outcomes", direction: primary }
+  - { q: "California Budget Center Medi-Cal expansion immigration status enrollment freeze impact", direction: primary }
+  - { q: "NBER RAND study Medicaid coverage undocumented immigrants California effects", direction: primary }
+  - { q: "cost to taxpayers covering undocumented immigrants Medicaid state budget unsustainable", direction: counter }
+  - { q: "state funded Medicaid illegal immigrants cost analysis Cato Manhattan Institute Heritage California", direction: counter }
+  - { q: "AEI Heritage state taxpayer funded Medicaid illegal immigrants California Medi-Cal budget deficit", direction: counter }
+  - { q: "Cato Institute state funded health coverage illegal immigrants fiscal cost welfare", direction: counter }
+  - { q: "Steve Hilton healthcare plan end Medi-Cal illegal immigrants save billions California", direction: counter }
+  - { q: "Steve Hilton Becerra Medi-Cal undocumented immigrants governor race 2026", direction: primary }
+  - { q: "CalMatters Medi-Cal enrollment freeze undocumented immigrants 2026 clinics impact", direction: primary }
+  - { q: "Urban Institute state-funded health coverage immigrants regardless of status costs coverage effects", direction: primary }
+
+examined:
+  - source: "California Legislative Analyst's Office — The 2026-27 Budget: Medi-Cal Fiscal Outlook"
+    source_id: lao
+    url: "https://lao.ca.gov/Publications/Report/5092"
+    disposition: cited
+    finding: "The state's nonpartisan scorekeeper puts a number on both sides of the trade at once. The already-enacted partial rollback (enrollment freeze plus premiums) is the single largest ongoing Medi-Cal savings item at $10.6 billion, and the LAO projects it will push about 1.5 million immigrant adults — 64 percent of that group — out of comprehensive coverage by 2029-30. People who leave comprehensive coverage are not thrown off Medi-Cal entirely; they fall back to restricted-scope coverage (emergency and pregnancy-related care)."
+    supports_quote: "we estimate that these policies reduce UIS adult participation in comprehensive coverage, with 1.5 million (64 percent) fewer people by 2029‑30 relative to the baseline"
+    method: official-score
+    note: "'UIS' = unsatisfactory immigration status, the state's administrative term; LAO says it 'primarily consists of undocumented immigrants, as well as certain documented immigrants.'"
+
+  - source: "California Legislative Analyst's Office — The 2026-27 Budget: Medi-Cal Fiscal Outlook (savings breakdown)"
+    source_id: lao
+    url: "https://lao.ca.gov/Publications/Report/5092"
+    disposition: cited
+    finding: "Immigration-status eligibility changes are where nearly all the projected Medi-Cal savings come from — $10.6 billion of ongoing savings, larger than every other solution combined."
+    supports_quote: "Of the ongoing solutions, the largest savings ($10.6 billion) come from eligibility policy changes related to adults with unsatisfactory immigration status (UIS)."
+    method: official-score
+    note: "Second finding from the same document; kept separate because it is the cost-side number that the savings claim rests on."
+
+  - source: "California Legislative Analyst's Office — data-quality caveat"
+    source_id: lao
+    url: "https://lao.ca.gov/Publications/Report/5092"
+    disposition: cited
+    finding: "The LAO explicitly warns that its own projections here are shaky: the state historically published little caseload and cost data for this population, and the office says it is not aware of research on how premiums affect undocumented enrollees specifically. Every dollar figure in this debate — including the ones both campaigns quote — inherits that uncertainty."
+    supports_quote: "Without better data at hand, projecting costs for adults with UIS is inherently imprecise."
+    method: official-score
+    note: "This is the most important caveat in the whole area and cuts against confident claims on both sides."
+
+  - source: "California Legislative Analyst's Office — The 2026-27 Budget: Medi-Cal Analysis"
+    source_id: lao
+    url: "https://lao.ca.gov/Publications/Report/5146"
+    disposition: cited
+    finding: "Describes exactly what California already enacted: an enrollment freeze for undocumented adults, a $30 monthly premium for those who stay in full-scope coverage, reduced clinic payments, and elimination of most adult dental coverage. This matters because the contested proposal is not starting from a clean slate — a partial version is already law."
+    supports_quote: "The solutions include a freeze on undocumented adults enrolling in full‑scope Medi‑Cal, a $30 monthly premium for undocumented individuals who remain in full‑scope coverage after the freeze, a reduction in payments to safety net clinics for services provided to individuals with UIS, and elimination of most dental coverage for UIS adults."
+    method: official-score
+    note: "Note the hyphens in 'full-scope' and 'Medi-Cal' on this page are non-breaking hyphens (U+2011), not ASCII."
+
+  - source: "KFF — State Health Coverage for Immigrants and Implications for Health Coverage and Care"
+    source_id: kff
+    url: "https://www.kff.org/racial-equity-and-health-policy/state-health-coverage-for-immigrants-and-implications-for-health-coverage-and-care/"
+    disposition: cited
+    finding: "Baseline on where the policy stands and what comparable states do. California is one of seven jurisdictions covering some income-eligible adults regardless of status, and it has already scheduled three rollbacks: an enrollment freeze (Jan 2026), an end to dental benefits (July 2026), and $30 monthly premiums (July 2027). KFF also reports that immigrant adults in more expansive states are about half as likely to be uninsured (11% vs 23%)."
+    supports_quote: "closing enrollment starting January 2026, ending dental benefits starting July 2026, and charging $30 monthly premiums for adults ages 19-59 starting July 2027"
+    method: descriptive-data
+    note: "The 11%-vs-23% comparison is cross-sectional survey data, not a causal estimate — states that expand coverage differ in many other ways."
+
+  - source: "KFF — Key Facts on Health Coverage of Immigrants"
+    source_id: kff
+    url: "https://www.kff.org/racial-equity-and-health-policy/key-facts-on-health-coverage-of-immigrants/"
+    disposition: cited
+    finding: "Baseline statistics for the counterfactual. Even now, 46% of likely undocumented immigrant adults nationally report being uninsured, versus 6% of U.S.-born citizens. KFF also reports this group already uses less health care than U.S.-born citizens — relevant to both the cost claim and the access claim."
+    supports_quote: "As of 2025, almost half (46%) of likely undocumented immigrant adults and one in five (21%) lawfully present immigrant adults reported being uninsured compared to less than one in ten naturalized citizen (7%) and U.S.-born citizen (6%) adults"
+    method: descriptive-data
+    note: "National figure from the KFF/New York Times 2025 Survey of Immigrants, not California-specific."
+
+  - source: "NBER Working Paper 30299 — Miller & Wherry, Covering Undocumented Immigrants: The Effects of a Large-Scale Prenatal Care Intervention"
+    source_id: nber
+    url: "https://www.nber.org/bh/20223/prenatal-insurance-coverage-undocumented-immigrants-improves-birth-outcomes"
+    disposition: cited
+    finding: "The best causal evidence available, and it is about California itself. When the state extended prenatal Medicaid to undocumented immigrants in 1988, uninsurance among affected immigrants fell 15 percentage points — meaning almost none of them found other coverage on their own. Prenatal care use rose, birth outcomes improved, and the affected children later showed better educational outcomes and drew less public assistance. The authors judge the policy more cost-effective than other interventions targeting health at birth."
+    supports_quote: "Uninsurance rates fell by a corresponding 15 percentage points, demonstrating that few of the affected immigrants would have obtained other coverage in the absence of the policy change."
+    method: econometric-study
+    note: "External validity caveat: this is prenatal care in 1988-94, not full-scope adult coverage in 2026. It is strong evidence that this population does not self-substitute into other coverage, and weaker evidence about the effects of adult general coverage."
+
+  - source: "NBER Working Paper 30299 — birth outcome magnitudes"
+    source_id: nber
+    url: "https://www.nber.org/bh/20223/prenatal-insurance-coverage-undocumented-immigrants-improves-birth-outcomes"
+    disposition: cited
+    finding: "Effect sizes for the compliers: children of newly covered immigrant mothers gained 130 grams of birthweight and 3.7 days of gestation. Real, but modest in absolute terms."
+    supports_quote: "The children of newly covered immigrant mothers gained 130 grams in birthweight (4 percent) and 3.7 days of gestational age (1 percent)."
+    method: econometric-study
+    note: "Included deliberately so readers can judge the magnitude rather than take 'improved birth outcomes' on faith."
+
+  - source: "Health Affairs Scholar — Medicaid expansion for undocumented adults and its association with health insurance coverage among noncitizens in California, 2017-2023"
+    source_id: null
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12849358/"
+    disposition: cited
+    finding: "The most important source that cuts against the pro-coverage side. Using survey data, this study found California's 2020 expansion to young undocumented adults produced no significant increase in insurance coverage for young noncitizens, and the 2022 older-adult expansion produced only a modest 1.3 percentage point gain in overall coverage (2.4 points in Medicaid). If take-up is that weak, both the benefits of keeping the program and the coverage losses from ending it are smaller than headline enrollment numbers imply."
+    supports_quote: "this representative study found no significant increase in Medicaid enrollment or improvement in overall health insurance coverage rates among young adult noncitizens, compared to citizens"
+    method: econometric-study
+    roster_gap: "Health Affairs Scholar (Oxford Academic), peer-reviewed, accessed via PubMed Central. Not on the registered roster — recommend registering; it is the strongest peer-reviewed California-specific evidence found and it complicates the pro-expansion narrative."
+    note: "Tension with LAO: LAO projects 1.5M leaving comprehensive coverage, while this study finds survey-measured coverage barely moved. Likely reconcilable — LAO measures full-scope Medi-Cal enrollment, the study measures self-reported insurance, and people leaving full-scope still hold restricted-scope Medi-Cal. Readers should not treat these as the same quantity."
+
+  - source: "California Budget & Policy Center — The State of Health Coverage in California"
+    source_id: calbudgetcenter
+    url: "https://calbudgetcenter.org/resources/california-health-coverage-progress-disparities-and-policy-threats/"
+    disposition: cited
+    finding: "The left-of-center case: California's uninsured rate hit a record low of 5.9% in 2024, driven partly by the immigration-status-blind Medi-Cal expansion, and the Budget Center argues the freeze, premiums, and dental cuts will reverse that progress."
+    supports_quote: "impose a burdensome monthly premium for certain immigrant adults, and eliminate dental benefits for certain immigrants, all of which will reverse the historic progress California has made in lowering the uninsured rate."
+    method: descriptive-data
+    note: "The 5.9% record-low statistic is descriptive; attributing the decline to this specific expansion is the Budget Center's inference, not an identified causal estimate. Language is openly advocacy-flavored ('burdensome'), but the underlying figures are federal survey data."
+
+  - source: "California Budget & Policy Center — uninsured rate baseline"
+    source_id: calbudgetcenter
+    url: "https://calbudgetcenter.org/resources/california-health-coverage-progress-disparities-and-policy-threats/"
+    disposition: cited
+    finding: "California's overall uninsured rate reached 5.9% in 2024, a historic low — the benchmark any rollback would be measured against."
+    supports_quote: "the uninsured rate dropped to 5.9% in 2024, marking a new historic low"
+    method: descriptive-data
+    note: ""
+
+  - source: "Manhattan Institute — How Much Does California Spend on Healthcare for Unlawful Immigrants? (summarizing Chris Pope)"
+    source_id: manhattan
+    url: "https://manhattan.institute/article/how-much-does-california-spend-on-healthcare-for-unlawful-immigrants"
+    disposition: cited
+    finding: "The strongest right-of-center empirical claim, and it is a specific one: national Medicaid spending on 'Emergency Services for Undocumented Aliens' jumped from $3.8 billion to $9.1 billion between 2023 and 2024, and Manhattan attributes the entire increase to California, where it rose from $1.6 billion to $6.4 billion. Their argument is that California promised to fund this with state-only money but used Medicaid's payment structures to shift costs onto federal taxpayers."
+    supports_quote: "The surge in this expenditure was entirely due to the state of California, where spending suddenly leaped from $1.6 billion to $6.4 billion."
+    method: descriptive-data
+    note: "This is a Manhattan Institute page summarizing a New York Post column by senior fellow Chris Pope; the underlying CMS expenditure data is public but the cost-shifting interpretation is contested and I did not find an independent verification of it. Treat the interpretation as an argument, the spending jump as a data point worth checking."
+
+  - source: "American Enterprise Institute — Medi-Cal and Asset Tests: Hit by Reality (Mark J. Warshawsky)"
+    source_id: aei
+    url: "https://www.aei.org/economics/medi-cal-and-asset-tests-hit-by-reality/"
+    disposition: cited
+    finding: "Second right-of-center source, making the systematic-underestimation argument: California's official cost estimates for Medi-Cal eligibility expansions have repeatedly come in far below actual costs, and the program reached an estimated $194.5 billion in 2025-26. This is the general form of the fiscal case for the Hilton proposal — not that any single program is unaffordable, but that the state cannot forecast these costs and keeps being surprised."
+    supports_quote: "He is responding to the state’s large budget deficits, driven in part by an explosion of costs in the state’s Medicaid program over the last two years."
+    method: case-study
+    note: "Direct subject is asset tests for seniors and disabled enrollees, not the immigrant expansion — cited for the transferable argument about cost-estimate reliability, which the LAO's own 'inherently imprecise' caveat independently supports."
+
+  - source: "CalMatters — 'We're just asking for some dignity': Inside California's Medi-Cal rollback"
+    source_id: calmatters
+    url: "https://calmatters.org/health/2026/08/medi-cal-the-cut-healthcare-threatened/"
+    disposition: cited
+    finding: "The California-specific picture on the ground. At its peak the state-funded expansion covered 1.4 million adults and 217,000 children at over $10 billion a year. Since the freeze took effect in January 2026, roughly 86,000 fewer undocumented immigrants are covered — a much slower attrition than the LAO's long-run projection, because the freeze only blocks new entrants."
+    supports_quote: "the state froze enrollment for undocumented adults starting in January; roughly 86,000 fewer undocumented immigrants are covered"
+    method: descriptive-data
+    note: "The 86,000 figure is the best available early read on how fast a freeze actually shrinks the rolls, versus ending coverage outright, which would be immediate."
+
+  - source: "CalMatters — scale of the covered population and program cost"
+    source_id: calmatters
+    url: "https://calmatters.org/health/2026/08/medi-cal-the-cut-healthcare-threatened/"
+    disposition: cited
+    finding: "Peak enrollment and cost figures for the program at issue: 1.4 million adults, 217,000 children, more than $10 billion a year."
+    supports_quote: "At its peak, the state-funded expansion covered 1.4 million adults and 217,000 children and cost more than $10 billion a year."
+    method: descriptive-data
+    note: "Cross-checks against LAO's roughly $10 billion figure."
+
+  - source: "CalMatters — projected combined coverage losses"
+    source_id: calmatters
+    url: "https://calmatters.org/health/2026/08/medi-cal-the-cut-healthcare-threatened/"
+    disposition: cited
+    finding: "Researchers cited by CalMatters estimate 2.2 million Californians could lose insurance over four years from state and federal cuts combined, with undocumented immigrants hit hardest."
+    supports_quote: "An estimated 2.2 million people could lose insurance over the next four years from combined state and federal cuts, the researchers found."
+    method: modeling-projection
+    note: "Important: this figure combines state cuts with federal H.R.1 changes. It is NOT the effect of the immigrant-coverage policy alone, and should not be attributed to it."
+
+  - source: "KFF Health News — In California Governor's Race, Voters Face Stark Choice on Immigrant Healthcare"
+    source_id: kff
+    url: "https://kffhealthnews.org/elections/california-governor-becerra-hilton-immigrant-healthcare-medicaid-medi-cal/"
+    disposition: cited
+    finding: "The sourced statement of both candidates' positions. Hilton has promised to eliminate the coverage and has not detailed how he would redeploy the savings. Becerra publicly objected to the 2025 freeze, premiums, and benefit cuts, and argues excluding people from routine care pushes them into more expensive emergency rooms at taxpayer expense. The article also confirms the roughly $10 billion annual cost via the LAO."
+    supports_quote: "Hilton, a conservative commentator backed by President Donald Trump, has promised to eliminate their coverage"
+    method: descriptive-data
+    note: "KFF Health News is the editorially independent newsroom of KFF. Article notes Hilton did not respond to its requests for comment, so his position is drawn from public statements rather than an interview."
+
+  - source: "KFF Health News — Becerra's position on the enacted rollback"
+    source_id: kff
+    url: "https://kffhealthnews.org/elections/california-governor-becerra-hilton-immigrant-healthcare-medicaid-medi-cal/"
+    disposition: cited
+    finding: "Becerra opposed the freeze, benefit cuts, and premiums when Newsom and legislative leaders enacted them — placing him to the left of the sitting Democratic governor on this specific question."
+    supports_quote: "objected last year when Newsom and legislative leaders decided to freeze Medi-Cal enrollment for adults without legal status, cut benefits, and impose monthly premiums"
+    method: descriptive-data
+    note: ""
+
+  - source: "KFF Health News — on the missing detail in Hilton's savings plan"
+    source_id: kff
+    url: "https://kffhealthnews.org/elections/california-governor-becerra-hilton-immigrant-healthcare-medicaid-medi-cal/"
+    disposition: cited
+    finding: "The redeployment half of Hilton's proposal is unspecified. He promises to use the savings to lower healthcare costs for other Californians but has not said how."
+    supports_quote: "In campaign stump speeches, Hilton promised to use the savings to lower healthcare costs for other Californians without detailing how."
+    method: descriptive-data
+    note: "Recorded as a finding in its own right: I could not locate a scored plan for the spending side of the proposal from any source."
+
+  - source: "CalMatters 2026 Voter Guide — Governor"
+    source_id: calmatters
+    url: "https://calmatters.org/california-voter-guide-2026/governor/"
+    disposition: cited
+    finding: "Independent confirmation of both candidates' healthcare platforms in a nonpartisan voter guide: Hilton would end state-provided Medi-Cal for undocumented immigrants and redirect the money; Becerra, a former single-payer supporter, now backs expanding state coverage to as many residents as possible."
+    supports_quote: "primary healthcare policy is to end California’s state-provided MediCal coverage for undocumented immigrants and redirect that money to lower healthcare costs for legal residents"
+    method: descriptive-data
+    note: "Note the guide's rendering 'MediCal' without the hyphen; quoted as printed."
+
+  - source: "KFF Quick Take — Less than 1% of Total Medicaid Spending Goes to Emergency Care for Noncitizen Immigrants"
+    source_id: kff
+    url: "https://www.kff.org/quick-take/less-than-1-of-total-medicaid-spending-goes-to-emergency-care-for-noncitizen-immigrants/"
+    disposition: cited
+    finding: "Frames the fallback scenario. Emergency Medicaid — the restricted-scope coverage people fall back to — was $3.8 billion nationally in FY2023, or 0.4% of Medicaid spending. KFF's point is that without it, costs shift to hospitals or fully to states rather than disappearing."
+    supports_quote: "Spending on Emergency Medicaid was $3.8 billion in FY 2023 and was .4% of total Medicaid spending that year."
+    method: descriptive-data
+    note: "Directly in tension with the Manhattan Institute finding: this is the FY2023 national baseline, and Manhattan reports the FY2024 figure more than doubling to $9.1 billion driven by California. Both can be true; the disagreement is about what the 2024 jump means."
+
+  - source: "Urban Institute — State-Led Health Insurance Coverage Expansions for Noncitizens"
+    source_id: urban
+    url: "https://www.urban.org/research/publication/state-led-health-insurance-coverage-expansions-noncitizens"
+    disposition: duplicate
+    finding: "Qualitative overview of which states cover noncitizens and stakeholder priorities for future research. Its state counts are as of January 2024 and are superseded by KFF's April 2026 tracker, which I cited instead."
+    supports_quote: "As of January 2024, 12 states (California, Connecticut, Illinois, Maine, Massachusetts, New Jersey, New York, Oregon, Rhode Island, Utah, Vermont, and Washington) plus DC provide state-funded Medicaid-like coverage or primary and preventive care to income-eligible children regardless of their immigration status."
+    method: case-study
+    note: "Rejected as duplicate/stale rather than wrong. Notably, Urban itself concludes the research base on state-led expansions is thin — which supports the LAO's uncertainty caveat."
+
+  - source: "California Budget & Policy Center — California Sees Health Gains for Undocumented Residents After Medi-Cal Expansion"
+    source_id: calbudgetcenter
+    url: "https://calbudgetcenter.org/resources/california-sees-health-gains-for-undocumented-residents-after-medi-cal-expansion/"
+    disposition: contradicts-cited
+    finding: "Reports 'promising signs' that the expansion improved self-reported health status for undocumented Californians. I did not cite it because its own footnote says the analysis focuses on the expansion to undocumented CHILDREN, while the contested policy targets adults — and because self-reported health status before/after, without a control group, cannot separate the expansion from everything else happening in those years."
+    supports_quote: "A look at reported health status shows promising signs that Medi-Cal expansion to undocumented Californians is positively impacting health."
+    method: descriptive-data
+    note: "Logged because it is the finding most likely to be quoted at me by the pro-coverage side, and I think the methodology is too weak to carry it. The NBER paper makes the same directional case with real identification."
+
+  - source: "U.S. House Budget Committee press release — 'CBO: Medicaid Spending on Illegal Aliens Has Cost Taxpayers over $16.2 Billion Under Open Border Czar Harris'"
+    source_id: null
+    url: "https://budget.house.gov/press-release/cbo-medicaid-spending-on-illegal-aliens-has-cost-taxpayers-over-162-billion-under-open-border-czar-harris"
+    disposition: not-independent
+    finding: "A partisan committee press release characterizing a CBO analysis it commissioned. The $16.2 billion figure is a seven-year federal-plus-state cumulative total for emergency services nationally — not a California figure and not an annual figure — and the release omits the denominator that KFF supplies (under 1% of Medicaid spending)."
+    supports_quote: "CBO estimates that the Biden-Harris Administration’s open border agenda cost federal and state taxpayers more than $16.2 billion to provide Medicaid-funded emergency services to illegal aliens since taking office."
+    method: official-score
+    note: "Rejected as a source but logged because this figure circulates widely in this debate. The underlying CBO letter would be citable; cbo.gov blocks automated access so I could not retrieve it."
+
+  - source: "Cato Institute — 'Illegal Immigrants and Other Non-Citizens Should Not Receive Government Healthcare'"
+    url: "https://www.cato.org/blog/illegal-immigrants-other-non-citizens-should-not-receive-government-healthcare"
+    disposition: unverifiable
+    finding: "Directly on-point right-of-center argument and my first choice for the right slot, but cato.org returned an 84-byte response to automated fetching. I could not read the page, so I will not characterize its contents."
+    note: "UNREACHABLE, not rejected on merit. Worth a human retrieving — Cato is unusual on the right in also publishing work finding noncitizens consume substantially less welfare than natives, so its position here may be more interesting than the title suggests."
+
+  - source: "Public Policy Institute of California — health coverage and care for undocumented immigrants"
+    source_id: ppic
+    url: "https://www.ppic.org/publication/health-conditions-and-health-care-among-californias-undocumented-immigrants/"
+    disposition: unverifiable
+    finding: "PPIC blocks automated access outright — every ppic.org URL tried returned 18-byte responses. This is a significant gap: PPIC is the roster's designated California source and has directly relevant work on undocumented immigrants' health conditions and on the expansion's poverty effects."
+    note: "UNREACHABLE, not rejected on merit. CalMatters took the state slot as a result. A human should retrieve PPIC's work here; it is the most valuable thing missing from this log."
+
+  - source: "Center on Budget and Policy Priorities — States Are Providing Affordable Health Coverage to People Barred From Certain Health Programs Due to Immigration Status"
+    source_id: cbpp
+    url: "https://www.cbpp.org/research/immigration/states-are-providing-affordable-health-coverage-to-people-barred-from-certain"
+    disposition: unverifiable
+    finding: "cbpp.org returned a 777-byte stub to automated fetching. The roster's primary left-of-center source could not be read, so calbudgetcenter carries the left slot instead."
+    note: "UNREACHABLE, not rejected on merit."
+
+  - source: "Steve Hilton for Governor campaign site — CALIFORDABLE policy page"
+    url: "https://stevehiltonforgovernor.com/policy/hilton-launches-califordable-campaign-to-fix-californias-affordability-crisis-town-hall-tour/"
+    disposition: unverifiable
+    finding: "The candidate's own statement of the proposal would be the ideal primary source for his position, but the site returned a 41-byte response to automated fetching. Search snippets referenced a claim of redirecting 'up to $20 billion a year,' roughly double the LAO's ~$10 billion estimate of the program's cost — but I could not load the page to verify that the campaign actually says it, so I am recording it as unverified rather than reporting it."
+    note: "UNREACHABLE. Flagged for human follow-up: if the $20 billion claim is real, the gap against the LAO's $10 billion figure is the single most checkable factual dispute in this area."
+
+  - source: "Townhall — 'Steve Hilton Isn't Even Governor Yet, and He's Already Exposing California Welfare Fraud'"
+    url: "https://townhall.com/tipsheet/dmitri-bolt/2026/02/10/steve-hilton-20-billion-in-free-healthcare-for-illegal-immigrants-n2671008"
+    disposition: advocacy-only
+    finding: "Partisan commentary repeating the campaign's $20 billion figure without an underlying source or methodology. Not examined further."
+    note: "Rejected on independence and sourcing, not on viewpoint — the Manhattan Institute and AEI make the same directional argument with traceable numbers and are cited."
+
+  - source: "factually.co — fact-check on Medicaid cost for undocumented immigrants"
+    url: "https://factually.co/fact-checks/health/medicaid-cost-undocumented-immigrants-2024-ef64a3"
+    disposition: unverifiable
+    finding: "Appeared in search results; unregistered outlet with no identifiable methodology or institutional backing. Not used."
+    note: "Off-roster and not independently establishable as reliable."
+
+adversarial:
+  strongest_missing: "PPIC's body of work on undocumented Californians' health conditions and on the expansion's poverty effects. PPIC is the roster's designated California source, it has directly on-point research, and its estimate that the expansion could move roughly 125,000 noncitizens out of poverty is a mechanism no source I cited covers — Medi-Cal coverage as household budget relief rather than as medical care. I could not cite it because ppic.org blocks automated access entirely; every URL returned an 18-byte response. Runner-up: the actual CBO letter on Emergency Medicaid spending, which is the primary source underneath both the House Budget Committee's $16.2 billion claim and KFF's 'less than 1%' rebuttal — cbo.gov blocks automated access. Also missing: Cato's on-point piece, which the roster classifies as right-leaning but which may well argue against the fiscal-burden framing, and which would have been the most interesting right-of-center source in the log."
+  who_disagrees: "Two groups, from opposite directions. (1) Supporters of ending the coverage would say this summary leans on LAO's projected 1.5 million coverage loss while under-weighting that these people do not become uninsured in the legal sense — they retain restricted-scope Medi-Cal for emergency and pregnancy care, so the real change is loss of routine and preventive care, not loss of all care. They would point at the Manhattan Institute's finding that California's emergency-services billing quadrupled to $6.4 billion in one year as evidence the state was already shifting costs to federal taxpayers, and at AEI's and the LAO's shared observation that California's cost estimates for this program have been wrong by a factor of two. (2) Health researchers would say the opposite — that I gave too much weight to the Health Affairs Scholar study finding weak coverage gains. They would point out that survey-based measures systematically undercount Medicaid enrollment among immigrants, that fear of immigration enforcement suppresses both enrollment and survey response, and that administrative caseload data (1.4 million adults actually enrolled, per CalMatters and LAO) directly contradicts the survey finding of near-zero effect. If the administrative data is right, ending coverage removes real coverage from real people and the survey null is a measurement artifact."
+
+consensus:
+  - "Immigrants without legal status are barred from federally funded Medicaid, CHIP, Medicare, and the ACA marketplaces; any coverage California provides this group is state-funded by construction (KFF, LAO, Urban)."
+  - "The program is expensive in absolute terms and large relative to other Medi-Cal line items: roughly $10 billion a year, covering about 1.4 million adults and 217,000 children at peak (LAO, CalMatters, KFF Health News)."
+  - "California has already enacted a partial version of the policy — enrollment freeze from January 2026, dental cuts from July 2026, $30 monthly premiums from July 2027 — so the election is about whether to go further, not whether to start (LAO, KFF, calbudgetcenter)."
+  - "Ending full-scope coverage does not end all coverage: affected people fall back to restricted-scope Medi-Cal covering emergency and pregnancy-related services, for which federal matching funds are available (LAO, KFF)."
+  - "This population is uninsured at far higher rates than any other and uses less health care than U.S.-born citizens (KFF)."
+  - "Official cost projections for this population are unreliable, and the LAO says so itself — the state published little caseload data until recently, and actual costs came in at roughly double the original estimates (LAO, AEI)."
+
+disagreement:
+  - question: "How many people would actually lose comprehensive coverage, and would that show up as more uninsured people?"
+    nature: empirical
+    positions:
+      - { source_id: lao, position: "Projects the enacted freeze and premiums alone reduce comprehensive coverage participation by about 1.5 million adults — 64 percent of the group — by 2029-30. Ending coverage outright would be faster and larger." }
+      - { source_id: calmatters, position: "Early real-world data is far smaller so far: roughly 86,000 fewer undocumented immigrants covered in the first months of the freeze, because a freeze only blocks new entrants rather than removing existing ones." }
+      - { source_id: null, position: "Health Affairs Scholar (off-roster): survey data found the 2020 young-adult expansion produced no significant coverage gain and the 2022 older-adult expansion only a 1.3 point gain — implying the coverage at stake, as measured in surveys, is smaller than enrollment counts suggest." }
+
+  - question: "Is state-funded coverage for this group a net fiscal drain, or does it avert costs that reappear elsewhere?"
+    nature: modeling-assumption
+    positions:
+      - { source_id: manhattan, position: "A drain, and worse, a disguised one: emergency-services Medicaid billing attributed to California leapt from $1.6 billion to $6.4 billion in a single year, which they read as California shifting a state-only obligation onto federal taxpayers." }
+      - { source_id: kff, position: "The averted-cost side: Emergency Medicaid was 0.4% of national Medicaid spending in FY2023, and without it the costs shift to hospitals legally obligated to treat emergencies or fully onto states — the spending does not vanish, it relocates." }
+      - { source_id: aei, position: "Whatever the theoretical offset, California's realized costs have systematically exceeded its own forecasts, and the state faces a Medi-Cal program estimated at $194.5 billion in 2025-26." }
+    note: "The disagreement is largely about the counterfactual, which no cited source measures directly: what share of the ~$10 billion returns as uncompensated emergency care, county indigent care, and federal emergency Medicaid. I found no source that scores this, and that is a real gap in the evidence base rather than an oversight."
+
+  - question: "Does covering this population actually improve health, or mainly shift who pays?"
+    nature: empirical
+    positions:
+      - { source_id: nber, position: "Causal evidence from California's own prenatal expansion: uninsurance fell 15 points, prenatal care rose, birth outcomes improved, and the children showed better long-run educational and public-assistance outcomes — with cost-effectiveness the authors judge better than comparable interventions." }
+      - { source_id: null, position: "Health Affairs Scholar (off-roster): take-up among adults was weak enough that measured coverage barely moved, which would bound how much health benefit the adult expansion could plausibly deliver." }
+      - { source_id: calbudgetcenter, position: "Reports improved self-reported health status after the expansion — though its own footnote limits the analysis to the child expansion, and it has no control group." }
+
+values_fork:
+  question: "Should California taxpayers fund routine and preventive health care for residents who are in the country illegally?"
+  why: "Every empirical question here could be settled tomorrow — the exact cost, the exact number who lose coverage, the exact share that returns as emergency spending — and people would still disagree, because the dispute is about who counts as a member of the community that the state's safety net is for. That is a question about membership and obligation, not about magnitudes. Notice that the strongest evidence on each side does not even contradict the other: it can be simultaneously true that the program costs roughly $10 billion, that it produces real health gains, and that it extends benefits to people who entered unlawfully. Which of those facts is decisive is a value judgment."
+  sides:
+    - label: "Residency and need should determine access, not immigration status"
+      case: "These are long-term residents who work, pay taxes, and get sick; excluding them from routine care does not make them disappear, it pushes them into emergency rooms where care is legally mandatory, more expensive, and arrives too late. California's uninsured rate hit a record low of 5.9% partly because of this expansion, and the best causal evidence — California's own prenatal expansion — shows coverage for this exact population improved health and paid dividends into the next generation, whose members are U.S. citizens."
+      who: "California Budget & Policy Center (center-left); NBER research by Miller & Wherry (academic); Becerra, who argues it would be 'foolish' to push this group into emergency rooms on the taxpayer's dime"
+    - label: "A state cannot underwrite unlimited obligations to people it did not admit"
+      case: "California budgeted for one number and spent double it, the program consumes roughly $10 billion a year of state-only money while the state runs deficits and cuts elsewhere, and a state that offers benefits no neighboring state offers invites costs it cannot control or forecast. Federal law already deliberately excludes this group; a state that funds around that exclusion is substituting its own judgment for national immigration policy, and asking taxpayers who are struggling with their own premiums to pay for it."
+      who: "Manhattan Institute (center-right); AEI (center-right); Hilton, who frames it as taking money from taxpayers 'who can barely afford their healthcare'"
+
+verification:
+  method: "Every supports_quote in this log was checked programmatically against the live page: fetched with curl, HTML stripped, whitespace normalized, then exact substring match. 23 of 23 quotes matched exactly."
+  date_verified: 2026-08-17
+  caveats:
+    - "Several LAO quotes contain non-breaking hyphens (U+2011) in 'Medi‑Cal', 'full‑scope', and year ranges like '2029‑30'. They are reproduced as they appear on the page. A checker that normalizes to ASCII hyphens will need to normalize the page text too, not just the quote."
+    - "Quotes from AEI, CalMatters, and the House Budget Committee contain typographic apostrophes (U+2019), reproduced as printed."
+    - "Four sources could not be fetched at all and are logged as unverifiable with byte counts: ppic.org (18 bytes), cato.org (84 bytes), cbpp.org (777 bytes), stevehiltonforgovernor.com (41 bytes). These are access failures, not judgments about the sources."
