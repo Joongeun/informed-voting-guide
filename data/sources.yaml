@@ -309,6 +309,193 @@ sources:
     tier: 2
     covers: [baseline-all]
 
+  # ================================================================ CALIFORNIA
+  # State-level sources. A national think tank cannot tell a California voter what
+  # the Legislature did with a bill or what the state's own analyst scored it at.
+  # Fetchability probed 2026-08-17: all `auto`.
+
+  - id: lao
+    name: California Legislative Analyst's Office
+    domains: [lao.ca.gov]
+    class: official
+    lean: none-by-mandate
+    lean_basis: >-
+      Nonpartisan by statute since 1941; serves both parties in the Legislature and
+      is the state's official fiscal analyst. The California equivalent of CBO, and
+      the single most authoritative source for what a state policy would cost.
+    tier: 1
+    covers: [ca-fiscal, ca-legislation, ca-program-analysis]
+
+  - id: ppic
+    name: Public Policy Institute of California
+    domains: [ppic.org]
+    class: academic
+    lean: center
+    lean_basis: >-
+      Independent, publishes full survey methodology and crosstabs, cited across the
+      spectrum. The standard source for California-specific public opinion — which is
+      a fact about the electorate, not a policy endorsement.
+    tier: 1
+    covers: [ca-polling, ca-policy-research, ca-demographics]
+
+  - id: ca_dof
+    name: California Department of Finance
+    domains: [dof.ca.gov]
+    class: official
+    lean: none-by-mandate
+    lean_basis: Executive-branch agency producing the official state population, revenue and budget projections.
+    tier: 1
+    covers: [ca-budget, ca-demographics]
+
+  - id: ca_hcd
+    name: California Dept. of Housing and Community Development
+    domains: [hcd.ca.gov]
+    class: official
+    lean: none-by-mandate
+    lean_basis: >-
+      State agency; administers RHNA housing targets and publishes the official
+      production and permitting data. Note it also implements the sitting
+      administration's policy, so treat its data as authoritative and its framing as not.
+    tier: 1
+    covers: [ca-housing-data]
+
+  - id: calmatters
+    name: CalMatters
+    domains: [calmatters.org]
+    class: factcheck
+    lean: center
+    lean_basis: >-
+      Nonprofit statehouse newsroom, no editorial board endorsements. Used here to
+      source what a candidate actually SAID — reporting is the citable record of a
+      claim. Not used as evidence about a policy's effects.
+    tier: 2
+    covers: [ca-candidate-positions, ca-legislation]
+
+  - id: calbudgetcenter
+    name: California Budget & Policy Center
+    domains: [calbudgetcenter.org]
+    class: advocacy_research
+    lean: left
+    lean_basis: Explicitly progressive; strong technical work on California budget and safety-net mechanics.
+    tier: 3
+    covers: [ca-budget, ca-safety-net, ca-tax]
+
+  # ================================================================ AREA GAP-FILLERS
+  # Phase 0's roster was economics-heavy and left several areas with no credible
+  # source on either side. A missing area is worse than an unbalanced one: it means
+  # the coverage check cannot even fail.
+
+  - id: rff
+    name: Resources for the Future
+    domains: [rff.org]
+    class: academic
+    lean: center
+    lean_basis: The standard nonpartisan energy and environmental economics shop; publishes models openly.
+    tier: 1
+    covers: [environment, energy, climate-policy]
+
+  - id: rand
+    name: RAND Corporation
+    domains: [rand.org]
+    class: academic
+    lean: center
+    lean_basis: Nonprofit research institution with a long bipartisan contracting history; peer-reviewed internally.
+    tier: 1
+    covers: [health, education, public-safety, defense]
+
+  - id: pew
+    name: Pew Research Center
+    domains: [pewresearch.org]
+    class: data_aggregator
+    lean: none-by-mandate
+    lean_basis: Takes no policy positions by charter; publishes full methodology. Public opinion and demographics only.
+    tier: 1
+    covers: [public-opinion, demographics]
+
+  - id: mpi
+    name: Migration Policy Institute
+    domains: [migrationpolicy.org]
+    class: advocacy_research
+    lean: center
+    lean_basis: >-
+      Widely cited by both parties for immigration data and legal analysis;
+      more descriptive than prescriptive. Fills an area with no prior source.
+    tier: 2
+    covers: [immigration]
+
+  - id: ccj
+    name: Council on Criminal Justice
+    domains: [counciloncj.org]
+    class: academic
+    lean: center
+    lean_basis: >-
+      Deliberately bipartisan membership spanning prosecutors, defenders and
+      researchers; publishes trend data with stated methodology.
+    tier: 1
+    covers: [public-safety, criminal-justice]
+
+  - id: vera
+    name: Vera Institute of Justice
+    domains: [vera.org]
+    class: advocacy_research
+    lean: center-left
+    lean_basis: Reform-oriented; strong primary data collection on incarceration and jail populations.
+    tier: 2
+    covers: [criminal-justice, public-safety]
+
+  - id: hoover
+    name: Hoover Institution (Stanford)
+    domains: [hoover.org]
+    class: advocacy_research
+    lean: right
+    lean_basis: >-
+      University-housed, explicitly market- and liberty-oriented. Registered partly
+      to widen the pool of right-of-center sources a machine can actually verify —
+      Cato, Heritage and Mercatus all bot-block, and letting fetchability decide
+      which side gets cited is itself a bias.
+    tier: 2
+    covers: [economic-policy, education, ca-policy, regulation]
+
+  - id: jchs
+    name: Harvard Joint Center for Housing Studies
+    domains: [jchs.harvard.edu]
+    class: academic
+    lean: center
+    lean_basis: University-housed; its annual State of the Nation's Housing is the standard reference on housing cost burden.
+    tier: 1
+    covers: [housing, housing-baseline]
+
+  - id: edworkingpapers
+    name: Annenberg EdWorkingPapers (Brown University)
+    domains: [edworkingpapers.com]
+    class: academic
+    lean: center
+    lean_basis: University-hosted preprint series for education research — flag preprint status when citing.
+    tier: 2
+    covers: [education]
+
+  - id: aea
+    name: American Economic Association journals
+    domains: [aeaweb.org]
+    class: academic
+    lean: center
+    lean_basis: >-
+      Peer-reviewed economics journals. The only genuinely peer-reviewed layer in the
+      roster — prefer the AER version of a paper over its NBER working-paper preprint.
+    tier: 1
+    covers: [economic-research, peer-reviewed]
+
+  - id: epi
+    name: Economic Policy Institute
+    domains: [epi.org]
+    class: advocacy_research
+    lean: left
+    lean_basis: >-
+      Explicitly pro-labor, partly union-funded; strong primary wage and labor-market
+      data. Bot-blocks automated clients, so citations require manual attestation.
+    tier: 3
+    covers: [labor, wages, inequality]
+
 # ---------------------------------------------------------------------------------------
 # Domains explicitly NOT citable as evidence. Candidate claims are quoted from campaign
 # sites, but a campaign site is never evidence *about* a policy's effects.
