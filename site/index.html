@@ -1,0 +1,659 @@
+<title>Governor 2026, Checked</title>
+<style>
+/* ============================================================
+   TOKENS
+   Ground is a cool ballot-paper grey, not the warm cream that
+   every generated page reaches for. Teal carries structure and
+   interaction; amber is reserved, everywhere, for one meaning:
+   "this part is yours to decide." No red and no blue appear as
+   semantic color anywhere on this page, because both read as
+   party colors and would make a neutral guide look partisan.
+   ============================================================ */
+:root {
+  color-scheme: light;
+  --paper:    #f4f6f7;
+  --surface:  #ffffff;
+  --sunk:     #eceff1;
+  --ink:      #14181b;
+  --ink-2:    #454c52;
+  --muted:    #737b82;
+  --line:     #dde2e5;
+  --line-2:   #c2cace;
+  --accent:   #0b6157;
+  --accent-b: #e2efed;
+  --signal:   #8a5d00;
+  --signal-b: #f7eeda;
+  --focus:    #0b6157;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper:    #0e1113;
+    --surface:  #171b1e;
+    --sunk:     #1f2427;
+    --ink:      #eef1f2;
+    --ink-2:    #b4bcc1;
+    --muted:    #838c92;
+    --line:     #272d31;
+    --line-2:   #394247;
+    --accent:   #52b8ab;
+    --accent-b: #0d2f2b;
+    --signal:   #d8a441;
+    --signal-b: #2e2410;
+    --focus:    #52b8ab;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper:    #0e1113;
+  --surface:  #171b1e;
+  --sunk:     #1f2427;
+  --ink:      #eef1f2;
+  --ink-2:    #b4bcc1;
+  --muted:    #838c92;
+  --line:     #272d31;
+  --line-2:   #394247;
+  --accent:   #52b8ab;
+  --accent-b: #0d2f2b;
+  --signal:   #d8a441;
+  --signal-b: #2e2410;
+  --focus:    #52b8ab;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px; line-height: 1.55;
+}
+.wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.1rem 5rem; }
+h1, h2, h3 { line-height: 1.22; text-wrap: balance; font-weight: 660; }
+.serif { font-family: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+/* The panel is focused programmatically on tab change so screen readers land in
+   the new content. It is not a control, so it should not draw a focus ring
+   around the entire page. The tabs themselves keep theirs. */
+#view:focus, #view:focus-visible { outline: none; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* ---------- top bar ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--paper); border-bottom: 1px solid var(--line);
+}
+.bar-in { max-width: 44rem; margin: 0 auto; padding: .6rem 1.1rem .05rem; }
+.brandrow { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
+.brand { font-size: .95rem; font-weight: 700; letter-spacing: -.005em; }
+.brand span { font-weight: 400; color: var(--muted); font-size: .78rem; }
+.tabs { display: flex; gap: .15rem; margin-top: .5rem; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none; background: none; border: 0; border-bottom: 2px solid transparent;
+  padding: .45rem .55rem .5rem; font: inherit; font-size: .86rem; font-weight: 560;
+  color: var(--muted); cursor: pointer; white-space: nowrap;
+}
+.tab:hover { color: var(--ink-2); }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* ---------- generic ---------- */
+.kick { font-size: .7rem; font-weight: 680; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+.small { font-size: .875rem; color: var(--ink-2); }
+.tiny  { font-size: .78rem; color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.pad { padding: .95rem 1.05rem; }
+.stack { display: flex; flex-direction: column; }
+hr.rule { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+
+/* ---------- view intro ---------- */
+.intro { padding: 1.7rem 0 .3rem; }
+.intro h2 { font-size: 1.55rem; letter-spacing: -.015em; }
+.intro .lede { margin-top: .55rem; font-size: 1.02rem; color: var(--ink-2); }
+.finding {
+  margin-top: 1rem; border-left: 3px solid var(--accent);
+  background: var(--surface); border-radius: 0 9px 9px 0;
+  padding: .85rem 1rem; font-size: .93rem;
+}
+.finding b { font-weight: 660; }
+
+/* ---------- jump list ---------- */
+.jump { margin-top: 1.4rem; }
+.jump ol { list-style: none; display: grid; gap: 0; margin-top: .5rem;
+           border-top: 1px solid var(--line); }
+.jump li { border-bottom: 1px solid var(--line); }
+.jump a {
+  display: grid; grid-template-columns: 1fr auto; gap: .5rem .8rem; align-items: baseline;
+  padding: .5rem .1rem; color: inherit; text-decoration: none;
+}
+.jump a:hover { background: var(--sunk); }
+.jump .jname { font-size: .93rem; font-weight: 560; }
+.jump .jmeta { font-size: .76rem; color: var(--muted); text-align: right; white-space: nowrap; }
+
+/* ---------- area block ---------- */
+.area { margin-top: 2.1rem; scroll-margin-top: 5.5rem; }
+.area-head { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.area h3 { font-size: 1.2rem; letter-spacing: -.01em; }
+.area .stake { margin-top: .3rem; font-size: .93rem; color: var(--ink-2); }
+
+/* ---------- badges ---------- */
+.badge {
+  display: inline-flex; align-items: center; gap: .35rem;
+  font-size: .72rem; font-weight: 660; letter-spacing: .02em;
+  border: 1px solid var(--line-2); border-radius: 999px; padding: .12rem .55rem;
+  color: var(--ink-2); background: var(--surface); white-space: nowrap;
+}
+.badge.on-signal { color: var(--signal); border-color: var(--signal); background: var(--signal-b); }
+.badge.on-accent { color: var(--accent); border-color: var(--accent); background: var(--accent-b); }
+.badge.dash { border-style: dashed; color: var(--muted); background: transparent; }
+
+/* power meter: 3 blocks, filled = how much the office can do alone */
+.pow { display: inline-flex; gap: 2px; vertical-align: middle; }
+.pow i { display: block; width: .72rem; height: .42rem; border-radius: 1px; background: var(--line-2); }
+.pow i.on { background: var(--accent); }
+
+/* ---------- positions ---------- */
+.pos { display: grid; gap: .55rem; margin-top: .85rem; }
+@media (min-width: 40rem) { .pos { grid-template-columns: 1fr 1fr; } }
+.pcard { padding: .75rem .85rem; }
+.pname { display: flex; align-items: baseline; gap: .4rem; font-size: .9rem; font-weight: 660; }
+.party { font-size: .68rem; font-weight: 700; color: var(--ink-2); border: 1px solid var(--line-2); border-radius: 3px; padding: 0 .25rem; }
+.pcard p { margin-top: .35rem; font-size: .875rem; color: var(--ink-2); }
+.pcard .src { margin-top: .4rem; font-size: .73rem; color: var(--muted); }
+.pcard.none { border-style: dashed; background: transparent; }
+
+/* ---------- detail rows ---------- */
+.rows { margin-top: .85rem; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 7.2rem 1fr; gap: .8rem;
+       padding: .6rem 0; border-bottom: 1px solid var(--line); font-size: .885rem; }
+.row .lbl { font-size: .75rem; font-weight: 660; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); padding-top: .12rem; }
+.row .val { color: var(--ink-2); }
+@media (max-width: 30rem) { .row { grid-template-columns: 1fr; gap: .1rem; } }
+
+/* ---------- evidence ---------- */
+.agree { margin-top: .8rem; display: grid; gap: .4rem; }
+.agree li { list-style: none; display: grid; grid-template-columns: auto 1fr; gap: .55rem;
+            font-size: .885rem; color: var(--ink-2); }
+.agree .tick { color: var(--accent); font-weight: 700; }
+.dispute { margin-top: .8rem; padding: .8rem .9rem; }
+.dispute .q { font-size: .95rem; font-weight: 620; }
+.dispute .who { display: grid; gap: .45rem; margin-top: .55rem; }
+.dispute .who div { font-size: .855rem; color: var(--ink-2); }
+.dispute .who b { color: var(--ink); font-weight: 620; }
+.gap {
+  margin-top: .8rem; border: 1px dashed var(--line-2); border-radius: 9px;
+  padding: .75rem .9rem; font-size: .875rem; color: var(--ink-2); background: transparent;
+}
+.gap .glab { font-size: .72rem; font-weight: 680; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: .2rem; }
+
+/* ---------- values fork ---------- */
+.fork { margin-top: .9rem; padding: 1rem 1.05rem; border-color: var(--line-2); }
+.fork .fq { font-size: 1.14rem; font-weight: 500; margin-top: .55rem; }
+.fork .fwhy { margin-top: .45rem; font-size: .885rem; color: var(--ink-2); }
+.sides { display: grid; gap: .55rem; margin-top: .85rem; }
+@media (min-width: 40rem) { .sides { grid-template-columns: 1fr 1fr; } }
+.side { border: 1px solid var(--line); border-radius: 8px; padding: .7rem .8rem; background: var(--paper); }
+.side h4 { font-size: .875rem; font-weight: 640; }
+.side p { margin-top: .3rem; font-size: .845rem; color: var(--ink-2); }
+.side .attr { margin-top: .45rem; font-size: .73rem; color: var(--muted); }
+
+/* ---------- glossary term ---------- */
+.term {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0;
+  border-bottom: 1px dashed var(--line-2); cursor: help;
+  text-underline-offset: 2px;
+}
+.term:hover { border-bottom-color: var(--accent); color: var(--accent); }
+.term[aria-expanded="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+#pop {
+  position: fixed; z-index: 60; max-width: 17rem;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line-2); border-radius: 9px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.16);
+  padding: .65rem .75rem; font-size: .82rem; line-height: 1.45;
+  opacity: 0; visibility: hidden; transition: opacity .12s ease;
+}
+#pop.show { opacity: 1; visibility: visible; }
+#pop .pt { font-weight: 700; font-size: .78rem; letter-spacing: .02em; margin-bottom: .15rem; }
+
+footer.foot { margin-top: 3rem; padding-top: 1.1rem; border-top: 1px solid var(--line); font-size: .78rem; color: var(--muted); }
+footer.foot p + p { margin-top: .5rem; }
+</style>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="brandrow">
+      <div class="brand">Governor 2026, Checked <span>· prototype</span></div>
+      <div class="tiny">California · Nov 3, 2026</div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Views">
+      <button class="tab" role="tab" id="tab-power"    aria-controls="view" aria-selected="true">Can they do it?</button>
+      <button class="tab" role="tab" id="tab-evidence" aria-controls="view" aria-selected="false">What's the evidence?</button>
+      <button class="tab" role="tab" id="tab-yours"    aria-controls="view" aria-selected="false">Your call</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="view" role="tabpanel" tabindex="-1"></div>
+
+  <footer class="foot">
+    <p><b>Where this comes from.</b> Both candidates' positions are taken from CalMatters' 2026 voter guide and its election reporting. Research findings name the group that produced them and its leaning, so you can weigh it yourself.</p>
+    <p><b>What we don't know, we say.</b> Nothing here is invented to fill a blank. If we haven't researched something, the page says so instead of guessing, and a blank space next to a candidate's name never means they oppose something.</p>
+    <p><b>How much power the governor has</b> is our reading of how California government works, not a legal opinion, and we haven't attached a legal citation to each one yet.</p>
+    <p>This is a design prototype. It doesn't support any candidate or any policy.</p>
+  </footer>
+</div>
+
+<div id="pop" role="tooltip"><div class="pt"></div><div class="pd"></div></div>
+
+<script>
+(function () {
+"use strict";
+
+/* ============================================================
+   GLOSSARY — every term a first-time voter shouldn't be expected
+   to know. One sentence each, no jargon inside the definition.
+   ============================================================ */
+var G = {
+  "the Legislature": "California's law-making body: the 80-member Assembly and the 40-member Senate, who both have to pass a bill before it can become law.",
+  "veto": "The governor's power to reject a bill the Legislature has passed, which stops it becoming law unless two-thirds of both chambers vote to override.",
+  "ballot measure": "A proposed law put directly to voters, which becomes law if a majority votes yes — no legislature involved.",
+  "rent cap": "A limit on how much a landlord can raise the rent each year on someone already living there. It doesn't lower rents; it slows how fast they rise.",
+  "AB 1482": "California's 2019 Tenant Protection Act, which caps yearly rent increases for many older buildings and limits when tenants can be evicted.",
+  "zoning": "Local rules deciding what can be built where — most notably whether a neighborhood may have apartments or only single-family houses.",
+  "CEQA": "The California Environmental Quality Act, a 1970 law requiring governments to study a project's environmental effects before approving it. Anyone can sue if they think the study was inadequate.",
+  "cost-burdened": "Spending more than 30% of your income on housing, the standard the federal government uses to say housing is unaffordable for you.",
+  "Housing First": "Giving homeless people permanent housing straight away, without requiring them to be sober or in treatment first.",
+  "low-barrier shelter": "A shelter that takes people in whether or not they are sober or in treatment.",
+  "sober housing": "Housing you can only stay in if you stay off drugs and alcohol.",
+  "encampment": "A place where homeless people are living outside, usually in tents.",
+  "Medi-Cal": "California's health coverage for people on low incomes, paid for jointly by the state and the federal government.",
+  "single-payer": "A system where one public fund pays all medical bills, replacing private health insurance.",
+  "federal waiver": "Permission from the federal government to run a jointly funded program differently from the standard national rules.",
+  "sanctuary law": "California's SB 54, which limits how far state and local police may help federal immigration agents.",
+  "Proposition 36": "A 2024 measure California voters passed that raised penalties for some theft and drug crimes and added court-ordered treatment as an alternative to jail.",
+  "early release": "Letting a prisoner out before their full sentence is served, usually for good behavior or completed programs.",
+  "CDCR": "The California Department of Corrections and Rehabilitation — the state prison agency, which reports to the governor.",
+  "CARB": "The California Air Resources Board, the state's clean-air agency. Its members are appointed by the governor, and it writes many of California's climate rules without a vote in the Legislature.",
+  "regulation": "A rule written by a government agency rather than passed as a law by elected legislators. It usually takes a governor far less effort to change.",
+  "greenhouse gas": "Gases such as carbon dioxide that trap heat in the atmosphere and drive climate change.",
+  "flat tax": "A system where everyone pays the same percentage of income, instead of higher earners paying a higher rate.",
+  "progressive income tax": "A system where people who earn more pay a higher percentage of their income in tax.",
+  "two-thirds vote": "A requirement that two out of every three legislators vote yes. California needs it to raise taxes, which makes tax increases much harder than ordinary laws.",
+  "charter school": "A publicly funded school run independently of the local school district, under its own agreement with the state.",
+  "phonics": "Teaching reading by sounding out letters, rather than by recognizing whole words from context.",
+  "Legislative Analyst's Office": "California's own nonpartisan number-crunchers, who price out proposed laws for legislators of both parties. The state's equivalent of a referee.",
+  "state budget": "The yearly plan for state spending. The governor writes the first draft, but the Legislature has to pass it.",
+  "executive order": "An instruction a governor can issue on their own to the agencies they run, without asking the Legislature.",
+  "emergency declaration": "A formal announcement of a crisis that lets a governor set aside certain normal rules and move money faster.",
+  "state of emergency": "A formal announcement of a crisis that lets a governor set aside certain normal rules and move money faster.",
+  "price gouging": "Raising prices sharply on essential goods during an emergency.",
+  "randomized trial": "A study that assigns people to a program or a comparison group by chance, which is the strongest way to show a program itself caused a result.",
+  "natural experiment": "A study using a real-world change that affected one group and not another, letting researchers compare the two as though it were a designed trial.",
+  "meta-analysis": "A study that pools the results of many earlier studies to see what they show together.",
+  "case study": "A close look at one place or one program, useful for detail but weaker evidence that the same thing would happen elsewhere."
+};
+
+/* Marks up [[term]] or [[term|shown words]] into clickable definitions. */
+function T(s) {
+  if (!s) return "";
+  return String(s).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, function (_, key, shown) {
+    var k = key.trim();
+    if (!G[k]) return shown || k;
+    return '<button type="button" class="term" data-k="' + k.replace(/"/g, "&quot;") +
+           '" aria-expanded="false">' + (shown || k) + "</button>";
+  });
+}
+
+/* ============================================================
+   SOURCES
+   ============================================================ */
+var CAL = "CalMatters 2026 voter guide";
+
+/* ============================================================
+   THE CORPUS
+   power: 0 = the governor cannot do this alone at all
+          1 = some of it, mostly through the budget or an agency
+          2 = most of it, through agencies the governor runs
+   ============================================================ */
+var AREAS = [
+{
+  id: "housing", name: "Housing and rent",
+  stake: "Half of California renters are [[cost-burdened]], and and both candidates say they'd bring costs down. They disagree completely about how.",
+  power: 0, powerLine: "Almost nothing here is the governor's to decide alone.",
+  needs: "Rent caps, [[zoning]] changes and [[CEQA]] changes are all laws. They have to pass [[the Legislature]] first. The governor's own power is to sign or [[veto|veto]] what lands on the desk, and to push hard in public.",
+  routes: "A [[ballot measure]] is the other route, and there the governor has no formal role at all — only an endorsement.",
+  becerra: { status: "sourced", text: "Backs [[rent cap|rent caps]], including keeping and enforcing [[AB 1482]]. Would declare a [[state of emergency]] to fund 40,000 already-approved affordable homes, push cities to allow apartments and duplexes, and stop corporate investors buying up houses." },
+  hilton:  { status: "sourced", text: "Wants to “bring back the starter home” by cutting fees and building rules, stop [[CEQA]] lawsuits being used to block construction, and open more land for suburban houses." },
+  nonOverlap: "These two are not arguing with each other. Becerra's main housing idea is about protecting people who already rent; Hilton's is about making it easier to build. Neither has said much about the other's idea.",
+  agreed: [
+    "Tenants who stay put in a capped home do better — they pay less than they otherwise would, and are far less likely to be forced out.",
+    "A rent cap does not create housing. Building more is a separate question.",
+    "How the law is written matters more than the number in it. Whether new buildings are exempt, and whether landlords can turn apartments into condos, changes the result more than the percentage does."
+  ],
+  disputes: [
+    { q: "Do rent caps shrink the number of rentals?", nature: "evidence",
+      shape: "Researchers disagree, and they don't split along political lines — which suggests this is a genuine open question rather than a political reflex.",
+      who: [
+        { s: "A Stanford study of San Francisco", lean: "academic, [[natural experiment]]", p: "Yes. Landlords covered by the rule cut the rental housing they offered by 15%, and rents across the city rose about 5% as a result. The same study found covered tenants were about 20% more likely to stay in their homes." },
+        { s: "Urban Institute", lean: "center-left", p: "Not necessarily. The claim that rent caps stop new building has little evidence behind it, because most laws exempt new buildings. The losses come from apartments being converted to condos, which a law can restrict." },
+        { s: "Manhattan Institute", lean: "right", p: "Yes, and the cost falls on people who rent later. In New York, rents on uncapped apartments ran 22–25% higher than they otherwise would have." }
+      ]},
+    { q: "Would cutting back CEQA get more homes built?", nature: "evidence",
+      shape: "Genuinely contested, and the research is thinner than the argument is loud.",
+      who: [
+        { s: "Several commissioned reviews", lean: "environmental groups", p: "No. Lawsuits under the law have stayed rare for twenty years, and cost, financing and local planning rules hold up far more projects than [[CEQA]] does." },
+        { s: "Reason Foundation", lean: "libertarian", p: "Small carve-outs haven't been enough; the law still adds delay and risk that stops projects before they start." },
+        { s: "What actually happened", lean: "fact, not opinion", p: "In 2025 the Legislature exempted most urban infill housing from [[CEQA]] anyway. Whether that produces more homes is now something we can measure rather than argue about." }
+      ]}
+  ],
+  fork: { q: "When rents are capped, people already renting gain and people renting later pay more. Is that trade worth making?",
+    why: "Every group cited above accepts that this trade exists. What none of them can settle is whether it's the right one, because that isn't a question about evidence.",
+    sides: [
+      { h: "Yes — staying put is worth protecting", p: "Being forced to move damages health, schooling and community ties. Protecting people where they already live is a fair thing for a government to do, even if someone else pays for it.", a: "Argued by the Urban Institute, a center-left research group." },
+      { h: "No — it favors whoever got there first", p: "It puts people who already hold a lease ahead of newcomers and the young, who had no say. That's a real cost, and the way the policy is usually described hides it.", a: "Argued by the Manhattan Institute, a right-leaning research group." }
+    ]}
+},
+{
+  id: "homelessness", name: "Homelessness",
+  stake: "Both want fewer people living on the street. They disagree on whether help should come with conditions attached.",
+  power: 1, powerLine: "Partly. More than housing, less than climate.",
+  needs: "The money runs through the [[state budget]], which the governor drafts but [[the Legislature]] must pass. A governor can also attach conditions to state money and direct state agencies.",
+  routes: "But most clearing of [[encampment|encampments]] is done by cities and counties, and a governor cannot simply order local police what to do.",
+  becerra: { status: "sourced", text: "Would set up a permanent state funding stream for rent help and services to stop people becoming homeless in the first place, and publish a dashboard tracking every unit the state pays for. Says people shouldn't be able to refuse shelter and stay on the street — but stopped short of saying they should be arrested." },
+  hilton:  { status: "sourced", text: "Says camping on the street is “categorically illegal” and police should clear every [[encampment]]. Would put state money into [[sober housing]] rather than [[low-barrier shelter|shelters that take people whether or not they're sober]], and overhaul how the state spends on homelessness." },
+  agreed: [
+    "Nobody disputes that permanent housing plus support services keeps far more people housed than short-term shelter does.",
+    "Both candidates accept the state should be spending money on this. The argument is about what the money buys and what's required in return."
+  ],
+  disputes: [
+    { q: "Should housing come first, or sobriety?", nature: "evidence",
+      shape: "This one is unusually lopsided. The research strongly favors housing first; the disagreement is mostly about what else you value.",
+      who: [
+        { s: "Reviews of many trials", lean: "[[meta-analysis]] of 26 studies", p: "Giving people housing without requiring sobriety first keeps them housed. Roughly 65–80% are still housed two years later, against 23–39% in programs that require treatment first." },
+        { s: "A study of US veterans", lean: "academic", p: "Enrolling in [[Housing First]] cut deaths over three years by about 4.6 percentage points compared with no program. Treatment-first showed no lasting health effect." },
+        { s: "Critics of the approach", lean: "right-leaning", p: "Argue that housing without any requirement to get treatment leaves addiction untreated, and that public money shouldn't fund that." }
+      ]}
+  ],
+  fork: { q: "Should a place to sleep depend on getting sober first?",
+    why: "The evidence is fairly clear about which approach keeps more people off the street. It cannot tell you whether keeping people housed is the only thing that should count.",
+    sides: [
+      { h: "No — housing is the starting point", p: "People engage with treatment more once they have a door that locks and an address. Making sobriety the price of entry means the people in the worst shape get help last.", a: "The position most of the research supports." },
+      { h: "Yes — help should ask something in return", p: "Public money paying for housing while addiction goes untreated helps nobody in the long run, and taxpayers can reasonably expect something in return.", a: "A judgement about obligation, not an empirical claim." }
+    ]}
+},
+{
+  id: "healthcare", name: "Health care",
+  stake: "Who the state covers, and what it costs.",
+  power: 0, powerLine: "Very little alone.",
+  needs: "Who qualifies for [[Medi-Cal]] is set in law, so changing it means passing a bill. Big changes often also need a [[federal waiver]] from Washington.",
+  becerra: { status: "sourced", text: "Has moved away from backing [[single-payer]] towards widening coverage. Wants to cut what insurers spend on administration, expand remote appointments and recruit more health workers. Ran the federal health department from 2021 to 2025." },
+  hilton:  { status: "sourced", text: "Would end full [[Medi-Cal]] cover for immigrants without legal status and redirect the money to working Californians. Wants more competition between insurers and to stop hospital groups merging into local monopolies." },
+  gapQ: "We haven't yet gathered research on what ending coverage for immigrants without legal status would do to costs, emergency room use, or public health. That question has been studied and we simply haven't done it yet."
+},
+{
+  id: "immigration", name: "Immigration",
+  stake: "How far California police cooperate with federal immigration agents.",
+  power: 0, powerLine: "Effectively none alone.",
+  needs: "The [[sanctuary law]] is a statute. Repealing it means getting a repeal bill through [[the Legislature]], where the governor's only formal move is to sign it.",
+  becerra: { status: "sourced", text: "Would defend the [[sanctuary law]] and resist federal attempts to weaken protections. Sued the first Trump administration more than 120 times as state attorney general, including over that law." },
+  hilton:  { status: "sourced", text: "Wants to overturn the [[sanctuary law]] so local police can work with federal immigration agents. Endorsed by President Trump." },
+  gapQ: "We haven't gathered research on what sanctuary policies do to crime rates or to how much victims report. Studies exist on both sides and this needs doing properly before we summarize it."
+},
+{
+  id: "crime", name: "Crime and prisons",
+  stake: "How many people are locked up, for how long, and what happens inside.",
+  power: 2, powerLine: "Quite a lot — prisons are run by an agency the governor controls.",
+  needs: "The prison system, [[CDCR]], reports to the governor, so decisions about opening and closing prisons and about programs inside them are largely executive. Paying for it still runs through the [[state budget]].",
+  routes: "Sentence lengths are a different matter. Those are set by law or by [[ballot measure]], and the governor cannot change them alone.",
+  becerra: { status: "sourced", text: "Broke with his party to vote for [[Proposition 36]], and says he'd fund it fully and make sure courts can order drug treatment instead of jail. Has not backed longer sentences generally, saying judges should decide." },
+  hilton:  { status: "sourced", text: "Would reopen closed prisons, cut back [[early release]] for good behavior while expanding rehabilitation programs, loosen the rules limiting when police can stop people, and widen gun rights." },
+  gapQ: "We haven't gathered research on whether reopening prisons or scaling back early release changes crime rates. This is one of the most studied questions in criminal justice and deserves a proper summary rather than a quick one."
+},
+{
+  id: "climate", name: "Climate and energy",
+  stake: "Whether California keeps its climate rules, and what they do to energy bills.",
+  power: 2, powerLine: "More than in any other area on this page.",
+  needs: "Many of California's climate rules — including the 2035 date for ending new gas car sales — are [[regulation|regulations]] written by [[CARB]], not laws passed by legislators. The governor appoints that board.",
+  routes: "That makes this the one place where who wins the governorship changes policy fastest, without needing a single vote in [[the Legislature]].",
+  becerra: { status: "sourced", text: "Supports the clean energy shift but is “open to revising” the targets if they push fuel and energy prices too high, specifically naming the 2035 gas car deadline. Would declare an emergency to freeze utility and insurance rates." },
+  hilton:  { status: "sourced", text: "Would roll back the climate rules, end requirements that utilities and businesses buy solar and wind power, allow more natural gas production, and start a voluntary tree-planting and forest restoration program instead." },
+  gapQ: "We haven't yet gathered research on how much California's climate rules actually add to energy and fuel prices. Both candidates assert a number here and we're not willing to repeat either without checking it."
+},
+{
+  id: "taxes", name: "Taxes and the cost of living",
+  stake: "Who pays, and how much.",
+  power: 0, powerLine: "The least power of any area here.",
+  needs: "Tax rates are set in law. Cutting them means a bill through [[the Legislature]]; raising them needs a [[two-thirds vote]], which is a high bar.",
+  routes: "So the largest single promise on this page — eliminating income tax on the first $150,000 — is also among the least within a governor's power to deliver.",
+  becerra: { status: "sourced", text: "Backs the [[progressive income tax]] and extending a higher rate on top earners to pay for schools. Would crack down on [[price gouging]]. Opposes the billionaire wealth tax on this year's ballot." },
+  hilton:  { status: "sourced", text: "Would end state income tax on the first $150,000 earned and apply a [[flat tax]] above that, halve the gas tax, and scrap the $800 company registration fee. Also opposes the billionaire wealth tax." },
+  gapQ: "We haven't yet costed either plan. This is exactly what California's [[Legislative Analyst's Office|Legislative Analyst's Office]] exists to do, and the right next step is to find their numbers rather than produce our own."
+},
+{
+  id: "education", name: "Schools",
+  stake: "How children are taught, and who decides.",
+  power: 1, powerLine: "Some, but shared with elected boards and local districts.",
+  needs: "The governor appoints the State Board of Education and drafts the schools budget. But holding pupils back a year, [[charter school]] rules and much else are set in law, and a great deal is decided by local districts the governor doesn't run.",
+  becerra: { status: "no-public-position", text: "No significant education policy released. We looked; this is a finding about the campaign, not a gap in our research. If he publishes one, this fills in." },
+  hilton:  { status: "sourced", text: "Backs [[phonics]] for reading, holding back third-graders who can't read well enough, making it easier to dismiss teachers, expanding [[charter school|charter schools]], and opposes transgender pupils playing on girls' teams." },
+  gapQ: "We haven't gathered research on grade retention or charter school results. Both are heavily studied, and both are areas where the honest summary is more complicated than either side's slogan."
+},
+{
+  id: "tech", name: "Technology and AI",
+  stake: "Whether California writes rules for artificial intelligence, or gets out of the way.",
+  power: 0, powerLine: "Little alone — this needs legislation.",
+  needs: "New rules on AI would be laws. The governor's real power is to sign or [[veto]] the bills [[the Legislature]] sends, which in practice has mattered a lot in recent years.",
+  becerra: { status: "sourced", text: "Wants guardrails: banning social media for under-16s, requiring companies to disclose when AI is used in hiring, and using AI to make government work better." },
+  hilton:  { status: "sourced", text: "Opposes new restrictions and wants to cut existing AI regulation to keep the industry in California. Says he uses a flip phone." },
+  gapQ: "We haven't gathered research here, and we'd flag that credible independent evidence on the effects of AI regulation is genuinely thin — this is a new area where honest analysts disagree about basics."
+}
+];
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+var POWER_LABEL = ["Not on their own", "Partly", "Largely yes"];
+
+function powMeter2(n) {
+  var filled = n === 0 ? 0 : n === 1 ? 1 : 3;
+  var h = '<span class="pow" role="img" aria-label="How much the governor can do alone: ' + POWER_LABEL[n] + '">';
+  for (var i = 0; i < 3; i++) h += '<i class="' + (i < filled ? "on" : "") + '"></i>';
+  return h + "</span>";
+}
+
+function posCard(name, party, obj) {
+  if (!obj) return "";
+  if (obj.status === "no-public-position") {
+    return '<div class="card pcard none"><div class="pname">' + name +
+      ' <span class="party">' + party + '</span> <span class="badge dash">Hasn’t said</span></div>' +
+      '<p>' + T(obj.text) + "</p></div>";
+  }
+  return '<div class="card pcard"><div class="pname">' + name +
+    ' <span class="party">' + party + '</span></div><p>' + T(obj.text) +
+    '</p><div class="src">Source: ' + CAL + "</div></div>";
+}
+
+function areaHead(a) {
+  return '<div class="area-head"><h3>' + a.name + "</h3></div>" +
+         '<p class="stake">' + T(a.stake) + "</p>";
+}
+
+function positions(a) {
+  return '<div class="pos">' + posCard("Becerra", "D", a.becerra) +
+         posCard("Hilton", "R", a.hilton) + "</div>" +
+         (a.nonOverlap ? '<div class="gap"><span class="glab">They’re not answering the same question</span>' +
+            T(a.nonOverlap) + "</div>" : "");
+}
+
+/* ---- View 1: power ---- */
+function viewPower() {
+  var h = '<div class="intro"><p class="kick">View 1 of 3</p>' +
+    "<h2>Can they actually do it?</h2>" +
+    '<p class="lede">A governor is not a king. Some promises on this page could be delivered in the first month; others need a majority in the Legislature that may never appear. Here’s which is which.</p>' +
+    '<div class="finding"><b>The pattern worth noticing:</b> the governor’s power varies enormously by subject. On climate rules it is close to total, because those are written by a board the governor appoints. On taxes it is close to zero. And the biggest promise each candidate makes — Hilton’s income tax cut, Becerra’s rent caps — both sit in the areas where a governor can do least alone.</div></div>';
+
+  h += '<div class="jump"><p class="kick">Jump to</p><ol>';
+  AREAS.forEach(function (a) {
+    h += '<li><a href="#' + a.id + '"><span class="jname">' + a.name +
+      '</span><span class="jmeta">' + powMeter2(a.power) + " " + POWER_LABEL[a.power] + "</span></a></li>";
+  });
+  h += "</ol></div>";
+
+  AREAS.forEach(function (a) {
+    h += '<div class="area" id="' + a.id + '">' + areaHead(a) +
+      '<div class="rows">' +
+        '<div class="row"><span class="lbl">On their own</span><span class="val">' +
+          powMeter2(a.power) + " <b>" + POWER_LABEL[a.power] + "</b>. " + T(a.powerLine) + "</span></div>" +
+        '<div class="row"><span class="lbl">What it takes</span><span class="val">' + T(a.needs) + "</span></div>" +
+        (a.routes ? '<div class="row"><span class="lbl">Also worth knowing</span><span class="val">' + T(a.routes) + "</span></div>" : "") +
+      "</div>" + positions(a) + "</div>";
+  });
+  return h;
+}
+
+/* ---- View 2: evidence ---- */
+function viewEvidence() {
+  var done = AREAS.filter(function (a) { return a.disputes; }).length;
+  var h = '<div class="intro"><p class="kick">View 2 of 3</p>' +
+    "<h2>What does the research actually say?</h2>" +
+    '<p class="lede">Where researchers have studied these policies, here’s what they found — including where they disagree with each other, and which side of the argument each group sits on.</p>' +
+    '<div class="finding"><b>Read this first:</b> we have gathered research for ' + done +
+    ' of the ' + AREAS.length + ' subjects here. The rest say so plainly. An empty section means we haven’t done the work yet — never that the question doesn’t matter or that nothing is known.</div></div>';
+
+  h += '<div class="jump"><p class="kick">Jump to</p><ol>';
+  AREAS.forEach(function (a) {
+    h += '<li><a href="#e-' + a.id + '"><span class="jname">' + a.name +
+      '</span><span class="jmeta">' + (a.disputes ? a.disputes.length + " question" + (a.disputes.length > 1 ? "s" : "") : "not yet researched") + "</span></a></li>";
+  });
+  h += "</ol></div>";
+
+  AREAS.forEach(function (a) {
+    h += '<div class="area" id="e-' + a.id + '">' + areaHead(a);
+    if (a.agreed) {
+      h += '<p class="kick" style="margin-top:1rem">Not in dispute</p><ul class="agree">';
+      a.agreed.forEach(function (x) { h += '<li><span class="tick">✓</span><span>' + T(x) + "</span></li>"; });
+      h += "</ul>";
+    }
+    if (a.disputes) {
+      a.disputes.forEach(function (d) {
+        h += '<div class="card dispute"><span class="badge">Question of evidence</span>' +
+          '<p class="q" style="margin-top:.4rem">' + T(d.q) + "</p>" +
+          '<p class="small" style="margin-top:.3rem">' + T(d.shape) + '</p><div class="who">';
+        d.who.forEach(function (w) {
+          h += "<div><b>" + T(w.s) + "</b> <span class=\"tiny\">(" + T(w.lean) + ")</span><br>" + T(w.p) + "</div>";
+        });
+        h += "</div></div>";
+      });
+    }
+    if (a.gapQ) {
+      h += '<div class="gap"><span class="glab">Not researched yet</span>' + T(a.gapQ) + "</div>";
+    }
+    h += "</div>";
+  });
+  return h;
+}
+
+/* ---- View 3: yours ---- */
+function viewYours() {
+  var forks = AREAS.filter(function (a) { return a.fork; });
+  var h = '<div class="intro"><p class="kick">View 3 of 3</p>' +
+    "<h2>The part that’s yours</h2>" +
+    '<p class="lede">Most arguments in a campaign have an answer somebody could look up. A few don’t. Those are the ones where everyone can agree on every fact and still want different things — and no expert can settle them for you.</p>' +
+    '<div class="finding"><b>How to use this:</b> each question below sits on top of facts nobody disputes. We’ve put the strongest version of both answers side by side, and named who makes each case. There is no score and no result at the end.</div></div>';
+
+  h += '<div class="jump"><p class="kick">Jump to</p><ol>';
+  AREAS.forEach(function (a) {
+    h += '<li><a href="#y-' + a.id + '"><span class="jname">' + a.name +
+      '</span><span class="jmeta">' + (a.fork ? "1 question for you" : "none identified yet") + "</span></a></li>";
+  });
+  h += "</ol></div>";
+
+  AREAS.forEach(function (a) {
+    h += '<div class="area" id="y-' + a.id + '">' + areaHead(a);
+    if (a.fork) {
+      h += '<div class="card fork"><span class="badge on-signal">Yours to decide</span>' +
+        '<p class="fq serif">' + T(a.fork.q) + "</p>" +
+        '<p class="fwhy">' + T(a.fork.why) + '</p><div class="sides">';
+      a.fork.sides.forEach(function (s) {
+        h += '<div class="side"><h4>' + T(s.h) + "</h4><p>" + T(s.p) +
+             '</p><p class="attr">' + T(s.a) + "</p></div>";
+      });
+      h += "</div></div>";
+    } else {
+      h += '<div class="gap"><span class="glab">No question posed yet</span>' +
+        "We only pose one of these once we’ve gathered enough research to show what both sides accept first. Putting the choice before the facts would be a loaded question, so this section stays empty until the research on " +
+        a.name.toLowerCase() + " is done.</div>";
+    }
+    h += "</div>";
+  });
+  return h;
+}
+
+/* ============================================================
+   WIRING
+   ============================================================ */
+var VIEWS = { power: viewPower, evidence: viewEvidence, yours: viewYours };
+var view = document.getElementById("view");
+var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+
+function show(key, focus) {
+  view.innerHTML = VIEWS[key]();
+  tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t.id === "tab-" + key)); });
+  hidePop();
+  if (focus) { window.scrollTo({ top: 0, behavior: "auto" }); view.focus(); }
+}
+tabs.forEach(function (t) {
+  t.addEventListener("click", function () { show(t.id.replace("tab-", ""), true); });
+  t.addEventListener("keydown", function (e) {
+    var i = tabs.indexOf(t), n = null;
+    if (e.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+    if (e.key === "ArrowLeft")  n = tabs[(i - 1 + tabs.length) % tabs.length];
+    if (n) { e.preventDefault(); n.focus(); n.click(); }
+  });
+});
+
+/* ---- glossary popover ---- */
+var pop = document.getElementById("pop"),
+    popT = pop.querySelector(".pt"), popD = pop.querySelector(".pd"), openEl = null;
+
+function hidePop() {
+  pop.classList.remove("show");
+  if (openEl) { openEl.setAttribute("aria-expanded", "false"); openEl = null; }
+}
+function showPop(el) {
+  var k = el.getAttribute("data-k");
+  popT.textContent = k;
+  popD.textContent = G[k] || "";
+  pop.classList.add("show");
+  el.setAttribute("aria-expanded", "true");
+  openEl = el;
+  var r = el.getBoundingClientRect(), w = pop.offsetWidth, ht = pop.offsetHeight;
+  var x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+  // Prefer above the word; drop below if there's no room. Then clamp to the
+  // viewport, or a definition near the bottom of the screen gets cut in half.
+  var y = r.top - ht - 8;
+  if (y < 8) y = r.bottom + 8;
+  if (y + ht > window.innerHeight - 8) y = Math.max(8, window.innerHeight - ht - 8);
+  pop.style.left = x + "px";
+  pop.style.top = y + "px";
+}
+document.addEventListener("click", function (e) {
+  var t = e.target.closest ? e.target.closest(".term") : null;
+  if (t) { e.preventDefault(); if (openEl === t) hidePop(); else showPop(t); return; }
+  hidePop();
+});
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") hidePop(); });
+document.addEventListener("focusout", function (e) {
+  if (openEl && e.target === openEl) setTimeout(function () {
+    if (openEl && document.activeElement !== openEl) hidePop();
+  }, 80);
+});
+window.addEventListener("scroll", function () { if (openEl) showPop(openEl); }, { passive: true });
+window.addEventListener("resize", hidePop);
+
+show("power", false);
+})();
+</script>
