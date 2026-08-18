@@ -1,0 +1,247 @@
+area: tech
+question: "Do state rules on AI and on kids' social media protect people, cost California its tech industry, or both?"
+contested: true
+registered: 2026-08-17
+# Slots and queries were written before any result was read (protocol steps 1-2); the
+# slot statuses below were filled in afterwards.
+slots:
+  official:  { status: filled, source_id: crs }
+  empirical: { status: filled, source_id: aea }
+  left:      { status: filled, source_id: brookings }
+  right:     { status: filled, source_id: aei }
+  state:     { status: filled, source_id: calmatters }
+  baseline:  { status: filled, source_id: pew }
+queries:
+  - { q: "social media adolescent mental health causal evidence natural experiment Facebook rollout college", direction: primary }
+  - { q: "social media teen mental health effect small no causal link Orben Przybylski meta-analysis", direction: counter }
+  - { q: "social media deactivation randomized experiment well-being results", direction: primary }
+  - { q: "under-16 social media ban Australia evidence effect age verification", direction: primary }
+  - { q: "does state AI regulation drive companies out of California innovation cost evidence", direction: primary }
+  - { q: "AI regulation compliance cost small no evidence firms leave state patchwork preemption", direction: counter }
+  - { q: "California SB 53 frontier AI law SB 1047 veto SB 976 addictive feeds court status", direction: primary }
+  - { q: "NCSL state artificial intelligence legislation 2025 2026 number of bills enacted", direction: primary }
+  - { q: "CRS report state laws minors social media age verification First Amendment", direction: primary }
+  - { q: "Pew Research teens social media use 2025 almost constantly share", direction: primary }
+  - { q: "Hoover Institution AEI Cato AI regulation state laws innovation preemption", direction: primary }
+  - { q: "Brookings state AI laws patchwork federal preemption analysis", direction: counter }
+  - { q: "Steve Hilton Xavier Becerra AI regulation social media ban under 16 CalMatters governor", direction: primary }
+  - { q: "AI in hiring disclosure law effect evidence bias audit New York Local Law 144 results", direction: primary }
+examined:
+  # ------------------------------------------------------------ candidates' positions
+  - source: "CalMatters — 2026 California Voter Guide: Who are the governor candidates?"
+    source_id: calmatters
+    url: "https://calmatters.org/california-voter-guide-2026/governor/"
+    disposition: cited
+    finding: "The sourced statement of both candidates' positions. Becerra supports the state banning children under 16 from social media, wants AI developers to be transparent about how the technology is used in employment decisions, wants to track AI's economic and workforce impacts, and would use AI to make government more efficient. Hilton has expressed concern about children on social media and about AI widening wealth inequality, but declined to back any regulations or bans, wants to reduce regulations to keep the AI industry growing in California, and would encourage — without legislation — a society where no child under 16 uses a smartphone."
+    supports_quote: "supports the state banning children under 16 from being on social media"
+    method: descriptive-data
+    note: "Same page, verbatim, on Hilton: 'declined to back any regulations or bans, and wants to reduce regulations to keep the AI industry growing in California' and 'encourage, without legislation, a society where no child under 16 uses a smartphone'. This is the load-bearing distinction for the values fork: both candidates say kids' phone and social media use is a problem; one would legislate and the other would not."
+  # ------------------------------------------------------------ social media and adolescent mental health
+  - source: "Braghieri, Levy & Makarin, 'Social Media and Mental Health', American Economic Review 112(11), 2022"
+    source_id: aea
+    url: "https://www.aeaweb.org/articles?id=10.1257/aer.20211218"
+    disposition: cited
+    finding: "The best-identified causal study on the question. Using the staggered introduction of Facebook across US colleges in 2004-06 as a natural experiment, the authors find the arrival of Facebook worsened student mental health — depression and anxiety in particular — and raised the share of students reporting that poor mental health hurt their academic performance. The mechanism evidence points at unfavorable social comparison. Effects were concentrated among students predicted to be most susceptible."
+    supports_quote: "We find that the rollout of Facebook at a college had a negative impact on student mental health."
+    method: natural-experiment
+    note: "College students, not children under 16, and Facebook in 2005 rather than today's feeds — the population and product are both a step away from the policy at issue. It is nonetheless the strongest causal design in the literature and cuts against the 'no causal evidence' reading."
+  - source: "Allcott, Braghieri, Eichmeyer & Gentzkow, 'The Welfare Effects of Social Media', American Economic Review 110(3), 2020"
+    source_id: aea
+    url: "https://www.aeaweb.org/articles?id=10.1257/aer.20190658"
+    disposition: cited
+    finding: "A randomized experiment: adults paid to deactivate Facebook for four weeks before the 2018 midterms spent more time offline with family and friends, knew less news, were less politically polarized, and reported higher subjective well-being. Deactivation also produced a lasting drop in Facebook use afterwards, and lowered how much people said the service was worth to them."
+    supports_quote: "increased subjective well-being"
+    method: randomized-trial
+    note: "Adults, and one platform. Included because it is a true randomized trial and because its finding — people value the product less after a break — is exactly the pattern the 'addictive design' laws are premised on."
+  - source: "Allcott, Gentzkow & Song, 'Digital Addiction', American Economic Review 112(7), 2022"
+    source_id: aea
+    url: "https://www.aeaweb.org/articles?id=10.1257/aer.20210867"
+    disposition: cited
+    finding: "Experimental evidence that social media use is habit-forming: temporary incentives to cut use had persistent effects, screen-time limits people set for themselves cut use substantially, and people underestimated their own habit formation. The authors' model attributes about 31 percent of social media use to self-control problems — the economic definition of a product people use more than they would choose to."
+    supports_quote: "temporary incentives to reduce social media use have persistent effects, suggesting social media are habit forming"
+    method: randomized-trial
+    note: "Bears directly on California's SB 976 (addictive feeds for minors): if a large share of use is self-control failure, design rules and default limits are a defensible response even where population-level mental health effects are hard to detect. Adults again, not minors."
+  - source: "National Academies of Sciences, Engineering, and Medicine — 'Social Media and Adolescent Health' (2024), chapter on the relation between social media and health"
+    source_id: nasem
+    roster_gap: "The National Academies are the standard congressionally chartered scientific advisory body; not on the registered roster. Reached via the National Library of Medicine's Bookshelf mirror. Used because it is the most authoritative consensus review of this literature."
+    url: "https://www.ncbi.nlm.nih.gov/books/NBK603429/"
+    disposition: cited
+    finding: "The consensus review lands short of a causal population-level verdict: the committee's reading of the literature did not support concluding that social media causes changes in adolescent health at the population level; meta-analyses find small and inconsistent effects; and a study preceding an outcome is not proof it caused it. It does single out sleep loss as the most plausible harm mechanism and a UK study finding sensitive windows for girls at 11-13 and boys at 14-15."
+    supports_quote: "did not support the conclusion that social media causes changes in adolescent health at the population level"
+    method: systematic-review
+    note: "The counter-framed search's best result. Same chapter, verbatim: 'The larger sample sizes and increased statistical power associated with meta-analysis generally find small and inconsistent effects.' Read alongside the AER natural experiment: the causal study finds real harm in a specific setting; the consensus body finds the population-level literature too inconsistent to generalize from. Both can be true."
+  # ------------------------------------------------------------ what an under-16 ban actually does
+  - source: "BMJ Group press release — 'Little evidence that Australia's under-16 social media restrictions have curbed use among adolescents' (BMJ, June 2026)"
+    source_id: bmj
+    roster_gap: "BMJ is a peer-reviewed medical journal, not on the roster; the press release is cited because the article page blocks automated fetching and the release carries the study's own numbers verbatim."
+    url: "https://bmjgroup.com/little-evidence-that-australias-under-16-social-media-restrictions-have-curbed-use-among-adolescents/"
+    disposition: cited
+    finding: "The only jurisdiction that has actually banned under-16s — Australia, from December 2025 — has an early evaluation. A survey of 408 adolescents aged 12-17 just before and three months after the ban found little evidence of any immediate drop in use: over 85 percent of under-16s reported still using covered platforms at follow-up, mostly through their own accounts. Age checks were common but mostly self-declared age or a selfie, and easily bypassed."
+    supports_quote: "over 85% of participants aged under 16 reported using social media platforms subject to the Act at follow-up"
+    method: descriptive-data
+    note: "Small, one-state (New South Wales), self-reported sample, three months in — the authors say so. It is the only real-world evidence on the exact policy Becerra proposes, and it says the binding constraint is age verification, not the law."
+  - source: "Congressional Research Service — 'Identifying Minors Online' (R47884, updated June 26, 2026)"
+    source_id: crs
+    url: "https://www.congress.gov/crs_external_products/R/PDF/R47884/R47884.13.pdf"
+    disposition: cited
+    finding: "The official summary of the legal and technical terrain a California ban would enter. Many state laws restricting minors' access to social media have been challenged on free-speech grounds; courts have temporarily blocked some, permanently barred others, and upheld some. On the technology: facial age estimation can place a user in a range but has difficulty distinguishing small differences in age, such as 13 from 14."
+    supports_quote: "courts have temporarily blocked some of these requirements from going into effect after ruling that they likely violate the First Amendment"
+    method: official-summary
+    note: "PDF source. Same report, verbatim: 'some studies suggest that facial age estimation systems can estimate age within a range but have difficulty distinguishing between small differences in age (e.g., whether someone is 13 or 14 years old).' The report cites California's Age-Appropriate Design Code among the challenged state laws. congress.gov serves the PDF but returns 403 on the HTML version to automated clients."
+  - source: "California Department of Justice — Attorney General Bonta on the Ninth Circuit ruling allowing most of SB 976 to take effect (Sept 9, 2025)"
+    source_id: oag_ca
+    roster_gap: "State agency press release, not on the roster; used for the procedural fact of what a court did to California's existing addictive-feeds law."
+    url: "https://oag.ca.gov/news/press-releases/attorney-general-bonta-secures-early-win-defending-california-law-protecting"
+    disposition: cited
+    finding: "California already has a law on the books: SB 976 limits addictive algorithmic feeds and night-time notifications to minors. In September 2025 the Ninth Circuit let most of it take effect while the industry's challenge proceeds, holding the challenge likely to fail, with some provisions still enjoined."
+    supports_quote: "the court today upheld most of SB 976"
+    method: descriptive-data
+    note: "A press release from a party to the case; used only for the ruling's existence and scope, not for its characterization of the industry. Relevant to power: this is what 'guardrails' look like when they pass — a statute the governor signs, then years of litigation the governor does not control."
+  # ------------------------------------------------------------ AI regulation and the industry
+  - source: "Brookings Institution — 'What is California's AI safety law?' (Alikhani & Kane, Dec 23, 2025)"
+    source_id: brookings
+    url: "https://www.brookings.edu/articles/what-is-californias-ai-safety-law/"
+    disposition: cited
+    finding: "The center-left read of SB 53, the frontier-AI transparency law in force since January 2026: it applies to roughly five to eight companies training the largest models with over $500 million in revenue, requires published safety frameworks, transparency reports and incident reporting, and mostly codifies practices those firms already claim to follow — leveling the field rather than imposing new duties. It also defers to comparable federal or EU standards to avoid duplicate filings. The authors note some venture investors still worry about indirect compliance costs reaching portfolio companies."
+    supports_quote: "leveling the playing field rather than creating entirely new duties"
+    method: policy-analysis
+    note: "Explains why the industry that killed SB 1047 in 2024 largely did not fight SB 53 in 2025: the scope narrowed to a handful of firms. Whether a broader disclosure regime — the kind Becerra describes for hiring — would draw the same acquiescence is a different question."
+  - source: "AEI — 'More Than 1,000 AI Bills Later, Here's What States Are Actually Doing With Artificial Intelligence' (Jamison & Palacios Figueroa, Feb 13, 2026)"
+    source_id: aei
+    url: "https://www.aei.org/technology-and-innovation/more-than-1000-ai-bills-later-heres-what-states-are-actually-doing-with-artificial-intelligence/"
+    disposition: cited
+    finding: "A center-right survey of the state landscape that is more measured than the 'patchwork' rhetoric: states considered over 1,000 AI bills in 2025 and 38 enacted roughly 100 laws, mostly narrow — public-sector governance, fraud, labeling, child safety, deepfakes — and the authors read this as caution rather than overreach. California and New York led in bills introduced but enacted relatively few."
+    supports_quote: "States appear to be moving cautiously, targeting obvious problems, and signaling attentiveness to constituents without overcommitting to rules they may soon regret."
+    method: descriptive-data
+    note: "Counter-framed result from a right-of-center source: the empirical picture of state activity does not match the claim of a regulatory wave crushing innovation. The article does not address relocation or innovation cost at all."
+  - source: "AEI — 'The Lurking Dangers in State-Level AI Regulation' (Will Rinehart, June 24, 2024)"
+    source_id: aei
+    url: "https://www.aei.org/articles/the-lurking-dangers-in-state-level-ai-regulation/"
+    disposition: cited
+    finding: "The right-of-center case against state AI rules, stated plainly: a patchwork of state regulation dampens innovation and deters competition, and compliance across differing state regimes becomes a serious burden for developers. The argument is made from economic principle (real-options reasoning about acting under uncertainty) and from a Democratic governor's stated worries, not from measured harm."
+    supports_quote: "compliance becomes a nightmare for developers"
+    method: policy-analysis
+    note: "The honest state of this side of the argument: it is a prediction, and a plausible one, but as of this search we found no study measuring firms leaving California or innovation lost because of a state AI law. The piece itself offers none."
+  - source: "CalMatters — 'Why California backed off again from ambitious AI regulation' (Sept 2025)"
+    source_id: calmatters
+    url: "https://calmatters.org/economy/technology/2025/09/ai-regulation-on-hold-again/"
+    disposition: cited
+    finding: "What the fight actually looks like in Sacramento. AB 1018 — disclosure and appeal rights when automated systems make consequential decisions about jobs, housing, benefits — was shelved for the third year running under lobbying from TechNet, venture firms and health providers, who argued it would stifle job growth and raise costs; the state's own Judicial Council estimated it could cost the state up to $300 million a year. A narrower measure, SB 7, passed only after amendments removed appeal rights. The article records the cost claims; it does not report any evidence that regulation has moved companies out of the state."
+    supports_quote: "This pause reflects our commitment to getting this critical legislation right, not a retreat from our responsibility to protect Californians"
+    method: descriptive-data
+    note: "Directly relevant to Becerra's hiring-disclosure proposal: the Legislature has tried and stalled on close cousins of it three years running. That is a fact about feasibility, not about merit."
+  - source: "Wright, Muenster, Vecchione et al., 'Null Compliance: NYC Local Law 144 and the challenges of algorithm accountability' (ACM FAccT 2024; arXiv 2406.01399)"
+    source_id: arxiv
+    roster_gap: "Peer-reviewed conference paper (ACM FAccT), read via the arXiv preprint because the ACM page blocks automated fetching. Not on the roster; used because it is the only empirical evaluation of an enacted AI-in-hiring disclosure law."
+    url: "https://arxiv.org/html/2406.01399v1"
+    disposition: cited
+    finding: "The one place an AI-in-hiring transparency law has been in force long enough to evaluate — New York City's Local Law 144, from July 2023 — the researchers found 14 audit reports and 12 transparency notices among 267 employers posting NYC jobs, and concluded that job seekers could not reasonably be expected to find, understand or use the disclosures. Because employers decide for themselves whether their tools are in scope, absence of a posting cannot even be read as non-compliance."
+    supports_quote: "Among 267 employers posting open jobs in NYC, we found 14 audit reports and 12 transparency notices"
+    method: descriptive-data
+    note: "The best available evidence on the effect of the specific policy Becerra names — and it is discouraging on delivery rather than on principle. Same paper, verbatim: 'job seekers cannot be reasonably expected to access, understand, or make use of that information'."
+  # ------------------------------------------------------------ baseline
+  - source: "Pew Research Center — 'Teens, Social Media and AI Chatbots 2025' (Dec 9, 2025)"
+    source_id: pew
+    url: "https://www.pewresearch.org/internet/2025/12/09/teens-social-media-and-ai-chatbots-2025/"
+    disposition: cited
+    finding: "Baseline on how much is at stake for the ban question: among 1,458 US teens surveyed Sept-Oct 2025, roughly nine in ten use YouTube, six in ten or more use TikTok and Instagram, and 36 percent use at least one of the major platforms 'almost constantly'."
+    supports_quote: "Across these five platforms, 36% of teens use at least one of these sites almost constantly."
+    method: descriptive-data
+    note: "National, ages 13-17. No California breakdown."
+  - source: "National Conference of State Legislatures — Artificial Intelligence 2025 Legislation"
+    source_id: ncsl
+    url: "https://www.ncsl.org/technology-and-communication/artificial-intelligence-2025-legislation"
+    disposition: cited
+    finding: "Baseline on the AI side: every state introduced AI legislation in 2025, and thirty-eight states adopted or enacted around 100 measures. California is one of many, not an outlier in enacting."
+    supports_quote: "Thirty-eight states adopted or enacted around 100 measures this year."
+    method: descriptive-data
+    note: "The AEI count and NCSL's agree; AEI appears to draw on NCSL's tracker."
+  # ------------------------------------------------------------ rejected
+  - source: "Cato Institute — 'Opportunity Costs of State and Local AI Regulation' (policy analysis)"
+    source_id: cato
+    url: "https://www.cato.org/policy-analysis/opportunity-costs-state-local-ai-regulation"
+    disposition: unverifiable
+    note: "cato.org returned HTTP 403 to automated fetching, as it did in every other area. This is the most substantial right-of-center treatment of the exact question — the cost of state AI rules — and it could not be read or quoted. Recorded as a gap; the right slot is filled by AEI instead. A human should read this one."
+  - source: "Hoover Institution — 'AI in a Year of Living Dangerously' (Philip Zelikow, Jan 2025)"
+    source_id: hoover
+    url: "https://www.hoover.org/research/ai-year-living-dangerously"
+    disposition: out-of-scope
+    note: "Argues against pre-emptive federal mandates on frontier AI from a national-security frame, by analogy to nuclear research; says nothing about state law, California, or the industry's location, and cites no evidence on innovation cost. Not on the question."
+  - source: "Andreessen Horowitz — 'The Evidence Gap: Why Courts Can't Balance State AI Regulation'"
+    url: "https://a16z.com/the-evidence-gap-why-courts-cant-balance-state-ai-regulation/"
+    disposition: advocacy-only
+    note: "A venture firm with a direct financial stake, arguing a position. Its title claim — that there is little evidence either way on state AI laws' costs and benefits — happens to match what this search found, but it produces no evidence itself and its recommendation (an annual NTIA/NIST study of state laws) is a policy ask, not a finding."
+  - source: "U.S. Chamber of Commerce — 'The Hidden Cost of 50-State AI Laws: A Data-Driven Breakdown'"
+    url: "https://www.uschamber.com/technology/the-hidden-cost-of-50-state-ai-laws-a-data-driven-breakdown"
+    disposition: advocacy-only
+    note: "Reports a member survey (a third of small businesses say they would scale back AI use under Colorado/California-style rules) and a roughly $16,000 annual privacy-compliance figure for small California firms. A trade association's survey of its own members about hypothetical rules is a position statement, not independent evidence, and the $16,000 figure is about privacy rules rather than AI law. Not cited; noted so a reader can see the strongest number in circulation and where it comes from."
+  - source: "Kelley Kronenberg (law firm) — 'California AI Safety Bill Passes: State-by-State Regulation Wave Will Crush Business Innovation'"
+    url: "https://kelleykronenberg.com/california-ai-safety-bill-passes-state-by-state-regulation-wave-will-crush-business-innovation/"
+    disposition: out-of-scope
+    note: "Client-marketing content from a law firm; asserts the conclusion in the headline and offers no analysis."
+  - source: "Jonathan Haidt, After Babel — 'Social Media is a Major Cause of the Mental Illness Epidemic in Teen Girls. Here's the Evidence.'"
+    url: "https://www.afterbabel.com/p/social-media-mental-illness-epidemic"
+    disposition: not-independent
+    note: "The most-read case for the harm thesis, and it shaped the under-16 ban idea Becerra endorses. It is a review and argument assembled from studies by others — including the AER natural experiment we cite directly — rather than new evidence, so we cite the underlying studies and the National Academies review of the same literature instead. Not a judgment on its conclusions."
+  - source: "Twenge, Haidt et al., 'Specification curve analysis shows that social media use is linked to poor mental health, especially among girls', Acta Psychologica 2022"
+    url: "https://www.sciencedirect.com/science/article/pii/S0001691822000270"
+    disposition: unverifiable
+    note: "ScienceDirect returned 403; abstract could not be retrieved. This is the direct rebuttal to Orben & Przybylski's 'potatoes and eyeglasses' finding and would have strengthened the harm side of the empirical dispute. Recorded as a gap."
+  - source: "Orben & Przybylski, 'The association between adolescent well-being and digital technology use', Nature Human Behaviour 2019"
+    url: "https://www.nature.com/articles/s41562-018-0506-1"
+    disposition: unverifiable
+    note: "nature.com redirected automated requests to an authorization endpoint; the abstract could not be retrieved. This is the canonical 'effects are tiny' study (over 355,000 adolescents; associations comparable to eating potatoes). Its finding is carried into the disagreement section through the National Academies review, which cites it, rather than quoted directly."
+  - source: "TechXplore / Al Jazeera coverage of the BMJ Australia study"
+    url: "https://techxplore.com/news/2026-06-evidence-australia-social-media-restrictions.html"
+    disposition: duplicate
+    note: "News write-ups of the BMJ study cited above; add nothing beyond it."
+  - source: "Lawfare — 'Governing Frontier AI: California's SB 53'"
+    url: "https://www.lawfaremedia.org/article/governing-frontier-ai--california-s-sb-53"
+    disposition: duplicate
+    note: "Explainer of the same law covered by the Brookings piece; overlapping content, no independent evidence."
+  - source: "The San Francisco Standard — 'Candidate for governor Steve Hilton thinks no one under 16 should have a smartphone' (Apr 2026)"
+    url: "https://sfstandard.com/2026/04/04/steve-hilton-smartphones-artificial-intelligence-regulation/"
+    disposition: duplicate
+    note: "Reports Hilton's smartphone 'social norm' position and his opposition to AI regulation; the same positions are sourced from the CalMatters guide, which we cite for both candidates consistently."
+  - source: "StateScoop — 'How do California's gubernatorial candidates stack up on AI & tech policy?'"
+    url: "https://statescoop.com/california-gubernatorial-candidates-ai-tech-policy/"
+    disposition: duplicate
+    note: "Trade-press summary of candidate positions already sourced from CalMatters."
+adversarial:
+  strongest_missing: "Three things, in order. First, the Cato policy analysis on the opportunity costs of state and local AI regulation, which is the most serious right-of-center treatment of the exact question and was unreadable behind a 403 — the right slot is filled by two AEI pieces that argue the case from principle rather than measurement. Second, a study measuring whether any state technology law has actually moved firms, hiring or investment out of a state: we searched in both directions and found none, only trade-association surveys about hypothetical rules; that absence is a finding about the state of evidence, and readers should treat every 'companies will leave' and every 'companies won't leave' claim as unmeasured. Third, on the social-media side, the two paywalled papers at the center of the academic fight — Twenge/Haidt's specification-curve analysis and Orben/Przybylski's — are represented here only through the National Academies' review of them. The empirical slot is filled by an excellent natural experiment, but on college students in 2005; there is no equally well-identified study of under-16s and modern feeds, and no one should pretend there is."
+  who_disagrees: "People who favor the guardrails would say this summary leans on the National Academies' 'no population-level causal conclusion' when the better reading is that absence of a detectable average effect is compatible with serious harm to a vulnerable minority — which the AER study, the UK sensitive-window finding and the sleep evidence all point at — and that the Australia result shows a weak law with weak age checks, not a failed idea. People who oppose them would say the opposite: that the summary treats a 2005 Facebook study and adult deactivation experiments as if they were evidence about fifteen-year-olds and TikTok, that the only real-world test of an under-16 ban found 85 percent still using the platforms, that New York's hiring-disclosure law produced 14 audit reports out of 267 employers, and that a state that could not pass a disclosure bill three years running should not be assumed capable of enforcing a ban. On the industry side, deregulation's supporters would say the lack of a relocation study proves nothing because firms decide where to build the next lab, not where to move the last one; its critics would say a prediction with no measurement behind it, repeated for two years while California added roughly a hundred AI laws and remained the industry's center, is a prediction that has so far been wrong."
+consensus:
+  - "Both candidates say children's smartphone and social media use is a problem. They disagree about whether the state should legislate it: Becerra would ban under-16s from social media by law; Hilton would push a social norm against smartphones under 16 without legislation."
+  - "The best-identified causal study finds that the arrival of social media worsened mental health in the population it studied — US college students in 2004-06 — and randomized experiments on adults find that stepping away from social media raises well-being and that use is habit-forming."
+  - "The consensus scientific review of the adolescent literature does not conclude that social media causes population-level changes in adolescent health; meta-analyses find small and inconsistent effects, with sleep loss the most plausible mechanism and early-adolescent girls the most sensitive group."
+  - "The one country that has banned under-16s, Australia, saw little immediate change: over 85 percent of under-16s reported still using covered platforms three months in, because age checks were mostly self-declaration and easily bypassed. Facial age estimation cannot reliably tell 13 from 14."
+  - "California already legislates here: SB 976 restricts addictive feeds and night notifications to minors and mostly survived its first appellate test; SB 53 makes the largest AI developers publish safety frameworks and mostly codifies what they already did. Broader AI-in-decisions disclosure bills have stalled three years running under industry lobbying."
+  - "Nobody has measured firms leaving a state because of an AI or technology law. Every claim in either direction on that point is unmeasured. States enacted roughly 100 AI laws in 2025 across 38 states, mostly narrow, and California is not an outlier in enacting."
+  - "The only evaluated AI-in-hiring disclosure law, New York City's, produced very little usable disclosure: 14 audit reports among 267 employers."
+disagreement:
+  - question: "Does social media harm teenagers' mental health enough to justify a legal age limit?"
+    nature: empirical
+    positions:
+      - { source_id: aea, position: "The strongest causal design says yes for the group it studied: Facebook's arrival raised depression and anxiety among college students, and adults randomized off the platform report higher well-being and use it less afterwards." }
+      - { source_id: nasem, position: "The population-level literature on adolescents is too small and inconsistent to support a causal conclusion; effects that do appear are concentrated in sensitive windows and run mainly through sleep." }
+  - question: "Would an under-16 ban actually keep under-16s off social media?"
+    nature: empirical
+    positions:
+      - { source_id: bmj, position: "Not so far: three months into Australia's ban, over 85 percent of under-16s reported still using the platforms, because age checks were self-declared or a selfie and easily bypassed." }
+      - { source_id: crs, position: "The binding constraints are legal and technical: state age-verification laws have been blocked, upheld and struck down in roughly equal measure on First Amendment grounds, and facial age estimation cannot reliably separate 13 from 14." }
+  - question: "Do state AI rules cost California its industry?"
+    nature: modeling-assumption
+    positions:
+      - { source_id: aei, position: "In principle yes: a patchwork of state rules dampens innovation and makes compliance a nightmare for developers — an argument from economic reasoning about acting under uncertainty, offered without a measured example." }
+      - { source_id: brookings, position: "The law California actually passed, SB 53, applies to five to eight firms and mostly codifies what they already do; the industry did not fight it. Some investors still worry about indirect costs reaching startups." }
+      - { source_id: calmatters, position: "The broader disclosure bills that would bite — AB 1018 — have been stalled by lobbying, with the Judicial Council estimating a cost to the state of up to $300 million a year, but no reported evidence that any rule has moved a company out of the state." }
+values_fork:
+  question: "When the harm is plausible but the evidence is unsettled and the fix is easy to evade, should the state pass the rule anyway or leave it to families and companies?"
+  why: "Every source here accepts the same uncomfortable pair of facts: the causal evidence of harm from social media is real but narrower than the alarm, and the one legal age limit anyone has tried was mostly bypassed within months. On AI, the case that rules drive out industry is unmeasured, and so is the case that they don't. What no data settles is the prior — whether a government should act on plausible harm before the evidence is in and accept that early rules will be leaky, or should hold off and accept that the harm, if real, continues while it waits. Becerra and Hilton agree the problem is real. They disagree about that prior."
+  sides:
+    - label: "Act on plausible harm"
+      case: "A causal study, randomized deactivation experiments and habit-formation evidence all point the same way, and the group most at risk is early-adolescent girls, who cannot wait for a perfect literature. A leaky ban still moves the default, as SB 976 did for addictive feeds, and California's actual AI law turned out to bind only a handful of firms that did not even fight it. Regulation that codifies good practice costs the industry little and gives everyone else a floor."
+      who: "Supported by the AER natural experiment and deactivation trials, the sleep and sensitive-window findings in the National Academies review, and the Brookings reading of SB 53."
+    - label: "Don't legislate what you can't yet show or enforce"
+      case: "The consensus review found no population-level causal effect; the only real ban left 85 percent of under-16s online while adding age-verification friction and privacy risk for everyone; New York's hiring-disclosure law produced 14 audits among 267 employers; and California could not pass its own disclosure bill three years running. Passing rules that do not deliver teaches people that rules do not work, and layers costs on an industry the state depends on for a large share of its revenue — costs nobody has measured because nobody has had to."
+      who: "Supported by the National Academies review's causal caution, the Australian evaluation, the CRS account of the legal and technical limits, the Local Law 144 study, and the AEI patchwork argument."

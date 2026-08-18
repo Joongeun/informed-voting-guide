@@ -43,6 +43,16 @@ run "corpus schema, sourcing, and balance rules" \
 run "search-log coverage (slots, balance, rejections, adversarial pass)" \
     python3 scripts/check_coverage.py
 
+run "site numbers match the logs (audit counts, verified-quote total)" \
+    python3 scripts/check_site_numbers.py
+
+if command -v node >/dev/null 2>&1; then
+  run "site scoring (Your call: alignment math, weights, power lens, link encoding)" \
+      node tests/test_site_scoring.mjs
+else
+  printf '\n\033[33m── site scoring: SKIPPED (node not installed)\033[0m\n'
+fi
+
 if [[ $OFFLINE -eq 1 ]]; then
   printf '\n\033[33m── citation integrity: SKIPPED (--offline)\033[0m\n'
   printf '   Do not report work as verified on an --offline run.\n'

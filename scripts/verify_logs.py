@@ -14,6 +14,7 @@ Usage: python3 scripts/verify_logs.py [--browser] [area ...]
 
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 import sys
@@ -30,6 +31,7 @@ from check_citations import norm, strip_html, MIN_RENDERED_TEXT  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "research" / "logs"
 CACHE = ROOT / ".cache" / "logquotes.json"
+SUMMARY = ROOT / ".cache" / "logquotes-summary.json"  # per-area verified counts, read by check_site_numbers.py
 BROWSE = Path.home() / ".claude/skills/gstack/browse/dist/browse"
 UA = "Mozilla/5.0 (compatible; VotingResearchAgent/0.1; citation-integrity-check)"
 
@@ -103,6 +105,7 @@ def main() -> int:
             cache = {}
 
     totals = {"ok": 0, "bad": 0, "unreachable": 0, "noquote": 0, "browser": 0}
+    summary: dict = {}
     bad: list[str] = []
     unreachable: list[str] = []
 
@@ -118,7 +121,9 @@ def main() -> int:
             if not quote:
                 per["noquote"] += 1; totals["noquote"] += 1
                 continue
-            key = f"{url}||{hash(quote)}"
+            # hashlib, not hash(): Python salts hash() per process, which made every
+            # run a cache miss and refetched the whole corpus.
+            key = f"{url}||{hashlib.sha1(quote.encode()).hexdigest()[:16]}"
             if key in cache:
                 verdict = cache[key]
             else:
@@ -133,7 +138,8 @@ def main() -> int:
                         totals["browser"] += 1
                 if verdict is None:
                     verdict = "unreachable"
-                cache[key] = verdict
+                else:
+                    cache[key] = verdict  # never cache "unreachable": it is transient, and caching it would hide a recovery
                 time.sleep(0.4)
 
             if verdict.startswith("ok"):
@@ -145,12 +151,15 @@ def main() -> int:
                 per["unreachable"] += 1; totals["unreachable"] += 1
                 unreachable.append(f"{area}: {e.get('source','?')} — {url}")
 
+        summary[area] = dict(per, cited=len(rows))
         print(f"  {area:<14} cited={len(rows):>3}  verified={per['ok']:>3}  "
               f"MISMATCH={per['bad']:>2}  unreachable={per['unreachable']:>2}  "
               f"no-quote={per['noquote']:>2}")
 
     CACHE.parent.mkdir(parents=True, exist_ok=True)
     CACHE.write_text(json.dumps(cache, indent=2, sort_keys=True))
+    if not args:  # only a full run is a trustworthy summary
+        SUMMARY.write_text(json.dumps({"areas": summary, "totals": totals}, indent=2, sort_keys=True))
 
     print(f"\ntotal: {totals['ok']} verified, {totals['bad']} MISMATCHED, "
           f"{totals['unreachable']} unreachable, {totals['noquote']} without a quote")

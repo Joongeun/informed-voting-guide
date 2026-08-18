@@ -40,7 +40,7 @@
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:5.6rem}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:6.4rem}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 body{background:var(--paper);color:var(--ink);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.55}
@@ -50,6 +50,7 @@ h1,h2,h3{line-height:1.22;text-wrap:balance;font-weight:660}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:3px}
 #view:focus,#view:focus-visible{outline:none}
 .tnum{font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit}
 
 .bar{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
 .bar-in{max-width:44rem;margin:0 auto;padding:.6rem 1.1rem .05rem}
@@ -59,10 +60,16 @@ h1,h2,h3{line-height:1.22;text-wrap:balance;font-weight:660}
 .tabs{display:flex;gap:.15rem;margin-top:.5rem;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;background:none;border:0;border-bottom:2px solid transparent;
-  padding:.45rem .55rem .5rem;font:inherit;font-size:.86rem;font-weight:560;
+  padding:.45rem .55rem .5rem;font-size:.86rem;font-weight:560;
   color:var(--muted);cursor:pointer;white-space:nowrap}
 .tab:hover{color:var(--ink-2)}
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+#prog{display:none;align-items:center;gap:.6rem;font-size:.76rem;color:var(--muted);
+  padding:.3rem 0 .4rem;border-top:1px solid var(--line)}
+#prog.on{display:flex}
+#prog .track{flex:1;height:4px;background:var(--sunk);border-radius:2px;overflow:hidden}
+#prog .fill{height:100%;background:var(--accent);width:0;transition:width .25s ease}
+#prog a{color:var(--accent);text-decoration:none;font-weight:600;white-space:nowrap}
 
 .kick{font-size:.7rem;font-weight:680;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
 .small{font-size:.875rem;color:var(--ink-2)}
@@ -75,6 +82,13 @@ h1,h2,h3{line-height:1.22;text-wrap:balance;font-weight:660}
 .finding{margin-top:1rem;border-left:3px solid var(--accent);background:var(--surface);
   border-radius:0 9px 9px 0;padding:.85rem 1rem;font-size:.93rem}
 .finding b{font-weight:660}
+.finding p+p{margin-top:.45rem}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:1rem}
+@media (max-width:30rem){.stats{grid-template-columns:1fr 1fr}}
+.stat{padding:.65rem .75rem}
+.stat .v{font-size:1.5rem;font-weight:660;line-height:1.1;letter-spacing:-.01em}
+.stat .l{font-size:.74rem;color:var(--muted);margin-top:.15rem;line-height:1.3}
 
 .jump{margin-top:1.4rem}
 .jump ol{list-style:none;display:grid;gap:0;margin-top:.5rem;border-top:1px solid var(--line)}
@@ -84,8 +98,9 @@ h1,h2,h3{line-height:1.22;text-wrap:balance;font-weight:660}
 .jump a:hover{background:var(--sunk)}
 .jump .jname{font-size:.93rem;font-weight:560}
 .jump .jmeta{font-size:.76rem;color:var(--muted);text-align:right;white-space:nowrap}
+.jump .jmeta.done{color:var(--accent);font-weight:600}
 
-.area{margin-top:2.1rem;scroll-margin-top:5.6rem}
+.area{margin-top:2.1rem;scroll-margin-top:6.4rem}
 .area h3{font-size:1.2rem;letter-spacing:-.01em}
 .area .stake{margin-top:.3rem;font-size:.93rem;color:var(--ink-2)}
 
@@ -98,6 +113,15 @@ h1,h2,h3{line-height:1.22;text-wrap:balance;font-weight:660}
 .pow{display:inline-flex;gap:2px;vertical-align:middle}
 .pow i{display:block;width:.72rem;height:.42rem;border-radius:1px;background:var(--line-2)}
 .pow i.on{background:var(--accent)}
+
+/* Source lean: a five-stop spectrum glyph, filled at the source's position.
+   Non-political sources (official, academic, newsroom) get a hollow diamond
+   instead of a position, because putting them on the line would be a claim. */
+.lean{display:inline-flex;align-items:center;gap:.3rem;font-size:.74rem;color:var(--muted);white-space:nowrap}
+.lean .spec{display:inline-flex;gap:2px;align-items:center}
+.lean .spec i{display:block;width:5px;height:5px;border-radius:50%;background:var(--line-2)}
+.lean .spec i.on{background:var(--ink-2);width:7px;height:7px}
+.lean .dia{display:inline-block;width:7px;height:7px;border:1.5px solid var(--muted);transform:rotate(45deg);border-radius:1px}
 
 .pos{display:grid;gap:.55rem;margin-top:.85rem}
 @media (min-width:40rem){.pos{grid-template-columns:1fr 1fr}}
@@ -123,9 +147,10 @@ h1,h2,h3{line-height:1.22;text-wrap:balance;font-weight:660}
 .agree .tick{color:var(--accent);font-weight:700}
 .dispute{margin-top:.8rem;padding:.8rem .9rem}
 .dispute .q{font-size:.95rem;font-weight:620}
-.dispute .who{display:grid;gap:.45rem;margin-top:.55rem}
+.dispute .who{display:grid;gap:.5rem;margin-top:.55rem}
 .dispute .who div{font-size:.855rem;color:var(--ink-2)}
 .dispute .who b{color:var(--ink);font-weight:620}
+.dispute .who .lean{margin-left:.3rem;vertical-align:middle}
 .gap{margin-top:.8rem;border:1px dashed var(--line-2);border-radius:9px;padding:.75rem .9rem;
   font-size:.875rem;color:var(--ink-2)}
 .gap .glab{font-size:.72rem;font-weight:680;letter-spacing:.09em;text-transform:uppercase;
@@ -134,21 +159,115 @@ h1,h2,h3{line-height:1.22;text-wrap:balance;font-weight:660}
 .audit{margin-top:.7rem;display:flex;flex-wrap:wrap;gap:.4rem .5rem;align-items:center}
 .audit .n{font-variant-numeric:tabular-nums;font-weight:700}
 
+/* ---------- Your call: the question card ---------- */
 .fork{margin-top:.9rem;padding:1rem 1.05rem;border-color:var(--line-2)}
 .fork .fq{font-size:1.14rem;font-weight:500;margin-top:.55rem}
 .fork .fwhy{margin-top:.45rem;font-size:.885rem;color:var(--ink-2)}
 .sides{display:grid;gap:.55rem;margin-top:.85rem}
 @media (min-width:40rem){.sides{grid-template-columns:1fr 1fr}}
-.side{border:1px solid var(--line);border-radius:8px;padding:.7rem .8rem;background:var(--paper)}
-.side h4{font-size:.875rem;font-weight:640}
-.side p{margin-top:.3rem;font-size:.845rem;color:var(--ink-2)}
-.side .attr{margin-top:.45rem;font-size:.73rem;color:var(--muted)}
+.side{border:1px solid var(--line);border-radius:8px;padding:.7rem .8rem;background:var(--paper);
+  text-align:left;cursor:pointer;display:block;width:100%;position:relative;transition:border-color .12s,background .12s}
+.side:hover{border-color:var(--line-2)}
+.side[aria-checked="true"]{border-color:var(--accent);background:var(--accent-b);box-shadow:inset 0 0 0 1px var(--accent)}
+.side .sh{display:block;font-size:.875rem;font-weight:640;padding-right:1.4rem;line-height:1.3}
+.side .sp{display:block;margin-top:.3rem;font-size:.845rem;color:var(--ink-2)}
+.side .attr{display:block;margin-top:.45rem;font-size:.73rem;color:var(--muted)}
+.side .mark{position:absolute;top:.6rem;right:.7rem;width:1.05rem;height:1.05rem;border-radius:50%;
+  border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.7rem;color:var(--surface)}
+.side[aria-checked="true"] .mark{background:var(--accent);border-color:var(--accent)}
+.side[aria-checked="true"] .mark::after{content:"✓"}
+.side:focus-visible{outline-offset:1px}
+.qfoot{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin-top:.7rem;font-size:.8rem;color:var(--muted)}
+.chips{display:inline-flex;gap:.3rem;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:.15rem .6rem;
+  font-size:.76rem;font-weight:600;color:var(--ink-2);cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"],.chip[aria-checked="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip.ghost{background:transparent;border-style:dashed;color:var(--muted)}
+.chip.ghost[aria-checked="true"]{background:var(--sunk);color:var(--ink);border-style:solid;border-color:var(--line-2)}
+.linkish{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-size:.8rem}
+.stand{margin-top:.75rem;border-top:1px dashed var(--line-2);padding-top:.65rem;display:grid;gap:.35rem}
+.stand[hidden]{display:none}
+.stand .sl{font-size:.72rem;font-weight:680;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.stand .sr{display:grid;grid-template-columns:5rem 1fr;gap:.6rem;font-size:.84rem;color:var(--ink-2);align-items:baseline}
+.stand .sr b{color:var(--ink);font-weight:640}
+.st{display:inline-block;font-size:.72rem;font-weight:700;border-radius:4px;padding:0 .35rem;margin-right:.3rem;vertical-align:baseline;white-space:nowrap}
+.st.with{background:var(--accent);color:var(--surface)}
+.st.against{border:1px solid var(--ink-2);color:var(--ink-2)}
+.st.unstated{border:1px dashed var(--line-2);color:var(--muted)}
+.fork.answered .fq{font-size:.98rem}
+.fork.answered .fwhy,.fork.answered .sides,.fork.answered .qfoot,.fork.answered .stand{display:none}
+.summ{display:none;margin-top:.55rem;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;font-size:.84rem;color:var(--ink-2)}
+.fork.answered .summ{display:flex}
+.summ b{color:var(--ink);font-weight:640}
+
+/* ---------- Your call: the picture ---------- */
+.pic{margin-top:2.4rem;scroll-margin-top:6.4rem}
+.pic .card{padding:1rem 1.05rem}
+.pic .empty{color:var(--muted);font-size:.9rem;padding:.4rem 0}
+.crow{display:grid;grid-template-columns:1fr auto;gap:.45rem 1rem;align-items:end;padding:.8rem 0;border-top:1px solid var(--line)}
+.crow:first-of-type{border-top:0}
+.crow .who{min-width:9.5rem}
+.crow .who .nm{font-size:.98rem;font-weight:660}
+.crow .who .den{font-size:.76rem;color:var(--muted);margin-top:.05rem}
+.crow .pct{font-size:2rem;font-weight:660;line-height:1;letter-spacing:-.02em;grid-column:2;grid-row:1;justify-self:end}
+.crow .pct small{font-size:.9rem;font-weight:500;color:var(--muted);letter-spacing:0}
+.segbar{display:flex;gap:2px;height:1.15rem;grid-column:1 / span 2;grid-row:2}
+.seg{flex-basis:0;border-radius:3px;min-width:6px;background:transparent;border:1.5px solid var(--line-2);position:relative;cursor:default}
+.seg.with{background:var(--accent);border-color:var(--accent)}
+.seg.against{border-color:var(--ink-2)}
+.seg.unstated{border-style:dashed}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.75rem;color:var(--muted);margin-top:.6rem}
+.legend span{display:inline-flex;align-items:center;gap:.35rem}
+.legend i{display:inline-block;width:.9rem;height:.6rem;border-radius:2px;border:1.5px solid var(--line-2)}
+.legend i.with{background:var(--accent);border-color:var(--accent)}
+.legend i.against{border-color:var(--ink-2)}
+.legend i.unstated{border-style:dashed}
+.lens{margin-top:.9rem;display:flex;gap:.7rem;align-items:flex-start;padding:.7rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.sw{flex:none;width:2.2rem;height:1.25rem;border-radius:999px;border:1.5px solid var(--line-2);background:var(--surface);position:relative;cursor:pointer;margin-top:.1rem}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:.85rem;height:.85rem;border-radius:50%;background:var(--muted);transition:transform .15s}
+.sw[aria-checked="true"]{background:var(--accent);border-color:var(--accent)}
+.sw[aria-checked="true"]::after{background:var(--surface);transform:translateX(.95rem)}
+.lens .lt{font-size:.875rem;font-weight:620}
+.lens .ld{font-size:.8rem;color:var(--ink-2);margin-top:.15rem}
+.pw{margin-top:1rem;font-size:.885rem;color:var(--ink-2)}
+.pw ul{margin:.35rem 0 0 1.1rem}
+.pw li+li{margin-top:.2rem}
+.ledger{margin-top:1rem;overflow-x:auto}
+.ledger table{border-collapse:collapse;width:100%;font-size:.83rem}
+.ledger th{text-align:left;font-size:.7rem;font-weight:680;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:.35rem .4rem;border-bottom:1px solid var(--line-2)}
+.ledger td{padding:.45rem .4rem;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+.ledger td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+.ledger .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ledger .note{background:none;border:0;padding:0;cursor:help;text-align:left;font:inherit;color:inherit}
+.ledger .note:hover .st{outline:2px solid var(--accent-b)}
+@media (max-width:36rem){
+  .ledger thead{display:none}
+  .ledger table,.ledger tbody{display:block}
+  .ledger tr{display:grid;grid-template-columns:1fr auto auto;gap:.15rem .7rem;padding:.5rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .ledger td{display:block;padding:0;border:0}
+  .ledger td:first-child{grid-column:1 / span 2;grid-row:1}
+  .ledger td.num{grid-column:3;grid-row:1}
+  .ledger td:nth-child(2){grid-column:1;grid-row:2;color:var(--ink-2)}
+  .ledger td:nth-child(3){grid-column:2;grid-row:2}
+  .ledger td:nth-child(4){grid-column:3;grid-row:2}
+  .ledger td[data-c]::before{content:attr(data-c) " ";font-size:.7rem;font-weight:700;color:var(--muted)}
+}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;align-items:center}
+.loadbox{margin-top:.6rem;display:grid;gap:.35rem}
+.loadbox[hidden]{display:none}
+.loadrow{display:flex;gap:.4rem;flex-wrap:wrap}
+.loadrow input{flex:1;min-width:12rem;font:inherit;font-size:.83rem;padding:.4rem .55rem;border:1px solid var(--line-2);border-radius:7px;background:var(--surface);color:var(--ink)}
+.btn{border:1px solid var(--line-2);background:var(--surface);border-radius:7px;padding:.4rem .75rem;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.caveat{margin-top:.9rem;font-size:.8rem;color:var(--muted)}
+.caveat p+p{margin-top:.35rem}
 
 .term{font:inherit;color:inherit;background:none;border:0;padding:0;
   border-bottom:1px dashed var(--line-2);cursor:help}
 .term:hover{border-bottom-color:var(--accent);color:var(--accent)}
 .term[aria-expanded="true"]{color:var(--accent);border-bottom-color:var(--accent)}
-#pop{position:fixed;z-index:60;max-width:17rem;background:var(--surface);color:var(--ink);
+#pop{position:fixed;z-index:60;max-width:18rem;background:var(--surface);color:var(--ink);
   border:1px solid var(--line-2);border-radius:9px;box-shadow:0 6px 24px rgba(0,0,0,.16);
   padding:.65rem .75rem;font-size:.82rem;line-height:1.45;opacity:0;visibility:hidden;
   transition:opacity .12s ease}
@@ -171,16 +290,18 @@ footer.foot p+p{margin-top:.5rem}
       <button class="tab" role="tab" id="tab-evidence" aria-controls="view" aria-selected="false">What's the evidence?</button>
       <button class="tab" role="tab" id="tab-yours" aria-controls="view" aria-selected="false">Your call</button>
     </div>
+    <div id="prog" aria-live="polite"><span class="tnum" id="prog-t"></span><div class="track"><div class="fill" id="prog-f"></div></div><a href="#picture" id="prog-a">Your picture ↓</a></div>
   </div>
 </div>
 
 <div class="wrap">
   <div id="view" role="tabpanel" tabindex="-1"></div>
   <footer class="foot">
-    <p><b>Where this comes from.</b> Candidate positions come from CalMatters' 2026 voter guide and its reporting. Research findings name the organization that produced them and its leaning, so you can weigh it yourself.</p>
+    <p><b>Where this comes from.</b> Candidate positions come from CalMatters' 2026 voter guide and its reporting, plus KFF Health News where noted. Research findings name the organization that produced them and its leaning, so you can weigh it yourself.</p>
     <p><b>What we don't know, we say.</b> Nothing here is invented to fill a blank, and an empty space next to a candidate's name never means they oppose something.</p>
     <p><b>How much power the governor has</b> is our reading of how California government works, not a legal opinion, and we haven't attached a legal citation to each one yet.</p>
-    <p>A design prototype. It doesn't support any candidate or any policy.</p>
+    <p><b>Your answers stay in your browser.</b> The "Your call" view saves them on this device and in the page address so you can come back or share a link. Nothing is sent anywhere.</p>
+    <p>A design prototype. It doesn't support any candidate or any policy, and its result is a mirror of your answers, not a recommendation.</p>
   </footer>
 </div>
 
@@ -237,7 +358,12 @@ var G = {
  "randomized trial":"A study that assigns people to a program or a comparison group by chance, the strongest way to show the program itself caused a result.",
  "natural experiment":"A study using a real-world change that hit one group and not another, letting researchers compare them as though it were a designed trial.",
  "meta-analysis":"A study that pools the results of many earlier studies to see what they show together.",
- "case study":"A close look at one place or program. Useful for detail, weaker evidence that the same thing happens elsewhere."
+ "case study":"A close look at one place or program. Useful for detail, weaker evidence that the same thing happens elsewhere.",
+ "SB 976":"California's 2024 Protecting Our Kids from Social Media Addiction Act, which limits addictive algorithmic feeds and late-night notifications to minors. Most of it survived a first appeals-court challenge in 2025.",
+ "SB 53":"California's 2025 frontier-AI transparency law, in force since January 2026. It requires the handful of companies training the very largest AI models to publish safety frameworks and report serious incidents.",
+ "SB 1047":"A 2024 California bill that would have made large AI developers liable for catastrophic harms and required kill-switches. Governor Newsom vetoed it.",
+ "age verification":"Checking how old a user is before letting them in — by self-declared age, an ID, or a face scan that estimates age. Each is either easy to fake or hard on privacy.",
+ "First Amendment":"The US constitutional guarantee of free speech. Courts have used it to block several state laws restricting minors' access to social media."
 };
 
 function T(s){ if(!s) return "";
@@ -247,6 +373,8 @@ function T(s){ if(!s) return "";
 }
 var CAL="CalMatters 2026 voter guide";
 var POWER=["Not on their own","Partly","Largely yes"];
+var CAND={B:{name:"Becerra",full:"Xavier Becerra",party:"D"},H:{name:"Hilton",full:"Steve Hilton",party:"R"}};
+var VERIFIED=122; // quoted findings refetched and matched — checked against research/logs by scripts/check_site_numbers.py
 
 var AREAS=[
 {id:"housing",name:"Housing and rent",power:0,
@@ -265,18 +393,22 @@ var AREAS=[
  disputes:[
   {q:"Do rent caps shrink the number of rentals?",
    shape:"Researchers disagree, and not along political lines, which suggests a genuine open question rather than a political reflex.",
-   who:[{s:"Stanford study of San Francisco",lean:"academic, [[natural experiment]]",p:"Yes. Landlords covered by the rule cut the rentals they offered by 15%, pushing rents across the city up about 5%. The same study found covered tenants were about 20% more likely to stay put."},
+   who:[{s:"Stanford study of San Francisco",lean:"academic",kind:"[[natural experiment]]",p:"Yes. Landlords covered by the rule cut the rentals they offered by 15%, pushing rents across the city up about 5%. The same study found covered tenants were about 20% more likely to stay put."},
         {s:"Urban Institute",lean:"center-left",p:"Not necessarily. The claim that caps stop new building has little evidence behind it, because most laws exempt new buildings. Losses come from apartments being converted to condos, which a law can restrict."},
         {s:"Manhattan Institute",lean:"right",p:"Yes, and the cost lands on people who rent later. In New York, rents on uncapped apartments ran 22–25% higher than they otherwise would have."}]},
   {q:"Would cutting back CEQA get more homes built?",
    shape:"Contested, and the research is thinner than the argument is loud.",
    who:[{s:"Urban Institute",lean:"center-left",p:"Cost, financing and local planning rules hold up far more projects than [[CEQA]] does."},
         {s:"Manhattan Institute",lean:"right",p:"Delay and the risk of being sued kill projects before anyone proposes them."},
-        {s:"What actually happened",lean:"fact, not opinion",p:"In 2025 the Legislature exempted most urban infill housing from [[CEQA]] anyway. Whether that produces more homes is now measurable rather than arguable."}]}],
+        {s:"What actually happened",lean:"fact",p:"In 2025 the Legislature exempted most urban infill housing from [[CEQA]] anyway. Whether that produces more homes is now measurable rather than arguable."}]}],
  fork:{q:"When rents are capped, people already renting gain and people renting later pay more. Is that trade worth making?",
   why:"Every source above accepts the trade exists. None can settle whether it's the right one, because that isn't a question about evidence.",
+  short:["Cap rents","Don't cap"],
   sides:[{h:"Yes — staying put is worth protecting",p:"Being forced to move damages health, schooling and community ties. Protecting people where they already live is a fair thing for a government to do, even if someone else pays.",a:"Urban Institute, center-left"},
-         {h:"No — it favors whoever got there first",p:"It puts people who already hold a lease ahead of newcomers and the young, who had no say. That cost is real, and the usual framing hides it.",a:"Manhattan Institute, right"}]}},
+         {h:"No — it favors whoever got there first",p:"It puts people who already hold a lease ahead of newcomers and the young, who had no say. That cost is real, and the usual framing hides it.",a:"Manhattan Institute, right"}],
+  map:{B:0,H:null},
+  mapNote:{B:"Backs rent caps, including keeping and enforcing AB 1482 (CalMatters).",
+           H:"His housing platform is entirely about building more. We found no statement for or against rent caps, so we can't place him."}}},
 
 {id:"homelessness",name:"Homelessness",power:1,
  stake:"187,000 Californians were counted homeless in January 2024, an all-time high, about two-thirds of them sleeping outside.",
@@ -297,19 +429,23 @@ var AREAS=[
         {s:"Urban Institute",lean:"center-left",p:"Homelessness is rising because housing costs rose and pandemic aid ended. Blaming the approach for a problem driven by prices misreads the cause."}]},
   {q:"Does it improve health or save money?",
    shape:"Split, and the strongest evidence is narrower than either side's slogan.",
-   who:[{s:"Study of ~300,000 US veterans",lean:"academic, working paper",p:"Enrolling in [[Housing First]] cut deaths over three years by 4.6 percentage points — measured against no program at all, not against requiring treatment first."},
+   who:[{s:"Study of ~300,000 US veterans",lean:"academic",kind:"working paper",p:"Enrolling in [[Housing First]] cut deaths over three years by 4.6 percentage points — measured against no program at all, not against requiring treatment first."},
         {s:"Manhattan Institute",lean:"right",p:"System-wide savings aren't supported. They show up only for a small group of very heavy users of emergency services."}]}],
  correction:"An earlier version of this page said 23–39% of people in treatment-first programs stay housed. We could only trace that figure to advocacy fact sheets with no underlying study, so we removed it. The ~80% retention figure for [[Housing First]] does trace to a published trial and stands.",
  fork:{q:"If housing people unconditionally keeps them housed but doesn't make them sober, and requiring sobriety first doesn't keep them housed — which failure do you accept?",
   why:"The evidence answers which approach keeps more people off the street. It cannot tell you whether that's the only thing that should count.",
+  short:["Housing first","Sobriety first"],
   sides:[{h:"Housing is the precondition",p:"People engage with treatment once they have a door that locks and an address. Making sobriety the price of entry means the people in the worst shape get help last.",a:"Urban Institute and the trial evidence"},
-         {h:"Sobriety and public order count too",p:"Housing retention isn't the only thing worth measuring. Paying for an apartment for someone in active addiction, with nothing asked in return, isn't obviously a good outcome.",a:"Manhattan Institute, right"}]}},
+         {h:"Sobriety and public order count too",p:"Housing retention isn't the only thing worth measuring. Paying for an apartment for someone in active addiction, with nothing asked in return, isn't obviously a good outcome.",a:"Manhattan Institute, right"}],
+  map:{B:null,H:1},
+  mapNote:{B:"Would fund prevention and rent help and says people shouldn't be able to refuse shelter — but has taken no position on requiring sobriety first, so we can't place him on this question.",
+           H:"Would fund sober housing rather than shelters that take people whether or not they're sober (CalMatters)."}}},
 
 {id:"healthcare",name:"Health care",power:0,
- stake:"California spends roughly $10 billion a year covering about 1.4 million immigrants without legal status — money the federal government won't match.",
+ stake:"California spends roughly $10 billion a year covering immigrants without legal status — 1.4 million adults and 217,000 children at the program's peak — money the federal government won't match.",
  powerLine:"Very little alone.",
  needs:"Who qualifies for [[Medi-Cal]] is set in law, so changing it means passing a bill. Big changes often also need a [[federal waiver]] from Washington.",
- becerra:{status:"sourced",text:"Has moved from backing [[single-payer]] toward widening coverage. Wants to cut insurer administration costs, expand remote appointments and recruit more health workers. Ran the federal health department 2021–2025."},
+ becerra:{status:"sourced",text:"Publicly opposed the 2025 enrollment freeze, premiums and benefit cuts for immigrants without legal status, arguing that excluding people from routine care pushes them into emergency rooms. Has moved from backing [[single-payer]] toward widening coverage; wants to cut insurer administration costs and recruit more health workers. Ran the federal health department 2021–2025.",src:"CalMatters 2026 voter guide; KFF Health News"},
  hilton:{status:"sourced",text:"Would end full [[Medi-Cal]] coverage for immigrants without legal status and redirect the money to working Californians. Wants more competition between insurers."},
  audit:{examined:30,cited:21,rejected:9},
  agreed:["These immigrants are already barred from federal Medicaid, Medicare and the insurance marketplaces. Anything California provides, California pays for alone.",
@@ -319,17 +455,21 @@ var AREAS=[
  disputes:[
   {q:"How many people would actually lose coverage?",
    shape:"Official projections and early real-world numbers are far apart, and nobody has reconciled them.",
-   who:[{s:"California's [[LAO]]",lean:"nonpartisan, official",p:"The freeze and premiums alone would cut comprehensive coverage for about 1.5 million adults — 64% of the group — by 2029–30."},
-        {s:"CalMatters reporting",lean:"nonprofit newsroom",p:"Early data is far smaller: roughly 86,000 fewer people covered in the first months of the freeze."}]},
+   who:[{s:"California's [[LAO]]",lean:"official",p:"The freeze and premiums alone would cut comprehensive coverage for about 1.5 million adults by 2029–30 — 64% of the group, measured against how many would otherwise be enrolled by then."},
+        {s:"CalMatters reporting",lean:"newsroom",p:"Early data is far smaller: roughly 86,000 fewer people covered in the first months of the freeze."}]},
   {q:"Is this a saving, or does the cost reappear elsewhere?",
    shape:"A disagreement about modeling, not about any single number.",
-   who:[{s:"KFF",lean:"center, health policy",p:"Emergency Medicaid was 0.4% of national Medicaid spending. Take away routine care and costs shift to emergency rooms and hospitals rather than disappearing."},
+   who:[{s:"KFF",lean:"center",kind:"health policy",p:"Emergency Medicaid was 0.4% of national Medicaid spending. Take away routine care and costs shift to emergency rooms and hospitals rather than disappearing."},
         {s:"Manhattan Institute",lean:"right",p:"Emergency billing attributed to California jumped from $1.6bn to $6.4bn. The offset is smaller and better hidden than claimed."},
         {s:"AEI",lean:"center-right",p:"Whatever the theory, California's actual costs have repeatedly overshot its own forecasts."}]}],
  fork:{q:"Should California taxpayers fund routine and preventive care for residents who are in the country illegally?",
   why:"Both sides accept the same facts about cost and coverage. They disagree about who a state owes care to.",
+  short:["Cover them","Don't fund it"],
   sides:[{h:"Need and residency, not immigration status",p:"These are long-term residents who work, pay taxes and get sick. Excluding them from routine care doesn't make them stop needing care; it moves it to the emergency room.",a:"California Budget & Policy Center, center-left"},
-         {h:"A state can't underwrite unlimited obligations",p:"California budgeted one number and spent double. It's roughly $10 billion a year of state-only money while the state faces a shortfall.",a:"Manhattan Institute and AEI, center-right"}]}},
+         {h:"A state can't underwrite unlimited obligations",p:"California budgeted one number and spent double. It's roughly $10 billion a year of state-only money while the state faces a shortfall.",a:"Manhattan Institute and AEI, center-right"}],
+  map:{B:0,H:1},
+  mapNote:{B:"Publicly opposed the 2025 freeze, premiums and benefit cuts and argues exclusion just moves care to emergency rooms (KFF Health News).",
+           H:"Would end full Medi-Cal coverage for immigrants without legal status (CalMatters)."}}},
 
 {id:"immigration",name:"Immigration",power:0,
  stake:"California has 10.9 million immigrants, roughly 2.25 million of them without legal status.",
@@ -340,22 +480,26 @@ var AREAS=[
  audit:{examined:24,cited:10,rejected:14},
  agreed:["No credible study we found says sanctuary policies increase crime. The best estimates find no effect either way.",
   "[[ICE detainer|Detainers]] are requests, not court orders. Declining them is lawful.",
-  "[[SB 54]] doesn't stop investigation, arrest or prosecution, and it carves out serious felonies. More than 4,000 people were still transferred to federal custody.",
+  "[[SB 54]] doesn't stop investigation, arrest or prosecution, and it carves out serious felonies. More than 4,000 people were still transferred from California jails to federal custody between 2018 and 2023.",
   "Sanctuary policies do measurably cut deportations — about a third — which is their intended effect."],
  disputes:[
   {q:"Do immigrants under-report crime, and do these policies fix it?",
    shape:"Genuinely unresolved. The evidence here is much weaker than the evidence on crime rates.",
-   who:[{s:"American Sociological Review study",lean:"peer-reviewed",p:"Latinos became more likely to report violent victimization after their metro area adopted a sanctuary policy. But the data runs 1980–2004."},
-        {s:"Center for Immigration Studies",lean:"right, restrictionist",p:"Federal victimization survey data from 2017–19 shows immigrants reporting crimes at rates equal to or above the US-born."},
+   who:[{s:"American Sociological Review study",lean:"academic",kind:"peer-reviewed",p:"Latinos became more likely to report violent victimization after their metro area adopted a sanctuary policy. But the data runs 1980–2004."},
+        {s:"Center for Immigration Studies",lean:"right",kind:"restrictionist",p:"Federal victimization survey data from 2017–19 shows immigrants reporting crimes at rates equal to or above the US-born."},
         {s:"Urban Institute",lean:"center-left",p:"In 2025, 11% of adults in immigrant families avoided talking to police, rising to 21% where people knew of local immigration enforcement."}]},
   {q:"Does 'no effect on crime' settle it?",
    shape:"Both sides accept the crime finding and disagree about what it means.",
-   who:[{s:"PNAS study",lean:"peer-reviewed",p:"Sanctuary cut deportations by a third while leaving crime and arrest rates unchanged."},
-        {s:"Congressional Research Service",lean:"nonpartisan, official",p:"Summarizes critics' actual argument: it isn't about aggregate rates, it's that declining custody transfers releases specific removable people with convictions."}]}],
+   who:[{s:"PNAS study",lean:"academic",kind:"peer-reviewed",p:"Sanctuary cut deportations by a third while leaving crime and arrest rates unchanged."},
+        {s:"Congressional Research Service",lean:"official",p:"Summarizes critics' actual argument: it isn't about aggregate rates, it's that declining custody transfers releases specific removable people with convictions."}]}],
  fork:{q:"Should California police help enforce federal immigration law, even if the crime evidence is a wash?",
   why:"When the aggregate numbers show no effect, what's left is a question about what a state's police are for.",
+  short:["Keep sanctuary","End sanctuary"],
   sides:[{h:"Local police shouldn't be a federal immigration arm",p:"A state can decline to spend its own police budget on a federal job. Trust matters more than the deportations forgone.",a:"CRS's summary of supporters; Urban Institute"},
-         {h:"Declining transfers has identifiable costs",p:"Handing someone over inside a jail is the safest and cheapest way to remove a person with convictions. Refusing means arrests happen in the community instead.",a:"CRS's summary of critics; Center for Immigration Studies"}]}},
+         {h:"Declining transfers has identifiable costs",p:"Handing someone over inside a jail is the safest and cheapest way to remove a person with convictions. Refusing means arrests happen in the community instead.",a:"CRS's summary of critics; Center for Immigration Studies"}],
+  map:{B:0,H:1},
+  mapNote:{B:"Would defend SB 54 and resist federal attempts to weaken it (CalMatters).",
+           H:"Wants to overturn SB 54 so local police can work with federal immigration agents (CalMatters)."}}},
 
 {id:"crime",name:"Crime and prisons",power:2,
  stake:"California's prison population has fallen sharply and the state now runs more prison beds than it needs.",
@@ -376,16 +520,20 @@ var AREAS=[
         {s:"NBER research",lean:"academic",p:"Deterrence is real and measurable. California's own Proposition 8 sentence enhancements cut covered crimes more than 10% within a year."}]},
   {q:"Did cutting penalties in 2014 raise crime?",
    shape:"Sources split on which crimes and which data.",
-   who:[{s:"PPIC",lean:"nonpartisan, California",p:"No detectable effect on violent crime; about a 9% rise in larceny theft relative to other states."},
+   who:[{s:"PPIC",lean:"center",kind:"California",p:"No detectable effect on violent crime; about a 9% rise in larceny theft relative to other states."},
         {s:"Manhattan Institute",lean:"right",p:"Riverside County prosecution data shows more reoffending, including serious felonies, and more failures to appear."},
-        {s:"National Institute of Justice",lean:"federal, official",p:"Rates the reoffending evidence as promising in the direction of *reduced* rearrest overall, while flagging a significant caveat."}]}],
+        {s:"National Institute of Justice",lean:"official",p:"Rates the reoffending evidence as promising in the direction of *reduced* rearrest overall, while flagging a significant caveat."}]}],
  fork:{q:"When the evidence says extra incarceration buys a small and shrinking crime reduction, is buying it still worth it?",
   why:"Both sides can accept the same estimate and still disagree, because they're weighing different ledgers.",
+  short:["Lock up more","Spend elsewhere"],
   sides:[{h:"The victim's ledger",p:"A shoplifting rate well above 2019 isn't an abstraction. It falls hardest on small retailers and the neighborhoods they serve, and a small measured effect is still a real person's loss prevented.",a:"Manhattan Institute, right"},
-         {h:"What the money and years could otherwise buy",p:"If most of the crime decline came from things other than prison, prison is an expensive lever to keep pulling, and the years belong to someone.",a:"Vera Institute, center-left"}]}},
+         {h:"What the money and years could otherwise buy",p:"If most of the crime decline came from things other than prison, prison is an expensive lever to keep pulling, and the years belong to someone.",a:"Vera Institute, center-left"}],
+  map:{B:null,H:0},
+  mapNote:{B:"Voted for Prop 36 and would fund it, but has not backed longer sentences generally — a mixed record on this exact question, so we don't place him.",
+           H:"Would reopen closed prisons and cut back early release for good behavior (CalMatters)."}}},
 
 {id:"climate",name:"Climate and energy",power:2,
- stake:"Californians paid $5.79 a gallon against a $3.66 national average. How much of that gap is climate policy is the whole argument.",
+ stake:"Californians paid $5.79 a gallon against $3.66 in Texas, on the latest federal data. How much of that gap is climate policy is the whole argument.",
  powerLine:"More than in any other area on this page.",
  needs:"Many climate rules — including the 2035 date for ending new gas car sales — are [[regulation|regulations]] written by [[CARB]], not laws. The governor appoints that board.",
  routes:"That makes this the one place where the election changes policy fastest, without a single vote in [[the Legislature]].",
@@ -395,22 +543,26 @@ var AREAS=[
  agreed:["The rules do raise pump prices, and the cost is passed to drivers rather than absorbed by fuel suppliers.",
   "The combined cost of [[cap-and-invest]] plus the [[Low Carbon Fuel Standard]] is measured in tens of cents a gallon, not dollars.",
   "That's smaller than California's own fuel taxes — 61.2 cents state plus 18.4 federal — which a governor cannot change alone.",
-  "Even the largest official estimate explains only part of the $2.13 gap with cheaper states."],
+  "Even the largest official estimate explains only part of the $2.13 gap with Texas."],
  disputes:[
   {q:"How many cents a gallon do the rules actually add?",
    shape:"Official bodies disagree with each other, which is worth seeing plainly.",
-   who:[{s:"California's [[LAO]]",lean:"nonpartisan, official",p:"About 22 cents for [[cap-and-invest]] plus about 9 cents for the [[Low Carbon Fuel Standard]], as of December 2025."},
-        {s:"California Energy Commission",lean:"state agency",p:"About 25 plus 17 cents for January 2026, derived from costs refiners themselves report."},
-        {s:"A March 2025 Energy Commission estimate",lean:"state agency",p:"Environmental compliance broadly could add as much as 54 cents."}]},
+   who:[{s:"California's [[LAO]]",lean:"official",p:"About 22 cents for [[cap-and-invest]] plus about 9 cents for the [[Low Carbon Fuel Standard]], as of December 2025."},
+        {s:"California Energy Commission",lean:"agency",p:"About 25 plus 17 cents for January 2026, derived from costs refiners themselves report."},
+        {s:"A March 2025 Energy Commission estimate",lean:"agency",p:"Environmental compliance broadly could add as much as 54 cents."}]},
   {q:"Are high prices mainly climate rules, or mainly something else?",
    shape:"The sharpest split on this page, and it turns on what you're comparing.",
-   who:[{s:"CARB's own breakdown",lean:"state agency",p:"Environmental programs account for about 6% of the 2019–2023 gas price rise, against 35% for crude oil and 47% for refining and distribution."},
+   who:[{s:"CARB's own breakdown",lean:"agency",p:"Environmental programs account for about 6% of the 2019–2023 gas price rise, against 35% for crude oil and 47% for refining and distribution."},
         {s:"Hoover Institution",lean:"right",p:"For electricity it *is* policy: California and Texas have roughly equal wholesale power costs, but California retail prices are about double."},
         {s:"Manhattan Institute",lean:"right",p:"State-specific factors together — taxes, climate programs, the special fuel blend, supply limits — account for more than half the gallon."}]}],
  fork:{q:"Should Californians pay a visible premium at the pump and on the power bill to cut emissions faster than the rest of the country?",
   why:"The measured cost is now reasonably well established. Whether it's worth paying is not a question measurement answers.",
-  sides:[{h:"Keep the price signal",p:"The measured cost is roughly 31–42 cents on a $5.55 gallon — less than the state's own fuel taxes. Economists broadly agree pricing carbon is cheaper per ton than mandating equivalent cuts.",a:"LAO, CARB, the IGM economists panel, RFF"},
-         {h:"Relief now",p:"California households pay roughly double Texas rates for electricity on essentially equal wholesale costs. That premium is paid every month by people who didn't choose it.",a:"Hoover Institution and Manhattan Institute, right"}]}},
+  short:["Keep price signal","Relief now"],
+  sides:[{h:"Keep the price signal",p:"The measured cost is roughly 31–42 cents on a $5.55 gallon (June 2026) — less than the state's own fuel taxes. Economists broadly agree pricing carbon is cheaper per ton than mandating equivalent cuts.",a:"LAO, CARB, the IGM economists panel, RFF"},
+         {h:"Relief now",p:"California households pay roughly double Texas rates for electricity on essentially equal wholesale costs. That premium is paid every month by people who didn't choose it.",a:"Hoover Institution and Manhattan Institute, right"}],
+  map:{B:0,H:1},
+  mapNote:{B:"Supports the clean energy shift, though “open to revising” targets that push prices too high — a hedged yes (CalMatters).",
+           H:"Would roll back the climate rules and end renewable-purchase requirements (CalMatters)."}}},
 
 {id:"taxes",name:"Taxes and the cost of living",power:0,
  stake:"The income tax funds most of California's [[General Fund]], and roughly half of it comes from high earners.",
@@ -420,7 +572,7 @@ var AREAS=[
  becerra:{status:"sourced",text:"Backs the [[progressive income tax]] and extending a higher rate on top earners to pay for schools. Would crack down on [[price gouging]]. Opposes the billionaire wealth tax on this year's ballot."},
  hilton:{status:"sourced",text:"Would end state income tax on the first $150,000 earned and apply a [[flat tax]] above that, halve the gas tax, and scrap the $800 company registration fee. Also opposes the wealth tax."},
  audit:{examined:20,cited:11,rejected:9},
- headline:"The most important thing we found is an absence. <b>Nobody independent has costed Hilton's tax plan.</b> Not the [[LAO]], not the Department of Finance, not the Tax Foundation, not ITEP, not the California Budget & Policy Center, not any news outlet. Every figure in circulation traces back to the campaign itself. The $8 billion number Hilton cites, he attributes on the record to a conversation — not an analysis — and it appears to cover the exemption alone. The gas tax cut has no estimate from anyone. We report the absence rather than repeat a number.",
+ headline:"The most important thing we found is an absence. <b>Nobody independent has costed Hilton's tax plan</b> — not the [[LAO]], the Department of Finance, the Tax Foundation, ITEP, the California Budget & Policy Center, or any news outlet. Every figure in circulation traces back to the campaign; the $8 billion Hilton cites he attributes to a conversation, not an analysis, and it appears to cover the exemption alone. The gas tax cut has no estimate from anyone. We report the absence rather than repeat a number.",
  agreed:["The income tax is California's largest tax and funds most of the [[General Fund]]. The [[LAO]], Tax Foundation and ITEP all agree.",
   "High earners pay roughly half of it, which makes revenue swing more than five times as much as income does.",
   "High earners do respond to state tax rates. The argument is about how much, not whether.",
@@ -437,8 +589,12 @@ var AREAS=[
         {s:"Tax Foundation",lean:"center-right",p:"Those distributional analyses understate growth and mobility effects and rest on contestable assumptions about who really bears a tax."}]}],
  fork:{q:"Should California trade a top-heavy progressive income tax for a flatter one with a large exemption, accepting more revenue risk?",
   why:"Both sides agree the current tax is volatile and that high earners respond to rates. They disagree about which risk is worse.",
+  short:["Keep progressive","Flatter tax"],
   sides:[{h:"Progressivity and adequacy first",p:"The income tax funds most of the General Fund, the state already faces an almost $18 billion shortfall, and nobody has shown what would replace the money.",a:"ITEP, California Budget & Policy Center, Brookings"},
-         {h:"Stability and letting people keep more",p:"A tax where half the revenue comes from the top 1% and which swings five times as much as income is a structural weakness, not a strength.",a:"Tax Foundation and Hoover, center-right"}]}},
+         {h:"Stability and letting people keep more",p:"A tax where half the revenue comes from the top 1% and which swings five times as much as income is a structural weakness, not a strength.",a:"Tax Foundation and Hoover, center-right"}],
+  map:{B:0,H:1},
+  mapNote:{B:"Backs the progressive income tax and a higher rate on top earners for schools (CalMatters).",
+           H:"Would exempt the first $150,000 and apply a flat tax above it (CalMatters)."}}},
 
 {id:"education",name:"Schools",power:1,
  stake:"49% of California students met the state English standard in 2025, and only 29% of fourth-graders were proficient on the national test.",
@@ -454,8 +610,8 @@ var AREAS=[
  disputes:[
   {q:"Do the gains credited to holding third-graders back come from the held-back year, or the reading help?",
    shape:"Three states, three different answers — and the difference between them is the whole policy question.",
-   who:[{s:"Indiana study",lean:"academic preprint",p:"Retention itself produced substantial gains that persisted into middle school."},
-        {s:"Michigan study",lean:"academic preprint",p:"The same gains appeared in districts that held back *nobody*. Flagging plus reading support did the work."},
+   who:[{s:"Indiana study",lean:"academic",kind:"preprint",p:"Retention itself produced substantial gains that persisted into middle school."},
+        {s:"Michigan study",lean:"academic",kind:"preprint",p:"The same gains appeared in districts that held back *nobody*. Flagging plus reading support did the work."},
         {s:"Florida study (NBER)",lean:"academic",p:"Early gains are real but fade entirely against same-age peers, with no effect on high school graduation."}]},
   {q:"Do charter schools improve results?",
    shape:"The honest answer is that it depends, and on what it depends is knowable.",
@@ -464,36 +620,166 @@ var AREAS=[
         {s:"Brookings",lean:"center-left",p:"Feared harm to children left in district schools mostly doesn't show up. But the literature overall is mixed enough to caution against confident claims either way."}]}],
  fork:{q:"Should a test score decide whether an eight-year-old repeats a year, or should that call sit with the child's teachers and family?",
   why:"The research can tell you what retention does. It cannot tell you who should hold the pen.",
+  short:["Test cutoff","Teacher's call"],
   sides:[{h:"A hard cutoff is the only thing that changes behavior",p:"Discretion is how children get passed along unable to read. A bright line forces the system to act while there's still time.",a:"Hilton; Hoover; supporters of Mississippi-style literacy laws"},
-         {h:"Mandate the support, not the hold-back",p:"If flagging plus intensive help produces the gains even where nobody is retained, then retention is the costly part contributing least.",a:"The Michigan study authors; PPIC; teachers' organizations"}]}},
+         {h:"Mandate the support, not the hold-back",p:"If flagging plus intensive help produces the gains even where nobody is retained, then retention is the costly part contributing least.",a:"The Michigan study authors; PPIC; teachers' organizations"}],
+  map:{B:null,H:0},
+  mapNote:{B:"Has released no education platform (CalMatters), so there is nothing to place.",
+           H:"Has said in interviews he supports holding back third-graders who can't read well enough; backs phonics (CalMatters)."}}},
 
 {id:"tech",name:"Technology and AI",power:0,
- stake:"Whether California writes rules for artificial intelligence, or gets out of the way.",
- powerLine:"Little alone — this needs legislation.",
- needs:"New AI rules would be laws. The governor's real power is to sign or [[veto]] what [[the Legislature]] sends, which in practice has mattered a lot recently.",
- becerra:{status:"sourced",text:"Wants guardrails: banning social media for under-16s, requiring companies to disclose when AI is used in hiring, and using AI to make government work better."},
- hilton:{status:"sourced",text:"Opposes new restrictions and wants to cut existing AI regulation to keep the industry in California. Says he uses a flip phone."},
- audit:null,
- gapQ:"We haven't researched this one, and we'd flag something a summary would hide: credible independent evidence on the effects of AI regulation is genuinely thin. This is a new area where honest analysts disagree about basics, so a confident summary would be the wrong thing to give you."}
+ stake:"36% of US teens are on at least one social platform “almost constantly.” Both candidates call kids' phone and social media use a problem; one would legislate, the other wouldn't.",
+ powerLine:"Little alone — every rule here is a law.",
+ needs:"An under-16 social media ban, AI-in-hiring disclosure or a rollback of existing AI rules would each be a bill through [[the Legislature]]. The governor's real power is to sign or [[veto]] — which has decided this recently: Newsom vetoed [[SB 1047]] in 2024 and signed [[SB 53]] in 2025.",
+ routes:"Then come the courts. California's existing kids' law, [[SB 976]], spent a year in litigation the governor doesn't control, and state age-verification laws elsewhere have been blocked on [[First Amendment]] grounds.",
+ becerra:{status:"sourced",text:"Would ban social media for under-16s by law, require companies to disclose when AI is used in hiring decisions, track AI's effect on jobs, and use AI to make government run better."},
+ hilton:{status:"sourced",text:"Declined to back any regulations or bans, and wants to cut existing AI regulation to keep the industry growing in California. Would encourage — without legislation — a norm that no child under 16 has a smartphone. Says he uses a flip phone."},
+ audit:{examined:27,cited:15,rejected:12},
+ gapsFound:"Two things we looked for and couldn't find. First, any study measuring whether a state technology law has moved firms, jobs or investment out of a state — only trade-association surveys about hypothetical rules exist, so every “companies will leave” and “companies won't leave” claim below is unmeasured. Second, a well-identified study of under-16s and today's feeds; the strongest causal study is of college students in 2005. We say so rather than pretend.",
+ agreed:["The best-identified causal study finds social media's arrival worsened mental health in the group it studied — US college students in 2004–06 — and [[randomized trial|randomized trials]] on adults find that stepping away raises well-being and that use is habit-forming.",
+  "The consensus scientific review of the adolescent literature does not conclude that social media causes population-level changes in teen mental health. Meta-analyses find small, inconsistent effects; sleep loss is the most plausible mechanism and early-adolescent girls the most sensitive group.",
+  "The one country that has banned under-16s, Australia, saw little immediate change: over 85% of under-16s reported still using the platforms three months in, because [[age verification]] was mostly self-declaration. Face scans can't reliably tell 13 from 14.",
+  "California already legislates here. [[SB 976]] restricts addictive feeds for minors and mostly survived its first appeal; [[SB 53]] makes a handful of frontier-AI developers publish safety frameworks and mostly codifies what they already did. Broader AI-in-decisions disclosure bills have stalled three years running under industry lobbying.",
+  "The only evaluated AI-in-hiring disclosure law, New York City's, produced 14 audit reports among 267 employers."],
+ disputes:[
+  {q:"Does social media harm teenagers enough to justify a legal age limit?",
+   shape:"The strongest causal study and the consensus review point in different directions, and both are right about what they measured.",
+   who:[{s:"American Economic Review study of Facebook's campus rollout",lean:"academic",kind:"[[natural experiment]]",p:"Yes for the group it studied: Facebook's arrival raised depression and anxiety among college students, and adults randomized off the platform report higher well-being and use it less afterwards."},
+        {s:"National Academies review",lean:"official",kind:"consensus body",p:"The population-level literature on adolescents is too small and inconsistent to support a causal conclusion. Effects that do appear are concentrated in sensitive windows and run mainly through sleep."}]},
+  {q:"Would an under-16 ban actually keep under-16s off social media?",
+   shape:"So far the answer is no, and the reason is technical rather than legal.",
+   who:[{s:"BMJ study of Australia's ban",lean:"academic",kind:"early evaluation",p:"Three months in, over 85% of under-16s reported still using the platforms — age checks were self-declared or a selfie and easily bypassed. Small sample, one state, self-reported."},
+        {s:"Congressional Research Service",lean:"official",p:"State age-verification laws have been blocked, upheld and struck down in roughly equal measure on free-speech grounds, and facial age estimation cannot reliably separate 13 from 14."}]},
+  {q:"Do state AI rules cost California its industry?",
+   shape:"An argument from principle on one side and from what actually passed on the other. Nobody has measured it.",
+   who:[{s:"AEI",lean:"center-right",p:"In principle yes: a patchwork of state rules dampens innovation and makes compliance a nightmare for developers. Offered as economic reasoning, without a measured example."},
+        {s:"Brookings",lean:"center-left",p:"The law California actually passed, [[SB 53]], applies to five to eight firms and mostly codifies what they already do; the industry did not fight it. Some investors still worry about indirect costs reaching startups."},
+        {s:"CalMatters reporting",lean:"newsroom",p:"The broader disclosure bills that would bite have been stalled by lobbying — the Judicial Council put one at up to $300 million a year for the state — but there is no reported evidence any rule has moved a company out."}]}],
+ fork:{q:"When the harm is plausible but the evidence is unsettled and the fix is easy to evade, should the state pass the rule anyway or leave it to families and companies?",
+  why:"Every source accepts the same pair of facts: the causal evidence of harm is real but narrower than the alarm, and the one legal age limit anyone has tried was mostly bypassed within months. What no data settles is whether a government should act on plausible harm before the evidence is in. Both candidates agree the problem is real; they disagree about that.",
+  short:["Regulate now","Wait, don't legislate"],
+  sides:[{h:"Act on plausible harm",p:"A causal study, deactivation trials and habit-formation evidence all point the same way, and the group most at risk can't wait for a perfect literature. A leaky rule still moves the default, as SB 976 did — and California's actual AI law turned out to bind a handful of firms that didn't even fight it.",a:"The AER natural experiment and deactivation trials; the sleep and sensitive-window findings in the National Academies review; Brookings on SB 53"},
+         {h:"Don't legislate what you can't yet show or enforce",p:"The consensus review found no population-level effect; the only real ban left 85% of under-16s online while adding age-check friction for everyone; New York's hiring-disclosure law produced 14 audits among 267 employers. Rules that don't deliver teach people rules don't work, and layer unmeasured costs on the industry the state depends on.",a:"The National Academies' causal caution; the Australian evaluation; CRS; the Local Law 144 study; AEI"}],
+  map:{B:0,H:1},
+  mapNote:{B:"Supports banning under-16s from social media by law and requiring AI-in-hiring disclosure (CalMatters).",
+           H:"Declined to back any regulations or bans; would cut AI regulation; prefers a social norm to a law on kids' phones (CalMatters)."}}}
 ];
 
+/* ============================================================
+   SCORING — a pure function, no DOM. Fenced so tests can lift it.
+   ============================================================ */
+/*SCORE-BEGIN*/
+var SCORE=(function(){
+ var PW={0:1,1:2,2:3}; // power lens: Not alone ×1, Partly ×2, Largely ×3 — same 1/2/3 as the meter in view 1
+ var W={1:"a little",2:"some",3:"a lot"};
+ function status(a,c,side){
+  if(side===null||side===undefined) return "skip";
+  var m=a.fork.map[c];
+  if(m===null||m===undefined) return "unstated";
+  return m===side?"with":"against";
+ }
+ function score(areas,ans,opts){
+  opts=opts||{};
+  var out={answered:0,total:0,cands:{B:{k:0,n:0,wm:0,ws:0,pct:null},H:{k:0,n:0,wm:0,ws:0,pct:null}},rows:[],leader:null,partWays:[]};
+  areas.forEach(function(a){
+   if(!a.fork) return;
+   out.total++;
+   var an=ans[a.id]; if(!an) return;
+   out.answered++;
+   var w=an.w||2, weight=w*(opts.power?PW[a.power]:1);
+   var row={id:a.id,name:a.name,side:an.side,w:w,weight:weight,power:a.power,
+            label:(an.side===null||an.side===undefined)?"Skipped":a.fork.short[an.side]};
+   ["B","H"].forEach(function(c){
+    var st=status(a,c,an.side); row[c]=st;
+    if(st==="with"||st==="against"){ out.cands[c].n++; out.cands[c].ws+=weight;
+     if(st==="with"){ out.cands[c].k++; out.cands[c].wm+=weight; } }
+   });
+   out.rows.push(row);
+  });
+  ["B","H"].forEach(function(c){ var x=out.cands[c]; x.pct=x.ws?Math.round(100*x.wm/x.ws):null; });
+  var b=out.cands.B.pct,h=out.cands.H.pct;
+  if(b!==null&&h!==null&&b!==h) out.leader=b>h?"B":"H";
+  else if(b!==null&&h===null) out.leader="B"; else if(h!==null&&b===null) out.leader="H";
+  if(out.leader) out.partWays=out.rows.filter(function(r){return r[out.leader]==="against";}).map(function(r){return r.id;});
+  return out;
+ }
+ function encode(ans,power){
+  var parts=[]; Object.keys(ans).sort().forEach(function(id){ var a=ans[id];
+   parts.push(id+":"+((a.side===null||a.side===undefined)?"x":a.side)+"."+(a.w||2)); });
+  var s="a="+parts.join(","); if(power) s+="&p=1"; return s;
+ }
+ function decode(str,validIds){
+  var ans={},power=false; if(!str) return {ans:ans,power:power};
+  str.replace(/^#/,"").split("&").forEach(function(kv){
+   var i=kv.indexOf("="); if(i<0) return; var k=kv.slice(0,i),v=kv.slice(i+1);
+   if(k==="p"){power=v==="1";return;}
+   if(k!=="a") return;
+   v.split(",").forEach(function(p){ var m=/^([a-z]+):(x|0|1)\.([123])$/.exec(p); if(!m) return;
+    if(validIds&&validIds.indexOf(m[1])<0) return;
+    ans[m[1]]={side:m[2]==="x"?null:+m[2],w:+m[3]}; });
+  });
+  return {ans:ans,power:power};
+ }
+ return {score:score,encode:encode,decode:decode,PW:PW,W:W,status:status};
+})();
+/*SCORE-END*/
+if(typeof module!=="undefined"&&module.exports){ module.exports=SCORE; }
+
+/* ---------- state ---------- */
+var IDS=AREAS.filter(function(a){return a.fork;}).map(function(a){return a.id;});
+var STATE={ans:{},power:false};
+(function loadState(){
+ var fromHash=SCORE.decode(location.hash,IDS);
+ if(Object.keys(fromHash.ans).length){ STATE=fromHash; return; }
+ try{ var s=localStorage.getItem("g26-answers"); if(s){ var d=SCORE.decode(s,IDS); STATE=d; } }catch(e){}
+})();
+function saveState(){
+ var enc=SCORE.encode(STATE.ans,STATE.power);
+ try{ localStorage.setItem("g26-answers",enc); }catch(e){}
+ if(Object.keys(STATE.ans).length){ history.replaceState(null,"","#"+enc); }
+ else if(location.hash){ history.replaceState(null,""," "+location.pathname.split("/").pop()); }
+}
+// Side order is shuffled once per session so side 0 isn't always first;
+// stored answers reference the stable index, not the displayed slot.
+var ORDER=(function(){
+ var seed; try{ seed=sessionStorage.getItem("g26-seed"); if(!seed){ seed=String(Math.floor(Math.random()*1e9)); sessionStorage.setItem("g26-seed",seed);} }catch(e){ seed="1"; }
+ var o={}; IDS.forEach(function(id,i){ var h=0,s=seed+id; for(var j=0;j<s.length;j++) h=(h*31+s.charCodeAt(j))>>>0; o[id]=(h%2)?[1,0]:[0,1]; });
+ return o;
+})();
+
+/* ---------- shared renderers ---------- */
 function powMeter(n){
- var filled = n===0?0 : n===1?1 : 3;
+ var filled=n+1; // 1/2/3 bars: even "not on their own" keeps the veto, the budget draft and the microphone
  var h='<span class="pow" role="img" aria-label="How much the governor can do alone: '+POWER[n]+'">';
  for(var i=0;i<3;i++) h+='<i class="'+(i<filled?"on":"")+'"></i>';
  return h+"</span>";
 }
-function posCard(name,party,o){
+var LEANPOS={"left":0,"center-left":1,"center":2,"center-right":3,"right":4};
+var LEANWORD={"official":"official","agency":"state agency","academic":"academic","newsroom":"newsroom","fact":"fact, not opinion"};
+function leanChip(lean,kind){
+ var h='<span class="lean">';
+ if(LEANPOS.hasOwnProperty(lean)){
+  h+='<span class="spec" role="img" aria-label="Leaning: '+lean+'">';
+  for(var i=0;i<5;i++) h+='<i class="'+(i===LEANPOS[lean]?"on":"")+'"></i>';
+  h+='</span>'+lean;
+ } else {
+  h+='<span class="dia" aria-hidden="true"></span>'+(LEANWORD[lean]||lean);
+ }
+ if(kind) h+=' · '+T(kind);
+ return h+'</span>';
+}
+function posCard(c,o){
  if(!o) return "";
+ var name=CAND[c].name,party=CAND[c].party;
  if(o.status==="no-public-position")
   return '<div class="card pcard none"><div class="pname">'+name+' <span class="party">'+party+
    '</span> <span class="badge dash">Hasn’t said</span></div><p>'+T(o.text)+"</p></div>";
  return '<div class="card pcard"><div class="pname">'+name+' <span class="party">'+party+
-  '</span></div><p>'+T(o.text)+'</p><div class="src">Source: '+CAL+"</div></div>";
+  '</span></div><p>'+T(o.text)+'</p><div class="src">Source: '+(o.src||CAL)+"</div></div>";
 }
-function head(a){ return "<h3>"+a.name+'</h3><p class="stake">'+T(a.stake)+"</p>"; }
+function head(a,noStake){ return "<h3>"+a.name+"</h3>"+(noStake?"":'<p class="stake">'+T(a.stake)+"</p>"); }
 function positions(a){
- return '<div class="pos">'+posCard("Becerra","D",a.becerra)+posCard("Hilton","R",a.hilton)+"</div>"+
+ return '<div class="pos">'+posCard("B",a.becerra)+posCard("H",a.hilton)+"</div>"+
   (a.nonOverlap?'<div class="gap"><span class="glab">They’re not answering the same question</span>'+T(a.nonOverlap)+"</div>":"");
 }
 function auditLine(a){
@@ -503,7 +789,13 @@ function auditLine(a){
   '<span class="n">'+a.audit.cited+'</span> cited · '+
   '<span class="n">'+a.audit.rejected+'</span> rejected with reasons</span></div>';
 }
+function totals(){
+ var t={examined:0,cited:0,rejected:0,areas:0};
+ AREAS.forEach(function(a){ if(a.audit){ t.areas++; t.examined+=a.audit.examined; t.cited+=a.audit.cited; t.rejected+=a.audit.rejected; } });
+ return t;
+}
 
+/* ---------- view 1 ---------- */
 function viewPower(){
  var h='<div class="intro"><p class="kick">View 1 of 3</p><h2>Can they actually do it?</h2>'+
  '<p class="lede">A governor is not a king. Some promises here could be delivered in the first month; others need a majority in the Legislature that may never appear.</p>'+
@@ -523,12 +815,19 @@ function viewPower(){
  return h;
 }
 
+/* ---------- view 2 ---------- */
 function viewEvidence(){
- var done=AREAS.filter(function(a){return a.disputes;}).length;
+ var t=totals();
  var h='<div class="intro"><p class="kick">View 2 of 3</p><h2>What does the research actually say?</h2>'+
  '<p class="lede">Where researchers have studied these policies, here’s what they found — including where they disagree with each other, and which side of the argument each group sits on.</p>'+
- '<div class="finding"><b>How you can check us.</b> Citations only show what survived, so we publish the search itself. Across these '+done+
- ' subjects we examined <span class="n">177</span> sources, cited <span class="n">107</span>, and rejected <span class="n">70</span> — each with a written reason, including any source that disagreed with us and was left out anyway. Search terms were written down before searching, and each area includes at least one deliberately opposite-framed search so we didn’t only find the literature that agreed with the obvious framing. Every quoted finding was refetched and matched against its page: <span class="n">104</span> verified, <span class="n">0</span> mismatched.</div></div>';
+ '<div class="stats">'+
+  '<div class="card stat"><div class="v">'+t.examined+'</div><div class="l">sources examined across '+t.areas+' subjects</div></div>'+
+  '<div class="card stat"><div class="v">'+t.cited+'</div><div class="l">cited</div></div>'+
+  '<div class="card stat"><div class="v">'+t.rejected+'</div><div class="l">rejected, each with a written reason</div></div>'+
+  '<div class="card stat"><div class="v">'+VERIFIED+'</div><div class="l">quoted findings refetched and matched to their page · 0 mismatched</div></div>'+
+ '</div>'+
+ '<div class="finding"><p><b>How you can check us.</b> Citations only show what survived, so we publish the search itself: every source examined, and why each rejected one was left out — including any that disagreed with us.</p>'+
+ '<p>Search terms were written down before searching, and each subject includes at least one deliberately opposite-framed search, so we didn’t only find the literature that agreed with the obvious framing.</p></div></div>';
  h+='<div class="jump"><p class="kick">Jump to</p><ol>';
  AREAS.forEach(function(a){ h+='<li><a href="#e-'+a.id+'"><span class="jname">'+a.name+
   '</span><span class="jmeta">'+(a.audit?a.audit.examined+" examined · "+a.audit.cited+" cited":"not yet researched")+"</span></a></li>"; });
@@ -545,7 +844,7 @@ function viewEvidence(){
    h+='<div class="card dispute"><span class="badge">Question of evidence</span>'+
     '<p class="q" style="margin-top:.4rem">'+T(d.q)+"</p>"+
     '<p class="small" style="margin-top:.3rem">'+T(d.shape)+'</p><div class="who">';
-   d.who.forEach(function(w){ h+="<div><b>"+T(w.s)+'</b> <span class="tiny">('+T(w.lean)+")</span><br>"+T(w.p)+"</div>"; });
+   d.who.forEach(function(w){ h+="<div><b>"+T(w.s)+'</b> '+leanChip(w.lean,w.kind)+"<br>"+T(w.p)+"</div>"; });
    h+="</div></div>"; });
   if(a.gapQ) h+='<div class="gap"><span class="glab">Not researched yet</span>'+T(a.gapQ)+"</div>";
   h+="</div>";
@@ -553,37 +852,224 @@ function viewEvidence(){
  return h;
 }
 
+/* ---------- view 3: the questions ---------- */
+function stLabel(st){ return st==="with"?"With you":st==="against"?"Against you":"Hasn’t said"; }
+function stChip(st){ return '<span class="st '+st+'">'+stLabel(st)+'</span>'; }
+function standRow(a,c,side){
+ var st=SCORE.status(a,c,side);
+ return '<div class="sr"><b>'+CAND[c].name+'</b><span>'+(side===null||side===undefined?'':stChip(st))+T(a.fork.mapNote[c])+'</span></div>';
+}
+function standBlock(a,an,open){
+ var side=an?an.side:null;
+ var h='<div class="stand" id="st-'+a.id+'"'+(open?'':' hidden')+'><span class="sl">Where they stand</span>';
+ h+=standRow(a,"B",side)+standRow(a,"H",side);
+ return h+'</div>';
+}
+function questionCard(a){
+ var an=STATE.ans[a.id], f=a.fork, answered=!!an;
+ var h='<div class="card fork'+(answered?" answered":"")+'" id="q-'+a.id+'" data-id="'+a.id+'">'+
+  '<span class="badge on-signal">Yours to decide</span>'+
+  '<p class="fq serif">'+T(f.q)+'</p><p class="fwhy">'+T(f.why)+'</p>';
+ // collapsed summary
+ h+='<div class="summ"><span>Your answer: <b>'+(an?(an.side===null?"Can’t decide / skipped":f.short[an.side]):"")+'</b></span>'+
+    (an&&an.side!==null?'<span>Counts: <b>'+SCORE.W[an.w||2]+'</b></span>':'')+
+    '<span>'+(an&&an.side!==null?('Becerra '+stChip(SCORE.status(a,"B",an.side))+' Hilton '+stChip(SCORE.status(a,"H",an.side))):'')+'</span>'+
+    '<button type="button" class="linkish" data-act="change">Change</button></div>';
+ // sides, in session order
+ h+='<div class="sides" role="radiogroup" aria-label="Your answer">';
+ ORDER[a.id].forEach(function(i){ var s=f.sides[i];
+  h+='<button type="button" class="side" role="radio" data-side="'+i+'" aria-checked="'+(an&&an.side===i?"true":"false")+'">'+
+   '<span class="mark" aria-hidden="true"></span><span class="sh">'+T(s.h)+'</span><span class="sp">'+T(s.p)+'</span><span class="attr">'+T(s.a)+'</span></button>'; });
+ h+='</div>';
+ h+='<div class="qfoot">'+
+   '<span class="chips"><button type="button" class="chip ghost" role="radio" data-side="x" aria-checked="'+(an&&an.side===null?"true":"false")+'">Can’t decide / skip</button></span>'+
+   '<span class="chips"><span>Counts for you:</span>'+
+    [1,2,3].map(function(w){ return '<button type="button" class="chip" data-w="'+w+'" aria-pressed="'+((an?an.w:2)===w?"true":"false")+'">'+SCORE.W[w]+'</button>'; }).join("")+
+   '</span>'+
+   '<button type="button" class="linkish" data-act="peek" aria-expanded="'+(answered?"true":"false")+'" aria-controls="st-'+a.id+'">'+(answered?"Hide who stands where":"Show who stands where")+'</button>'+
+  '</div>';
+ h+=standBlock(a,an,answered);
+ return h+'</div>';
+}
+
 function viewYours(){
+ var res=SCORE.score(AREAS,STATE.ans,{power:STATE.power});
  var h='<div class="intro"><p class="kick">View 3 of 3</p><h2>The part that’s yours</h2>'+
  '<p class="lede">Most arguments in a campaign have an answer somebody could look up. A few don’t. Those are the ones where everyone can agree on every fact and still want different things.</p>'+
- '<div class="finding"><b>How to use this:</b> each question below sits on facts nobody disputes, listed in the evidence view. We’ve put the strongest version of both answers side by side and named who makes each case. There is no score and no result at the end.</div></div>';
- h+='<div class="jump"><p class="kick">Jump to</p><ol>';
- AREAS.forEach(function(a){ h+='<li><a href="#y-'+a.id+'"><span class="jname">'+a.name+
-  '</span><span class="jmeta">'+(a.fork?"1 question for you":"none identified yet")+"</span></a></li>"; });
+ '<div class="finding"><p><b>How this works.</b> Each question sits on facts nobody disputes, listed in the evidence view, with the strongest version of both answers side by side. Pick the one closer to you, say how much it should count, or skip it.</p>'+
+ '<p>As you go, the picture at the bottom fills in: how often your answers line up with each candidate’s <em>stated</em> position, and where they don’t. Every number there can be traced to a row you can see. Where a candidate hasn’t said, it counts for nobody.</p></div></div>';
+ h+='<div class="jump"><p class="kick">'+res.answered+' of '+res.total+' answered</p><ol>';
+ AREAS.forEach(function(a){ var an=STATE.ans[a.id];
+  h+='<li><a href="#y-'+a.id+'"><span class="jname">'+a.name+'</span><span class="jmeta'+(an?" done":"")+'">'+
+   (a.fork?(an?(an.side===null?"skipped":a.fork.short[an.side]):"not yet"):"no question yet")+"</span></a></li>"; });
+ h+='<li><a href="#picture"><span class="jname">Your picture</span><span class="jmeta">'+(res.answered?"↓":"fills in as you answer")+'</span></a></li>';
  h+="</ol></div>";
  AREAS.forEach(function(a){
-  h+='<div class="area" id="y-'+a.id+'">'+head(a);
-  if(a.fork){
-   h+='<div class="card fork"><span class="badge on-signal">Yours to decide</span>'+
-    '<p class="fq serif">'+T(a.fork.q)+'</p><p class="fwhy">'+T(a.fork.why)+'</p><div class="sides">';
-   a.fork.sides.forEach(function(s){ h+='<div class="side"><h4>'+T(s.h)+"</h4><p>"+T(s.p)+
-    '</p><p class="attr">'+T(s.a)+"</p></div>"; });
-   h+="</div></div>";
-  } else {
-   h+='<div class="gap"><span class="glab">No question posed yet</span>We only pose one of these once the research is done, so both sides start from the same facts. Putting the choice before the facts would be a loaded question, so this stays empty until the work on '+
-    a.name.toLowerCase()+" is finished.</div>";
-  }
+  h+='<div class="area" id="y-'+a.id+'">'+head(a,true);
+  if(a.fork) h+=questionCard(a);
+  else h+='<div class="gap"><span class="glab">No question posed yet</span>We only pose one of these once the research is done, so both sides start from the same facts. This stays empty until the work on '+a.name.toLowerCase()+" is finished.</div>";
   h+="</div>";
  });
+ h+='<div class="pic" id="picture"><p class="kick">Your picture so far</p><div id="pic-body">'+pictureHTML(res)+'</div></div>';
  return h;
 }
 
+/* ---------- view 3: the picture ---------- */
+function pctText(x){ return x.pct===null?'<span class="pct">—</span>':'<span class="pct">'+x.pct+'<small>%</small></span>'; }
+function segbar(res,c){
+ var h='<div class="segbar" role="img" aria-label="'+CAND[c].name+': one segment per question you answered, sized by how much it counts">';
+ res.rows.forEach(function(r){ if(r.side===null) return;
+  var st=r[c]; h+='<div class="seg '+st+'" style="flex-grow:'+r.weight+'" title="'+r.name+': '+stLabel(st).toLowerCase()+'"></div>'; });
+ return h+'</div>';
+}
+function pictureHTML(res){
+ if(!res.answered) return '<div class="card"><p class="empty">Answer any question above and this fills in — one row per answer, nothing hidden.</p></div>';
+ var scored=res.rows.filter(function(r){return r.side!==null;}).length;
+ var h='<div class="card">';
+ if(!scored){ h+='<p class="empty">You’ve skipped every question so far. Skips count for nobody, so there is nothing to show yet.</p></div>'; return h; }
+ ["B","H"].forEach(function(c){ var x=res.cands[c];
+  h+='<div class="crow"><div class="who"><div class="nm">'+CAND[c].full+' <span class="party">'+CAND[c].party+'</span></div>'+
+   '<div class="den">'+(x.n?('with you on <b class="tnum">'+x.k+' of '+x.n+'</b> where he has a stated position'):'no stated position on what you answered')+'</div></div>'+
+   pctText(x)+segbar(res,c)+'</div>';
+ });
+ h+='<div class="legend"><span><i class="with"></i>with you</span><span><i class="against"></i>against you</span><span><i class="unstated"></i>hasn’t said (not counted)</span><span>width = how much it counts</span></div>';
+ // power lens
+ var alt=SCORE.score(AREAS,STATE.ans,{power:!STATE.power});
+ function d(c){ var a=res.cands[c].pct,b=alt.cands[c].pct; return CAND[c].name+" "+(a===null?"—":a+"%")+" → "+(b===null?"—":b+"%"); }
+ h+='<div class="lens"><button type="button" class="sw" role="switch" aria-checked="'+(STATE.power?"true":"false")+'" id="lens" aria-labelledby="lens-t"></button>'+
+  '<div><div class="lt" id="lens-t">Weigh by how much the governor can actually do</div>'+
+  '<div class="ld">'+(STATE.power?
+    'On. Each answer now counts ×1, ×2 or ×3 by the meter in “Can they do it?” — climate and prisons weigh most, taxes and rent least. Off, it would read: '+d("B")+', '+d("H")+'.':
+    'Off. Turn it on and each answer counts ×1, ×2 or ×3 by the meter in “Can they do it?”, so promises a governor can deliver weigh more than ones that need the Legislature. It would read: '+d("B")+', '+d("H")+'.')+
+  '</div></div></div>';
+ // where you part ways
+ if(res.leader){
+  var L=CAND[res.leader].name;
+  h+='<div class="pw">';
+  if(res.partWays.length){
+   h+='<b>Where you part ways with '+L+'</b> — you lean his way overall, but sided against his stated position on:<ul>';
+   res.partWays.forEach(function(id){ var r=res.rows.filter(function(x){return x.id===id;})[0]; var a=AREAS.filter(function(x){return x.id===id;})[0];
+    h+='<li><a href="#y-'+id+'">'+r.name+'</a> — you picked “'+r.label+'”; '+T(a.fork.mapNote[res.leader])+'</li>'; });
+   h+='</ul>';
+  } else h+='<b>No partings so far.</b> On every question where '+L+' has a stated position, you were on his side.';
+  h+='</div>';
+ } else if(res.cands.B.pct!==null&&res.cands.H.pct!==null){
+  h+='<div class="pw"><b>Even, so far.</b> Your answers line up with each candidate’s stated positions equally often.</div>';
+ }
+ // ledger
+ h+='<div class="ledger"><table><thead><tr><th>Question</th><th>Your answer</th><th>Becerra</th><th>Hilton</th><th class="num">Counts</th></tr></thead><tbody>';
+ res.rows.forEach(function(r){ var a=AREAS.filter(function(x){return x.id===r.id;})[0];
+  function cell(c){ if(r.side===null) return '<td class="tiny" data-c="'+CAND[c].name[0]+'">—</td>';
+   return '<td data-c="'+CAND[c].name[0]+'"><button type="button" class="note" data-t="'+CAND[c].name+' on '+r.name.toLowerCase()+'" data-note="'+a.fork.mapNote[c].replace(/"/g,"&quot;")+'">'+stChip(r[c])+'</button></td>'; }
+  h+='<tr><td><a href="#y-'+r.id+'" style="color:inherit;text-decoration:none">'+r.name+'</a></td><td>'+r.label+'</td>'+cell("B")+cell("H")+
+     '<td class="num">'+(r.side===null?'—':('×'+r.weight+(STATE.power?' <span class="tiny">('+r.w+'×'+SCORE.PW[r.power]+')</span>':'')))+'</td></tr>'; });
+ h+='</tbody></table></div>';
+ h+='<div class="acts"><button type="button" class="btn" data-act="copy">Copy my answers</button><button type="button" class="btn" data-act="load" aria-expanded="false" aria-controls="loadbox">Load answers…</button><button type="button" class="btn" data-act="reset">Start over</button><span class="tiny" id="copied" aria-live="polite"></span></div>'+
+  '<div class="loadbox" id="loadbox" hidden><label class="tiny" for="loadin">Paste an answers code or a link that contains one</label><div class="loadrow"><input id="loadin" type="text" spellcheck="false" autocomplete="off" placeholder="a=housing:0.2,taxes:1.3"><button type="button" class="btn" data-act="loadgo">Load</button></div><span class="tiny" id="loadmsg" aria-live="polite"></span></div>';
+ h+='<div class="caveat"><p>This measures how often your answers match what each candidate has <em>said</em> on the questions you answered — not what he could deliver (see “Can they do it?”), not what he’d do in office, and not the questions you skipped. A candidate with fewer stated positions has a smaller denominator, which is why both numbers are shown with theirs.</p>'+
+  '<p>Tap any “With you / Against you / Hasn’t said” to see the source line behind it. Your answers stay on this device; “Copy my answers” gives you a short code you can paste back in anywhere.</p></div>';
+ return h+'</div>';
+}
+
+/* ---------- interaction: view 3 ---------- */
+function refreshPicture(){
+ var body=document.getElementById("pic-body"); if(!body) return;
+ var res=SCORE.score(AREAS,STATE.ans,{power:STATE.power});
+ body.innerHTML=pictureHTML(res);
+ // progress list + sticky line
+ var kick=document.querySelector(".jump .kick"); if(kick) kick.textContent=res.answered+" of "+res.total+" answered";
+ AREAS.forEach(function(a){ if(!a.fork) return; var li=document.querySelector('.jump a[href="#y-'+a.id+'"] .jmeta'); if(!li) return;
+  var an=STATE.ans[a.id]; li.textContent=an?(an.side===null?"skipped":a.fork.short[an.side]):"not yet"; li.className="jmeta"+(an?" done":""); });
+ var pj=document.querySelector('.jump a[href="#picture"] .jmeta'); if(pj) pj.textContent=res.answered?"↓":"fills in as you answer";
+ updateProg(res);
+}
+function updateProg(res){
+ var p=document.getElementById("prog"); if(!p) return;
+ if(!res){ res=SCORE.score(AREAS,STATE.ans,{power:STATE.power}); }
+ document.getElementById("prog-t").textContent=res.answered+" of "+res.total+" answered";
+ document.getElementById("prog-f").style.width=Math.round(100*res.answered/res.total)+"%";
+}
+function setAnswer(id,patch){
+ var cur=STATE.ans[id]||{side:undefined,w:2};
+ var next={side:("side" in patch)?patch.side:cur.side,w:("w" in patch)?patch.w:cur.w};
+ if(next.side===undefined) { STATE.ans[id]=undefined; delete STATE.ans[id]; if("w" in patch) { /* weight before answering: remember it on a stub */ STATE.ans[id]={side:undefined,w:next.w}; delete STATE.ans[id]; PENDW[id]=next.w; } }
+ else STATE.ans[id]=next;
+ saveState();
+}
+var PENDW={};
+function rerenderCard(id){
+ var a=AREAS.filter(function(x){return x.id===id;})[0];
+ var old=document.getElementById("q-"+id); if(!old) return;
+ var tmp=document.createElement("div"); tmp.innerHTML=questionCard(a);
+ var fresh=tmp.firstChild;
+ // keep pending weight on unanswered cards
+ if(!STATE.ans[id]&&PENDW[id]) fresh.querySelectorAll(".chip[data-w]").forEach(function(c){c.setAttribute("aria-pressed",String(+c.getAttribute("data-w")===PENDW[id]));});
+ old.parentNode.replaceChild(fresh,old);
+}
+document.addEventListener("click",function(e){
+ var card=e.target.closest?e.target.closest(".fork[data-id]"):null;
+ if(card){
+  var id=card.getAttribute("data-id");
+  var side=e.target.closest(".side[data-side]")||e.target.closest(".chip[data-side]");
+  if(side){ var v=side.getAttribute("data-side"); var an=STATE.ans[id];
+   var newSide=v==="x"?null:+v;
+   if(an&&an.side===newSide){ /* toggle off */ delete STATE.ans[id]; saveState(); }
+   else setAnswer(id,{side:newSide,w:(an&&an.w)||PENDW[id]||2});
+   rerenderCard(id); refreshPicture(); return; }
+  var wch=e.target.closest(".chip[data-w]");
+  if(wch){ var w=+wch.getAttribute("data-w"); if(STATE.ans[id]) setAnswer(id,{w:w}); else PENDW[id]=w; rerenderCard(id); refreshPicture(); return; }
+  var act=e.target.closest("[data-act]");
+  if(act){ var k=act.getAttribute("data-act");
+   if(k==="change"){ card.classList.remove("answered"); return; }
+   if(k==="peek"){ var st=document.getElementById("st-"+id); var open=st.hasAttribute("hidden"); if(open) st.removeAttribute("hidden"); else st.setAttribute("hidden",""); act.setAttribute("aria-expanded",String(open)); act.textContent=open?"Hide who stands where":"Show who stands where"; return; }
+  }
+  return;
+ }
+ var lens=e.target.closest?e.target.closest("#lens"):null;
+ if(lens){ STATE.power=!STATE.power; saveState(); refreshPicture(); return; }
+ var act2=e.target.closest?e.target.closest(".pic [data-act]"):null;
+ if(act2){ var k2=act2.getAttribute("data-act");
+  if(k2==="reset"){ STATE.ans={}; STATE.power=false; PENDW={}; saveState(); show("yours",true); return; }
+  if(k2==="copy"){ var code=SCORE.encode(STATE.ans,STATE.power); var out=document.getElementById("copied");
+   // Inside an embed the page address isn't shareable, so the code itself is what travels;
+   // on a standalone copy the address bar carries it too (see saveState).
+   function done(ok){ out.textContent=ok?"Copied. Paste it into “Load answers…” on any device.":"Couldn’t copy. Your code: "+code; }
+   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(function(){done(true);},function(){done(false);}); else done(false);
+   return; }
+  if(k2==="load"){ var box=document.getElementById("loadbox"); var open=box.hasAttribute("hidden"); if(open){box.removeAttribute("hidden");document.getElementById("loadin").focus();} else box.setAttribute("hidden",""); act2.setAttribute("aria-expanded",String(open)); return; }
+  if(k2==="loadgo"){ loadFromText(document.getElementById("loadin").value); return; }
+ }
+});
+function loadFromText(txt){
+ var msg=document.getElementById("loadmsg"); txt=(txt||"").trim();
+ var i=txt.indexOf("#a="); if(i>=0) txt=txt.slice(i+1);
+ var d=SCORE.decode(txt.replace(/^#/,""),IDS);
+ var n=Object.keys(d.ans).length;
+ if(!n){ if(msg) msg.textContent="That doesn’t look like an answers code. It starts with “a=”."; return; }
+ STATE=d; PENDW={}; saveState(); show("yours",true);
+ var m2=document.getElementById("loadmsg"); if(m2) m2.textContent="Loaded "+n+" answer"+(n===1?"":"s")+".";
+}
+document.addEventListener("keydown",function(e){ if(e.key==="Enter"&&e.target&&e.target.id==="loadin"){ e.preventDefault(); loadFromText(e.target.value); } });
+// keyboard: arrows move between the two sides + skip within a card
+document.addEventListener("keydown",function(e){
+ var el=e.target; if(!el.matches||!el.matches('.fork [role="radio"]')) return;
+ var card=el.closest(".fork"); var radios=Array.prototype.slice.call(card.querySelectorAll('[role="radio"]'));
+ var i=radios.indexOf(el),n=null;
+ if(e.key==="ArrowRight"||e.key==="ArrowDown") n=radios[(i+1)%radios.length];
+ if(e.key==="ArrowLeft"||e.key==="ArrowUp") n=radios[(i-1+radios.length)%radios.length];
+ if(n){ e.preventDefault(); n.focus(); }
+ if(e.key===" "||e.key==="Enter"){ e.preventDefault(); el.click(); }
+});
+
+/* ---------- tabs ---------- */
 var VIEWS={power:viewPower,evidence:viewEvidence,yours:viewYours};
 var view=document.getElementById("view");
 var tabs=Array.prototype.slice.call(document.querySelectorAll(".tab"));
 function show(k,focus){
  view.innerHTML=VIEWS[k]();
  tabs.forEach(function(t){t.setAttribute("aria-selected",String(t.id==="tab-"+k));});
+ document.getElementById("prog").className=(k==="yours")?"on":"";
+ if(k==="yours") updateProg();
  hidePop();
  if(focus){window.scrollTo({top:0,behavior:"auto"});view.focus();}
 }
@@ -596,13 +1082,14 @@ tabs.forEach(function(t){
   if(n){e.preventDefault();n.focus();n.click();}});
 });
 
+/* ---------- popover: glossary terms and ledger notes ---------- */
 var pop=document.getElementById("pop"),popT=pop.querySelector(".pt"),
     popD=pop.querySelector(".pd"),openEl=null;
 function hidePop(){pop.classList.remove("show");
  if(openEl){openEl.setAttribute("aria-expanded","false");openEl=null;}}
 function showPop(el){
- var k=el.getAttribute("data-k");
- popT.textContent=k; popD.textContent=G[k]||"";
+ if(el.hasAttribute("data-note")){ popT.textContent=el.getAttribute("data-t")||""; popD.textContent=el.getAttribute("data-note"); }
+ else { var k=el.getAttribute("data-k"); popT.textContent=k; popD.textContent=G[k]||""; }
  pop.classList.add("show"); el.setAttribute("aria-expanded","true"); openEl=el;
  var r=el.getBoundingClientRect(),w=pop.offsetWidth,ht=pop.offsetHeight;
  var x=Math.min(Math.max(8,r.left+r.width/2-w/2),window.innerWidth-w-8);
@@ -612,7 +1099,7 @@ function showPop(el){
  pop.style.left=x+"px"; pop.style.top=y+"px";
 }
 document.addEventListener("click",function(e){
- var t=e.target.closest?e.target.closest(".term"):null;
+ var t=e.target.closest?(e.target.closest(".term")||e.target.closest(".note[data-note]")):null;
  if(t){e.preventDefault(); if(openEl===t)hidePop(); else showPop(t); return;}
  hidePop();
 });
@@ -620,6 +1107,13 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")hidePop();})
 window.addEventListener("scroll",function(){if(openEl)showPop(openEl);},{passive:true});
 window.addEventListener("resize",hidePop);
 
-show("power",false);
+// Land on "Your call" when the link carries answers; otherwise start at view 1.
+show(/^#a=/.test(location.hash)?"yours":"power",false);
+// A pasted link with answers, opened in this same tab, should load them too.
+window.addEventListener("hashchange",function(){
+ if(!/^#a=/.test(location.hash)) return;
+ var d=SCORE.decode(location.hash,IDS); if(!Object.keys(d.ans).length) return;
+ STATE=d; PENDW={}; saveState(); show("yours",true);
+});
 })();
 </script>
